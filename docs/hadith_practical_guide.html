@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الدليل التطبيقي لنقد الحديث: هندسة الأسانيد وخوارزمية التخريج والتعليل</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    max-height: 210mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+    padding: 9mm 11mm 7mm 11mm;
+    background: #f8fafc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-title {
+    font-size: 10.5px;
+    color: #0f766e;
+    font-weight: 700;
+  }
+  .badge-page {
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+    margin-top: 5px;
+    font-size: 9px;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .footer-left {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Hero Box */
+  .hero-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .hero-text h2 {
+    font-size: 12.5px;
+    color: #38bdf8;
+    margin-bottom: 2px;
+    font-weight: 800;
+  }
+  .hero-text p {
+    font-size: 9.8px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 7px;
+  }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-header {
+    padding: 4px 9px;
+    font-weight: 800;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-header-teal { background: #0f766e; color: #ffffff; }
+  .card-header-slate { background: #1e293b; color: #ffffff; }
+  .card-header-navy { background: #1e3a8a; color: #ffffff; }
+  .card-header-amber { background: #b45309; color: #ffffff; }
+  .card-header-emerald { background: #047857; color: #ffffff; }
+  .card-header-rose { background: #be123c; color: #ffffff; }
+  .card-header-purple { background: #6b21a8; color: #ffffff; }
+
+  .card-body {
+    padding: 6px 9px;
+    font-size: 9.5px;
+    line-height: 1.42;
+    color: #334155;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+  }
+
+  .item-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 4px 7px;
+  }
+  .item-title {
+    font-weight: 800;
+    font-size: 10px;
+    color: #0f172a;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .item-desc {
+    font-size: 9px;
+    color: #475569;
+    line-height: 1.38;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-size: 8px;
+    font-weight: 700;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-red { background: #ffe4e6; color: #9f1239; }
+  .pill-purple { background: #f3e8ff; color: #6b21a8; }
+  .pill-slate { background: #e2e8f0; color: #334155; }
+
+  /* Pipeline Steps */
+  .step-badge {
+    background: #0f766e;
+    color: #ffffff;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    margin-left: 4px;
+  }
+
+  /* Isnad Node Styling */
+  .graph-container {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .node-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+  }
+  .node-box {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-align: center;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    min-width: 110px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .node-gold { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .node-teal { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+  .node-navy { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .node-purple { background: #f3e8ff; border-color: #9333ea; color: #6b21a8; }
+  .node-red { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+
+  .connector-arrow {
+    text-align: center;
+    font-size: 10px;
+    color: #64748b;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .tag-label {
+    font-size: 8.5px;
+    color: #64748b;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">هندسة التخريج وخوارزمية دراسة الأسانيد</span>
+      </div>
+      <div class="sub-title">المحور الإجرائي الميداني: مسار التحقق المتسلسل من فحص الرواية وتحديد المدار إلى الحكم النهائي</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (1)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>المسار الإجرائي المعياري لدراسة الأسانيد (The Isnad Verification Pipeline)</h2>
+      <p>يتحول نقد الحديث عند التطبيق العملي إلى خوارزمية منطقية محكمة ذات 4 مراحل متتابعة: يبدأ بـ **استرجاع البيانات** (التخريج)، ثم **نمذجة الشبكة وتحديد المدارات** (الرسم الإسنادي)، تليها **المصادقة الفردية للعقد** (الجرح والتعديل والاتصال)، وينتهي بـ **المقارنة التقاطعية وكشف العلل** وإصدار الحكم.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:9.5px; padding:3px 9px; font-weight:800;">خوارزمية التدقيق الحسابي</span>
+    </div>
+  </div>
+
+  <div class="grid-4" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- المرحلة 1 -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span><span class="step-badge">1</span> التخريج واسترجاع الطرق</span>
+        <span class="pill pill-green">Ingestion</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">طرق التفتيش الخمس المعتمدة:</div>
+          <div class="item-desc">
+            • <strong>بطرف المتن (المطلع):</strong> بالأحرف الهجائية (عبر الجامع الصغير للسيوطي، مفاتيح الصحاح).<br>
+            • <strong>براوي الحديث (الصحابي):</strong> عبر المسانيد (مسند أحمد)، والمعاجم (الطبراني)، وكتب الأطراف (تحفة الأشراف للمزي).<br>
+            • <strong>بلفظة مميزة ونادرة:</strong> عبر «المعجم المفهرس لألفاظ الحديث النبوي» لفنسنك والمستشرقين.<br>
+            • <strong>بالموضوع الفقهي:</strong> عبر المصنفات والسنن والأبواب الموضوعية.<br>
+            • <strong>بحال الإسناد وصفته:</strong> بكتب العلل والموضوعات والأحاديث المشتهرة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">قاعدة توثيق المصادر:</div>
+          <div class="item-desc">
+            البدء بالكتب الستة والموطأ، ثم المسانيد المعتمدة، ثم المعاجم والمستخرجات، مع تسجيل صيغة الأداء (حدثنا، أخبرنا، عن) بدقة تامة.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 2 -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span><span class="step-badge">2</span> شجرة الإسناد وتحديد المدار</span>
+        <span class="pill pill-blue">Graph Analysis</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">استخراج المدار (Pivot / Nexus):</div>
+          <div class="item-desc">
+            <strong>مدار الحديث:</strong> هو الراوي المشترك الذي تلتقي عنده جميع أسانيد الحديث ويرجع إليه سياق الرواية.<br>
+            • <strong>مدار كلي (Common Source):</strong> يدور عليه أصل الحديث (كالزهري، أو قتادة، أو أبي إسحاق).<br>
+            • <strong>مدار فرعي (Sub-pivot):</strong> تفرّع محلي داخل مصر أو بلد معين (كالبصرة أو الكوفة).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">رصد نقاط التفرد والاختلاف:</div>
+          <div class="item-desc">
+            مقارنة طبقات الرواة: هل تفرّد الراوي عن شيخه؟ هل توبع برواية أخرى (المتابعة التامة أو القاصرة)؟ أين نقطة الانفصال بين طرقه الموصولة والمرسلة؟
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 3 -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span><span class="step-badge">3</span> فحص الرواة والاتصال</span>
+        <span class="pill pill-amber">Node Validation</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">أركان نقد الرواة الفردية:</div>
+          <div class="item-desc">
+            • <strong>العدالة:</strong> ديانة الراوي وتقواه وأمانته العلمية وسلامته من البدع المغلظة.<br>
+            • <strong>الضبط:</strong> ضبط صدر (قوة الحفظ) أو ضبط كتاب (صيانة نسخته وصحتها).<br>
+            • <strong>الموازنة النقدية:</strong> تقديم الجرح المفسر على التعديل المجمل، وتصنيف درجات التوثيق (ثقة ثبت، صدوق، لين، ضعيف، متروك).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">فحص الاتصال الحافي بين العقد:</div>
+          <div class="item-desc">
+            التحقق من المعاصرة وتاريخ الوفيات، وإثبات اللقاء والسماع، وفحص عنعنة المدلسين؛ فالمعنعن لا يقبل إلا إذا صرّح بالسماع من غير الطبقة الرابعة والخامسة.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 4 -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span><span class="step-badge">4</span> كشف العلل وتركيب الحكم</span>
+        <span class="pill pill-green">Final Verdict</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">المقارنة التقاطعية (Cross-Check):</div>
+          <div class="item-desc">
+            عرض روايات الثقات على بعضها لمعرفة الشذوذ والزيادة والعلل الخفية (مخالفة الثقة للأوثق أو للأكثر عدداً، أو وقوع القلب والاضطراب).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">خوارزمية الحكم النهائي:</div>
+          <div class="item-desc">
+            • <strong>صحيح لذاته:</strong> اتصال + ثقات ضابطون + انتفاء الشذوذ والعلة.<br>
+            • <strong>حسن لذاته:</strong> قصر ضبط الراوي قليلاً مع سائر شروط الصحة.<br>
+            • <strong>الترقية بالشواهد:</strong> الضعف اليسير ينجبر بالمتابعات ليرقى إلى (حسن لغيره)، أما الضعف الشديد (كالمتروك والمنكر) فلا ينجبر قط.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>المسار الإجرائي لخوارزمية التحقق والنقد الحديثي • ص 1 من 3</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">فلسفة النقد ومناهج التعليل ودفع التعارض</span>
+      </div>
+      <div class="sub-title">المحور التحليلي: المقارنة بين نقد المتقدمين والمتأخرين، وقواعد سبر العلل الخفية، ومراتب التعامل مع المتون</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (2)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>فلسفة النقد: الاستقراء القرائني (المتقدمون) مقابل التقعيد المعياري (المتأخرون)</h2>
+      <p>تميّز جهابذة القرون الأولى (شعبة، أحمد، البخاري، أبو حاتم، الدارقطني) بنقد كلي استقرائي يقوم على موازنة القرائن وجمع الطرق واستنطاق السياق دون جمود على ظاهر السند؛ بينما اتجه المتأخرون (ابن الصلاح ومن بعده) نحو التقنين المنطقي ووضع الضوابط الشاملة لحفظ القواعد وتدريسها.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-blue" style="font-size:9.5px; padding:3px 9px; font-weight:800;">أصول الصنعة الحديثية</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. مقارنة المتقدمين والمتأخرين -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. نقد المتقدمين مقابل المتأخرين</span>
+        <span class="pill pill-blue">Methodology</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج أئمة النقد المتقدمين:</div>
+          <div class="item-desc">
+            • <strong>النقد القرائني:</strong> لا يكتفون بظاهر عدالة السند، بل يفحصون تفرد الراوي حتى لو كان ثقة جليلاً.<br>
+            • <strong>زيادة الثقة:</strong> لا تُقبل مطلقاً، بل تفحص؛ فإن خالفت الأثبت أو خالف فيها الجمع عُدّت وهماً وشذوذاً.<br>
+            • <strong>العلة بالقرائن:</strong> الاعتماد على ملازمة الشيخ، كتابة الحديث في الأصول القديمة، وتغير الحفظ في الكبر.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج المصنفين المتأخرين:</div>
+          <div class="item-desc">
+            • <strong>التقعيد الحصري:</strong> بناء أحكام كبرى كـ «زيادة الثقة مقبولة دائماً» أو تقوية الأسانيد بمجرد كثرة الطرق الضعيفة.<br>
+            • <strong>الفصل بين السند والمتن:</strong> تجويز تصحيح السند مع التوقف في صحة المتن أو استنكار لفظه.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. علل الحديث وقواعد الترجيح -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>2. كشف العلل وترجيح الاختلاف</span>
+        <span class="pill pill-amber">Defect Detection</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">تعارض الوصل والإرسال / الرفع والوقف:</div>
+          <div class="item-desc">
+            إذا روى جماعة الحديث مرسلاً (أو موقوفاً) ورواه ثقة موصولاً (أو مرفوعاً):<br>
+            • <strong>قرائن الترجيح المعتمدة:</strong><br>
+            1. **الأحفظ والأتقن:** يقدم من عُرف بطول الملازمة وتدوين الشيخ.<br>
+            2. **الكثرة العددية:** ترجيح الكثرة إذا تساوى الرواة في الحفظ والطبقة.<br>
+            3. **رواية أهل بلد الشيخ:** أهل بلد الراوي أدرى بحديثه من الغرباء.<br>
+            4. **مجلس التحديث:** هل حُدث به في المذاكرة (يقع فيها التساهل) أم في مجلس الإملاء وضبط الأصول؟
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">أخطر صور العلل الخفية:</div>
+          <div class="item-desc">
+            • <strong>الإدراج:</strong> دمج كلام الراوي التفسيري في المتن دون تنبيه.<br>
+            • <strong>القلب:</strong> تركيب إسناد لمتن آخر، أو عكس الترتيب.<br>
+            • <strong>الاضطراب:</strong> اختلاف الروايات دون مرجح يقطع بصحة أحدها.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. نقد المتن ودفع التعارض -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>3. نقد المتن وقواعد دفع التعارض</span>
+        <span class="pill pill-green">Textual Criticism</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">المراتب الأربع لدفع تعارض المتون:</div>
+          <div class="item-desc">
+            1. <strong>الجمع والتوفيق (التأويل المعتبر):</strong> إعمال النصين أولى من إهمال أحدهما (عبر التخصيص، التقييد، أو تنزيل الأفعال على حالات متباينة).<br>
+            2. <strong>النسخ:</strong> إذا تعذر الجمع وثبت التاريخ بدليل قطعي؛ فيكون المتأخر ناسخاً للمتقدم في الحكم.<br>
+            3. <strong>الترجيح:</strong> تقديم الأقوى سنداً، أو الأكثر موافقة للقواعد القرآنية الكلية، أو ما عمل به الخلفاء.<br>
+            4. <strong>التوقف:</strong> إذا استوت الأدلة وتعذر الترجيح.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">معايير نكارة المتن الذاتية:</div>
+          <div class="item-desc">
+            • مخالفة صريح القرآن الكريم أو السنة المتواترة القطعية.<br>
+            • مصادمة الحقائق التاريخية القطعية أو البديهيات العقلية.<br>
+            • ركاكة اللفظ واشتماله على وعيد هائل على فعل تافه، أو ثواب عظيم لا يتناسب مع العمل.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>الفلسفة النقدية ومناهج التعليل وموازنة المتون والأسانيد • ص 2 من 3</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">دراستان تطبيقيتان: تفكيك مدارات الأسانيد وشبكات الرواية</span>
+      </div>
+      <div class="sub-title">المحور الميداني: نمذجة بصرية لحديث غريب فرد متصل (الأعمال بالنيات)، وحديث معل مختلف على مداره (لا نكاح إلا بولي)</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (3)</div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- الحالة الأولى: حديث الأعمال بالنيات -->
+    <div class="card" style="border: 2px solid #0f766e;">
+      <div class="card-header card-header-teal">
+        <span>الحالة (1): حديث «إنما الأعمال بالنيات» (عنق الزجاجة ثم الانفجار)</span>
+        <span class="pill pill-green">أصح الغرائب</span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:9px; color:#475569; margin-bottom:2px;">
+          <strong>النص:</strong> «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى...» [متفق عليه]
+        </div>
+
+        <!-- مخطط الشجرة -->
+        <div class="graph-container">
+          <div class="node-row">
+            <div class="node-box node-gold">رسول الله ﷺ</div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد صحابي واحد قطعي]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">عمر بن الخطاب رضي الله عنه <span class="tag-label">(الصحابي الوحيد)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد تابعي واحد]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">علقمة بن وقاص الليثي <span class="tag-label">(كبار التابعين)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد تابعي أوسط]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">محمد بن إبراهيم التيمي <span class="tag-label">(أوساط التابعين)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [المدار العام الأكبر - The Global Pivot]</div>
+          <div class="node-row">
+            <div class="node-box node-purple" style="font-size:10px; border-width:2px;">يحيى بن سعيد الأنصاري (ت 143هـ)</div>
+          </div>
+          <div class="connector-arrow">↓↓↓ [انفجار إسنادي: رواه عنه أكثر من 200 راوٍ ومصنف] ↓↓↓</div>
+          <div class="node-row" style="gap:4px; flex-wrap:wrap;">
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">الإمام مالك</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">سفيان الثوري</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">ابن عيينة</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">حماد بن زيد</div>
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">التشخيص والتحليل الهندسي:</div>
+          <div class="item-desc">
+            • <strong>هيكل الشبكة:</strong> يمثل الإسناد مساراً خطياً أحادياً (Bottleneck / Pipeline) في 4 طبقات متتالية، تلاه انتشار شجري واسع (Fan-out).<br>
+            • <strong>الحكم النقدي:</strong> غريب مطلق في مبتدئه، مشهور متواتر استفاضة في منتهاه. صححه الأئمة قاطبة لرسوخ وضبط حلقاته الأربع، مما يثبت أن مجرد انفراد الثقة الضابط لا يقدح قط في صحة الرواية.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحالة الثانية: حديث لا نكاح إلا بولي -->
+    <div class="card" style="border: 2px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>الحالة (2): حديث «لا نكاح إلا بولي» (الاختلاف على المدار والترجيح)</span>
+        <span class="pill pill-amber">معركة التعليل</span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:9px; color:#475569; margin-bottom:2px;">
+          <strong>النص:</strong> «لا نكاح إلا بولي» [الترمذي، أبو داود، ابن ماجه، أحمد]
+        </div>
+
+        <!-- مخطط الشجرة المعقد -->
+        <div class="graph-container">
+          <div class="node-row">
+            <div class="node-box node-gold">رسول الله ﷺ</div>
+          </div>
+          <div class="connector-arrow">▲ (خلاف في الرفع والاتصال) ▲</div>
+          <div class="node-row" style="gap:20px;">
+            <div class="node-box node-teal" style="min-width:100px;">أبو موسى الأشعري</div>
+            <div class="node-box node-red" style="min-width:100px; font-size:8.5px;">[سقط الصحابي: إرسال]</div>
+          </div>
+          <div class="connector-arrow">▲ ───────────────── ▲</div>
+          <div class="node-row">
+            <div class="node-box node-navy">أبو بردة بن أبي موسى الأشعري (التابعي)</div>
+          </div>
+          <div class="connector-arrow">▲ [المدار المشترك الذي وقع عليه الاختلاف] ▲</div>
+          <div class="node-row">
+            <div class="node-box node-purple" style="font-size:10px; border-width:2px;">أبو إسحاق السبيعي (مدار الكوفة)</div>
+          </div>
+          <div class="connector-arrow">↓↓ [تفرع الرواة عن أبي إسحاق إلى فريقين] ↓↓</div>
+          <div class="node-row" style="gap:10px;">
+            <div class="node-box node-emerald" style="min-width:120px; font-size:8.5px; border-color:#059669;">
+              <strong>إسرائيل بن يونس + شريك</strong><br>
+              روياه: موصولاً مرفوعاً
+            </div>
+            <div class="node-box node-rose" style="min-width:120px; font-size:8.5px; border-color:#e11d48;">
+              <strong>سفيان الثوري + شعبة</strong><br>
+              روياه: مرسلاً منقطعاً
+            </div>
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#fffdfa; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">فك اللغز وحكم جهابذة العلل:</div>
+          <div class="item-desc">
+            • <strong>معضلة النقد الظاهري:</strong> شعبة والثوري هما أئمة الحفظ وروايتهما مرسلة، بينما إسرائيل دونهما فروايته موصولة.<br>
+            • <strong>قرار أئمة النقد (البخاري والترمذي وعلي بن المديني):</strong> رجّحوا رواية إسرائيل الموصولة! والعلة: إسرائيل هو حفيد أبي إسحاق، كان ملازماً لجده وأحفظ الناس لحديثه وصاحب كتابه الأصلي، بينما سمع شعبة والثوري من أبي إسحاق في المذاكرة. فقُدّمت خصوصية الملازمة على مجرد جلالة الحفظ.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>تحليل شبكات الأسانيد ونمذجة العلل والمدارات عملياً • ص 3 من 3</div>
+  </div>
+</div>
+
+</body>
+</html>

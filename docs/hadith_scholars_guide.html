@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دليل أئمة ومصنفات علوم الحديث ومصطلحه</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    max-height: 210mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+    padding: 10mm 12mm 8mm 12mm;
+    background: #f8fafc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-title {
+    font-size: 11px;
+    color: #0f766e;
+    font-weight: 700;
+  }
+  .badge-page {
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 5px;
+    margin-top: 6px;
+    font-size: 9.5px;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .footer-left {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-header {
+    padding: 5px 10px;
+    font-weight: 800;
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-header-teal { background: #0f766e; color: #ffffff; }
+  .card-header-slate { background: #1e293b; color: #ffffff; }
+  .card-header-navy { background: #1e3a8a; color: #ffffff; }
+  .card-header-amber { background: #b45309; color: #ffffff; }
+  .card-header-emerald { background: #047857; color: #ffffff; }
+  .card-header-rose { background: #be123c; color: #ffffff; }
+  .card-header-purple { background: #6b21a8; color: #ffffff; }
+
+  .card-body {
+    padding: 7px 10px;
+    font-size: 10px;
+    line-height: 1.45;
+    color: #334155;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .item-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 5px 8px;
+  }
+  .item-title {
+    font-weight: 800;
+    font-size: 10.5px;
+    color: #0f172a;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .item-desc {
+    font-size: 9.5px;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .book-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px dashed #e2e8f0;
+    padding: 3px 0;
+  }
+  .book-row:last-child {
+    border-bottom: none;
+  }
+  .book-name {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 9.8px;
+  }
+  .book-author {
+    color: #0f766e;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .book-note {
+    font-size: 8.8px;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 8.5px;
+    font-weight: 700;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-red { background: #ffe4e6; color: #9f1239; }
+  .pill-purple { background: #f3e8ff; color: #6b21a8; }
+  .pill-slate { background: #e2e8f0; color: #334155; }
+
+  .hero-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .hero-text h2 {
+    font-size: 13px;
+    color: #38bdf8;
+    margin-bottom: 2px;
+    font-weight: 800;
+  }
+  .hero-text p {
+    font-size: 10px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+
+  .subgrid-books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">أمهات كتب المصطلح وعلم العلل</span>
+      </div>
+      <div class="sub-title">المحور الأول: التدوين التاريخي لقواعد المصطلح، وأساطين نقد العلل الخفية ومصنفاتهم</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (1)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>التسلسل التاريخي لتدوين أصول الحديث (من الإفراد إلى التحقيق والاستقرار)</h2>
+      <p>مرّ تدوين مصطلح الحديث بأربع مراحل كبرى: مرحلة **التأسيس والإفراد** (الرامهرمزي والحاكم)، ثم مرحلة **التقعيد والاستقصاء** (الخطيب البغدادي)، ثم مرحلة **الجمع والتهذيب** (ابن الصلاح)، وأخيراً مرحلة **التحرير والنكت والتنقيح المعياري** (العراقي، ابن حجر العسقلاني، السيوطي، والسخاوي).</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:10px; padding:4px 10px; font-weight:800;">أمهات مصادر الرواية والدراية</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- العمود الأيمن: أمهات كتب المصطلح -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>أمهات كتب مصطلح الحديث (التسلسل المنهجي التدويني)</span>
+        <span class="pill pill-green">عمد الدراية</span>
+      </div>
+      <div class="card-body">
+        <div class="subgrid-books">
+          <div class="item-box">
+            <div class="book-name">«المحدث الفاصل بين الراوي والواعي»</div>
+            <div class="book-author">القاضي أبو محمد الرامهرمزي (ت 360هـ)</div>
+            <div class="book-note">أول مصنف مستقل جامع لأصول الرواية وقواعد التحديث وآدابه.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«معرفة علوم الحديث»</div>
+            <div class="book-author">الحاكم النيسابوري (ت 405هـ)</div>
+            <div class="book-note">هذّب أنواع الحديث وجعلها في 52 نوعاً، مستنبطاً من عمل المتقدمين.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«الكفاية في علم الرواية»</div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+            <div class="book-note">عمدة المتأخرين وقانون نقد الأسانيد، وكل من جاء بعده عيال عليه.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«الإلماع إلى معرفة أصول الرواية»</div>
+            <div class="book-author">القاضي عياض اليحصبي (ت 544هـ)</div>
+            <div class="book-note">أدق كتاب في ضبط طرق التحمل الثمانية وصيغ الأداء ومناهج التقييد.</div>
+          </div>
+          <div class="item-box" style="grid-column: span 2; background:#f0fdf4; border-color:#86efac;">
+            <div class="book-name">«علوم الحديث» (مقدمة ابن الصلاح) — الإمام عثمان بن الصلاح الشهرزوري (ت 643هـ)</div>
+            <div class="book-note">أشهر كتب المصطلح قاطبة، جمع فيه شتات كلام الخطيب والمتقدمين في 65 نوعاً، ودارت عليه كل مصنفات المتأخرين اختصاراً وشرحاً ونظماً ومعارضة.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«ألفية العراقي» وشرحها «فتح المغيث»</div>
+            <div class="book-author">الحافظ زين الدين العراقي (ت 806هـ)</div>
+            <div class="book-note">نظم مقدمة ابن الصلاح في 1002 بيت وزاد عليها فوائد ونكت نفيسة.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«نخبة الفكر في مصطلح أهل الأثر» وشرحها</div>
+            <div class="book-author">الحافظ ابن حجر العسقلاني (ت 852هـ)</div>
+            <div class="book-note">أدق ترتيب منطقي وتقسيم حصري لمصطلح الحديث عبر السبر والتقسيم.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«تدريب الراوي في شرح تقريب النواوي»</div>
+            <div class="book-author">الحافظ جلال الدين السيوطي (ت 911هـ)</div>
+            <div class="book-note">موسوعة جامعة بسطت مسائل التقريب ووسعت الأنواع إلى 93 نوعاً.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«فتح المغيث بشرح ألفية الحديث»</div>
+            <div class="book-author">شمس الدين السخاوي (ت 902هـ)</div>
+            <div class="book-note">أوسع وأشمل شروح مصطلح الحديث تحريراً للأقوال وتحقيقاً للمصطلحات.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الأيسر: أساطين ومصنفات علم العلل -->
+    <div class="card" style="border: 2px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>علم علل الحديث (الأئمة الأساطين والمصنفات العمدة)</span>
+        <span class="pill pill-amber">أشرف وأدق الفنون</span>
+      </div>
+      <div class="card-body" style="background: #fffdfa;">
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أئمة النقد التأسيسي للعلل:</div>
+          <div class="item-desc">
+            • <strong>شعبة بن الحجاج (ت 160هـ):</strong> أمير المؤمنين في الحديث وأول من فتش بالعراق عن أسباب الأحاديث.<br>
+            • <strong>يحيى بن سعيد القطان (ت 198هـ) وعبد الرحمن بن مهدي (ت 198هـ):</strong> مدار نقد الأسانيد والكشف عن العلل.<br>
+            • <strong>علي بن المديني (ت 234هـ):</strong> شيخ البخاري في العلل، صاحب «كتاب العلل» وهو أعلم أهل زمانه باختلاف الطرق.
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أشهر المصنفات المحررة في العلل:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل ومعرفة الرجال»</div>
+              <div class="book-note">مسائل الأئمة ورواية ابنه عبد الله بن أحمد، كاشفة لمناهج المتقدمين.</div>
+            </div>
+            <div class="book-author">الإمام أحمد بن حنبل (ت 241هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«علل الحديث» (موسوعة أبي حاتم وأبي زرعة)</div>
+              <div class="book-note">جمع فيه ابن أبي حاتم مرويات أبيه وأبي زرعة في تمييز دقائق العلل.</div>
+            </div>
+            <div class="book-author">ابن أبي حاتم الرازي (ت 327هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل الكبير» و«العلل الصغير»</div>
+              <div class="book-note">ختم به جامعه وشرح فيه شرطه وطرق الأئمة في نقد الحديث وتصحيحه.</div>
+            </div>
+            <div class="book-author">الإمام أبو عيسى الترمذي (ت 279هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل الواردة في الأحاديث النبوية» (15 مجلداً)</div>
+              <div class="book-note">أعظم وأوسع كتاب كشفاً لعلل الأسانيد، أملاه حفظاً من غير كتاب.</div>
+            </div>
+            <div class="book-author">الإمام أبو الحسن الدارقطني (ت 385هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«شرح علل الترمذي»</div>
+              <div class="book-note">أنفس كتاب أصّل لقواعد المتقدمين في الإعلال والترجيح بين الروايات.</div>
+            </div>
+            <div class="book-author">الحافظ ابن رجب الحنبلي (ت 795هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>وثيقة مرجعية ببليوغرافية شاملة • ص 1 من 3</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">مصنفات وأعلام علوم السند والرواة</span>
+      </div>
+      <div class="sub-title">المحور الثاني: مراجع الجرح والتعديل، تواريخ الرواة، الطبقات، المؤتلف والمختلف، والمبهمات</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (2)</div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- 1. الجرح والتعديل -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. مصنفات الجرح والتعديل ونقد الرجال</span>
+        <span class="pill pill-blue">ميزان الرواة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«التاريخ الكبير» و«الضعفاء الصغير»</div>
+          <div class="book-author">الإمام محمد بن إسماعيل البخاري (ت 256هـ)</div>
+          <div class="book-note">أصل تراجم الرواة ونقدهم بالعبارات الدقيقة المتزنة.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الجرح والتعديل» (9 مجلدات)</div>
+          <div class="book-author">عبد الرحمن بن أبي حاتم الرازي (ت 327هـ)</div>
+          <div class="book-note">العمدة الأوسع الذي استوعب أحكام أحمد ويحيى والرازيين.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الثقات» و«المجروحين من المحدثين»</div>
+          <div class="book-author">الإمام ابن حبان البستي (ت 354هـ)</div>
+          <div class="book-note">تفريق منهجي بين الثقات والضعفاء مع إيضاح علل الرواية.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الكامل في ضعفاء الرجال»</div>
+          <div class="book-author">أبو أحمد ابن عدي الجرجاني (ت 365هـ)</div>
+          <div class="book-note">أجمع كتاب في ذكر الضعفاء واستقصاء غرائب مروياتهم.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«ميزان الاعتدال في نقد الرجال»</div>
+          <div class="book-author">الإمام شمس الدين الذهبي (ت 748هـ)</div>
+          <div class="book-note">أعدل كتاب وأشمله في نقد المتروكين والضعفاء والمتكلم فيهم.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«تهذيب الكمال» وتجريداته</div>
+          <div class="book-author">المزي (ت 742هـ) / ابن حجر (ت 852هـ)</div>
+          <div class="book-note">موسوعة رجال الكتب الستة، وهذبه ابن حجر في «تهذيب التهذيب» و«تقريب التهذيب».</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. التواريخ والوفيات والطبقات -->
+    <div class="card">
+      <div class="card-header card-header-slate">
+        <span>2. تواريخ الرواة والوفيات والطبقات</span>
+        <span class="pill pill-slate">ضبط الزمان والأجيال</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f172a;">أ. مصنفات تواريخ الرواة والوفيات:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تاريخ بغداد» (14 مجلداً)</div>
+              <div class="book-note">ترجم فيه لرواة الحديث والعلماء الذين دخلوا بغداد.</div>
+            </div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تاريخ دمشق» (80 مجلداً)</div>
+              <div class="book-note">أعظم تاريخ جامع لتراجم الرواة والشاميين ونقلة الآثار.</div>
+            </div>
+            <div class="book-author">ابن عساكر (ت 571هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«سير أعلام النبلاء» و«تاريخ الإسلام»</div>
+              <div class="book-note">تراجم نقدية استوعبت الرواة عبر القرون مع التحقيق.</div>
+            </div>
+            <div class="book-author">الإمام الذهبي (ت 748هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#0f172a;">ب. مصنفات طبقات الرواة:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الطبقات الكبرى»</div>
+              <div class="book-note">أقدم وأشمل كتاب في ترتيب الصحابة والتابعين طبقات.</div>
+            </div>
+            <div class="book-author">محمد بن سعد (ت 230هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«طبقات خليفة بن خياط»</div>
+              <div class="book-note">تقسيم الرواة حسب الأمصار وطبقات الأجيال.</div>
+            </div>
+            <div class="book-author">خليفة بن خياط (ت 240هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تذكرة الحفاظ»</div>
+              <div class="book-note">طبقات أئمة الحديث وجهابذة التوثيق عبر العصور.</div>
+            </div>
+            <div class="book-author">الإمام الذهبي (ت 748هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المؤتلف والمختلف والمبهمات -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>3. المؤتلف والمختلف والمبهمات والمدلسين</span>
+        <span class="pill pill-green">صيانة الأسماء</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">أ. المؤتلف والمختلف والمشتبه (دفع التصحيف):</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«المؤتلف والمختلف»</div>
+              <div class="book-note">أول مصنف واسع محرَّر في ضبط الأسماء المتشابهة خطاً.</div>
+            </div>
+            <div class="book-author">الإمام الدارقطني (ت 385هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الإكمال في رفع الارتياب» (8 مجلدات)</div>
+              <div class="book-note">أعظم ديوان صنف في ضبط أسماء الرواة وأنسابهم وكناهم.</div>
+            </div>
+            <div class="book-author">ابن ماكولا (ت 475هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تبصير المنتبه بتحرير المشتبه»</div>
+              <div class="book-note">تحرير بديع محكم لما يشتبه من أسماء النقلة.</div>
+            </div>
+            <div class="book-author">ابن حجر العسقلاني (ت 852هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">ب. المبهمات والوحدان والمدلسين:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الأسماء المبهمة في الأنباء المحكمة»</div>
+              <div class="book-note">كشف من قيل فيه: "عن فلان" أو "عن امرأة/رجل".</div>
+            </div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«كتاب المنفردات والوحدان»</div>
+              <div class="book-note">الرواة الذين لم يروِ عنهم سوى راوٍ واحد لتقدير الجهالة.</div>
+            </div>
+            <div class="book-author">الإمام مسلم بن الحجاج (ت 261هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تعريف أهل التقديس بمراتب الموصوفين بالتدليس»</div>
+              <div class="book-note">حصر المدلسين في 5 مراتب لتمييز من يُقبل حديثه ومن يُرد.</div>
+            </div>
+            <div class="book-author">ابن حجر العسقلاني (ت 852هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>توثيق السند وحفظ تراجم النقلة شكل أضخم نظام أرشفة نقدية عرفته الحضارة البشرية • ص 2 من 3</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">علوم المتن والمصنفات المفردة في الأنواع</span>
+      </div>
+      <div class="sub-title">المحور الثالث: مراجع الغريب، مختلف الحديث، الناسخ والمنسوخ، المتواتر، والموضوعات</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (3)</div>
+  </div>
+
+  <div class="grid-4" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- 1. غريب الحديث -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>1. مصنفات غريب الحديث</span>
+        <span class="pill pill-green">معاني الألفاظ</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«غريب الحديث»</div>
+          <div class="book-author">أبو عبيد القاسم بن سلام (ت 224هـ)</div>
+          <div class="book-note">أول وأقدم كتاب أصل تفسير لغات الأحاديث النادرة بشواهد كلام العرب.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«غريب الحديث»</div>
+          <div class="book-author">إبراهيم بن إسحاق الحربي (ت 285هـ)</div>
+          <div class="book-note">توسع في إيراد الروايات وشرح غريب ألفاظ المتون.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«معالم السنن» و«غريب الحديث»</div>
+          <div class="book-author">أبو سليمان الخطابي (ت 388هـ)</div>
+          <div class="book-note">بيان معاني غريب سنن أبي داود ومتون الصحاح.</div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="book-name">«النهاية في غريب الحديث والأثر»</div>
+          <div class="book-author">مجد الدين ابن الأثير الجزري (ت 606هـ)</div>
+          <div class="book-note">أعظم وأشمل مرجع محرَّر مرتب على حروف المعجم، وهو المعتمد الأول عند كافة العلماء.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. مختلف الحديث والناسخ والمنسوخ -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>2. مختلف ومشكيل الحديث والناسخ</span>
+        <span class="pill pill-blue">دفع التعارض</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">أ. مختلف الحديث ومشكله:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«اختلاف الحديث»</div>
+              <div class="book-note">أول من أصّل لقواعد الجمع والتوفيق والترجيح.</div>
+            </div>
+            <div class="book-author">الإمام الشافعي (ت 204هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تأويل مختلف الحديث»</div>
+              <div class="book-note">رد علمي رصين على شبهات الطاعنين في المتون.</div>
+            </div>
+            <div class="book-author">ابن قتيبة الدينوري (ت 276هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«شرح مشكل الآثار» (16 مجلداً)</div>
+              <div class="book-note">أوسع موسوعة في دفع التعارض وفقه النصوص.</div>
+            </div>
+            <div class="book-author">أبو جعفر الطحاوي (ت 321هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">ب. الناسخ والمنسوخ وأسباب الورود:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الاعتبار في الناسخ والمنسوخ»</div>
+              <div class="book-note">أدق كتاب في بيان المتقدم والمتأخر في الأحكام.</div>
+            </div>
+            <div class="book-author">أبو بكر الحازمي (ت 584هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«اللمع في أسباب ورود الحديث»</div>
+              <div class="book-note">حصر أسباب ورود النصوص لفهم مقاصدها.</div>
+            </div>
+            <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المتواتر والقدسي -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>3. الحديث المتواتر والقدسي</span>
+        <span class="pill pill-amber">أنواع خاصة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">أ. مصنفات الحديث المتواتر:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الأزهار المتناثرة في الأخبار المتواترة»</div>
+              <div class="book-note">حصر الأحاديث التي بلغت رتبة التواتر اللفظي والمعنوي.</div>
+            </div>
+            <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«قطف الأزهار المتناثرة»</div>
+              <div class="book-note">تهذيب وتلخيص موجز للأزهار المتناثرة.</div>
+            </div>
+            <div class="book-author">السيوطي (ت 911هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«نظم المتناثر من الحديث المتواتر»</div>
+              <div class="book-note">استوعب ما يقارب 310 أحاديث متواترة مع تخريجها.</div>
+            </div>
+            <div class="book-author">محمد بن جعفر الكتاني (ت 1345هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">ب. مصنفات الأحاديث القدسية:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الإتحافات السنية بالأحاديث القدسية»</div>
+              <div class="book-note">جمع الروايات المضافة إلى الله تعالى وتصنيفها.</div>
+            </div>
+            <div class="book-author">محمد المدني (ت 1200هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«جامع الأحاديث القدسية»</div>
+              <div class="book-note">موسوعة معاصرة مسندة ومحققة للروايات القدسية.</div>
+            </div>
+            <div class="book-author">لجنة من كبار علماء الحديث</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. الموضوعات والضعيفة -->
+    <div class="card">
+      <div class="card-header card-header-rose">
+        <span>4. الأحاديث الموضوعة والضعيفة</span>
+        <span class="pill pill-red">صيانة الشريعة من الكذب</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«كتاب الموضوعات»</div>
+          <div class="book-author">ابن الجوزي (ت 597هـ)</div>
+          <div class="book-note">أشهر مصنف مستقل في جمع الأحاديث المكذوبة (وفيه بعض التشدد في الحكم).</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«اللآلئ المصنوعة في الأحاديث الموضوعة»</div>
+          <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          <div class="book-note">تعقب على ابن الجوزي وحرّر ما لا يصل إلى رتبة الوضع.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الفوائد المجموعة في الأحاديث الموضوعة»</div>
+          <div class="book-author">محمد بن علي الشوكاني (ت 1250هـ)</div>
+          <div class="book-note">تحقيق متين مرتب حسب الأبواب الفقهية والعقدية.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«سلسلة الأحاديث الضعيفة والموضوعة»</div>
+          <div class="book-author">محمد ناصر الدين الألباني (ت 1420هـ)</div>
+          <div class="book-note">موسوعة حديثية معاصرة استوعبت آلاف الروايات الضعيفة في 14 مجلداً.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>المكتبة الحديثية الإسلامية تمثل أضخم نتاج فكري وتوثيقي ونقدي في تاريخ الثقافة الإنسانية • ص 3 من 3</div>
+  </div>
+</div>
+
+</body>
+</html>

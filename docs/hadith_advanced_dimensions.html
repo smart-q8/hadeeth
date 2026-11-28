@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الأبعاد المتقدمة لعلوم الحديث: الفقه الأصولي، نقد المتون، الاستشراق، وجغرافيا النقاد</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    max-height: 210mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+    padding: 9mm 11mm 7mm 11mm;
+    background: #f8fafc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  .main-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-title {
+    font-size: 10.5px;
+    color: #0f766e;
+    font-weight: 700;
+  }
+  .badge-page {
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+    margin-top: 5px;
+    font-size: 9px;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .footer-left {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Hero Box */
+  .hero-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .hero-text h2 {
+    font-size: 12.5px;
+    color: #38bdf8;
+    margin-bottom: 2px;
+    font-weight: 800;
+  }
+  .hero-text p {
+    font-size: 9.8px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 7px;
+  }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-header {
+    padding: 4px 9px;
+    font-weight: 800;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-header-teal { background: #0f766e; color: #ffffff; }
+  .card-header-slate { background: #1e293b; color: #ffffff; }
+  .card-header-navy { background: #1e3a8a; color: #ffffff; }
+  .card-header-amber { background: #b45309; color: #ffffff; }
+  .card-header-emerald { background: #047857; color: #ffffff; }
+  .card-header-rose { background: #be123c; color: #ffffff; }
+  .card-header-purple { background: #6b21a8; color: #ffffff; }
+
+  .card-body {
+    padding: 6px 9px;
+    font-size: 9.5px;
+    line-height: 1.42;
+    color: #334155;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+  }
+
+  .item-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 4px 7px;
+  }
+  .item-title {
+    font-weight: 800;
+    font-size: 10px;
+    color: #0f172a;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .item-desc {
+    font-size: 9px;
+    color: #475569;
+    line-height: 1.38;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-size: 8px;
+    font-weight: 700;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-red { background: #ffe4e6; color: #9f1239; }
+  .pill-purple { background: #f3e8ff; color: #6b21a8; }
+  .pill-slate { background: #e2e8f0; color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 10 (اللوحة 1) ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">الأفق الفقهي والأصولي: توليد الأحكام وخلاف المذاهب الأربعة</span>
+      </div>
+      <div class="sub-title">المحور الفقهي: كيف تحولت القواعد الحديثية الإسنادية إلى أصول لتفريعات الأحكام الفقهية وتمايز المذاهب</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (10)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>أثر قواعد مصطلح الحديث في بناء الفقه الإسلامي واختلاف الأئمة</h2>
+      <p>لم يكن علم الحديث ترفاً نظرياً، بل كان المحرك الرئيس لتشكل المذاهب الفقهية؛ فاختلاف الأئمة الأربعة (أبو حنيفة، مالك، الشافعي، وأحمد) في قبول المراسيل، أو تقديم خبر الآحاد على القياس، أو العمل بحديث أهل المدينة، هو المنبع الذي سالت منه آلاف الفروع الفقهية.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:9.5px; padding:3px 9px; font-weight:800;">ثمرة الإسناد في الفقه</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. المراسيل والآحاد -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. تمايز المذاهب في شروط قبول الرواية</span>
+        <span class="pill pill-blue">أصول المذاهب</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">حجية الحديث المرسل:</div>
+          <div class="item-desc">
+            • <strong>أبو حنيفة ومالك:</strong> مرسل الثقة حجة شرعية مقبولة؛ إذ جزم الثقة بالرواية يدل على تعديله لمن سقط.<br>
+            • <strong>الشافعي:</strong> لا يُقبل المرسل إلا إذا اعتضد (بمرسل آخر، أو قول صحابي، أو عمل أكثر أهل العلم، أو كان من مراسيل كبار التابعين كسعيد بن المسيب).<br>
+            • <strong>أحمد بن حنبل:</strong> يقدم المرسل والضعيف غير المتروك على القياس المحض والآراء المجردة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">خبر الآحاد مقابل القياس والأصول:</div>
+          <div class="item-desc">
+            • <strong>الحنفية:</strong> يشترطون ألا يخالف الآحاد الأصول العامة القطعية، وألا يكون فيما تعم به البلوى.<br>
+            • <strong>المالكية:</strong> يقدمون «عمل أهل المدينة» المتوارث والقياس الجلي على خبر الآحاد الفرد.<br>
+            • <strong>الشافعية والحنابلة:</strong> يوجبون تقديم الحديث الصحيح على كل قياس مهما كان.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. دراسة حالة مس الذكر -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>2. دراسة تطبيقية: مسألة مس الذكر والوضوء</span>
+        <span class="pill pill-green">دراسة مقارنة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">تعارض النصين في المسألة:</div>
+          <div class="item-desc">
+            • <strong>حديث بسرة بنت صفوان:</strong> «من مس ذكره فليتوضأ» (أخرجه أحمد وأصحاب السنن وصححه الترمذي والدارقطني).<br>
+            • <strong>حديث طلق بن علي:</strong> سئل النبي ﷺ عن مس الذكر فقال: «هل هو إلا بضعة منك؟» (أخرجه أبو داود والترمذي).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">كيف وجهت المذاهب هذا التعارض؟</div>
+          <div class="item-desc">
+            1. <strong>الشافعي وأحمد:</strong> قالا بوجوب الوضوء؛ ورجحا حديث بسرة لصحة سنده وكثرة طرقه، أو اعتبرا حديث بسرة ناسخاً لحديث طلق لأن طلقاً قدم المدينة في أول الهجرة أثناء بناء المسجد.<br>
+            2. <strong>أبو حنيفة:</strong> قال لا وضوء؛ رجح حديث طلق لموافقته للأصل والبراءة الأصلية، وضعّف حديث بسرة بالاضطراب وتفرد امرأة بما تعم به البلوى.<br>
+            3. <strong>مالك (التوفيق):</strong> حمل الأمر على الاستحباب (ينقض مع الشهوة دون غيرها) إعمالاً للنصين.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. دراسة بيع الغرر والشروط -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>3. دراسة تطبيقية: بيوع الغرر والشروط في العقود</span>
+        <span class="pill pill-amber">فقه المعاملات</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">قاعدة «نهى رسول الله عن بيع الغرر»:</div>
+          <div class="item-desc">
+            حديث صحيح أخرجه مسلم عن أبي هريرة؛ اتفق الفقهاء على أصله لكنهم تباينوا في تحديد حد «الغرر المؤثر»:<br>
+            • المالكية توسعوا في استثناء «الغرر اليسير» للحاجة وعموم البلوى كبيع الثمار بعد بدو صلاح بعضها.<br>
+            • الشافعية ضيقوا الشروط جداً طلباً لليقين الحسابي في العقد.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">تعارض أحاديث الشروط مع البيع:</div>
+          <div class="item-desc">
+            • حديث «لا يحل سلف وبيع ولا شرطان في بيع» مقابل حديث جابر بن عبد الله لما اشترى منه النبي ﷺ بعيره «واستثنى حملانه إلى المدينة».<br>
+            • استنبط ابن تيمية وأحمد من حديث جابر أن **الأصل في الشروط والعقود الحل والإباحة** ما لم تصادم نصاً تحريمياً قطيعاً.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>الأفق الفقهي والأصولي: كيف يولد الحكم الفقهي من الأسانيد • ص 1 من 3 (ص 10 من الأطلس)</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 11 (اللوحة 2) ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">نقد المتون، استدراكات الصحابة، وتفكيك المناهج الاستشراقية</span>
+      </div>
+      <div class="sub-title">المحور المعرفي والنقدي: نقد المتن عند كبار الصحابة (السيدة عائشة)، ودحض نظريات شاخت عبر منهج هارالد موتسكي</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (11)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>المواجهة المعرفية: أصالة نقد المتن الإسلامي وتهافت شبهات الاستشراق الحديث</h2>
+      <p>لم يغفل المحدثون نقد المتن كما يزعم المستشرقون، بل بدأ نقد المتن مبكراً مع كبار الصحابة كالسيدة عائشة رضي الله عنها بعرض الروايات على محكم القرآن. وفي العصر الحديث، أسقطت أبحاث المستشرق الألماني «هارالد موتسكي» أوهام «شاخت» و«غولدتسيهر» بإثبات صحة وتاريخية الأسانيد عبر التحليل المقارن.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-purple" style="font-size:9.5px; padding:3px 9px; font-weight:800;">حوار الحضارات والنقد الحديثي</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. استدراكات السيدة عائشة -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>1. استدراكات عائشة رضي الله عنها (نقد المتن المبكر)</span>
+        <span class="pill pill-green">أصالة نقد المتن</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">كتاب «الإجابة لما استدركته عائشة على الصحابة»:</div>
+          <div class="item-desc">
+            أفرد الإمام بدر الدين الزركشي (ت 794هـ) مؤلفاً بديعاً جمع فيه استدراكات أم المؤمنين على كبار الصحابة نقدياً:
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">أبرز الأمثلة المنهجية التطبيقية:</div>
+          <div class="item-desc">
+            • <strong>مسألة تعذيب الميت ببكاء أهله:</strong> لما روى عمر وابنه رضي الله عنهما: «إن الميت يعذب ببكاء أهله»، ردت عائشة: <em>«يرحم الله أبا عبد الرحمن، لم يكذب ولكنه وهم؛ إنما مر النبي ﷺ على يهودية يُبكى عليها فقال: إنهم ليبكون عليها وإنها لتعذب في قبرها، وحسبكم القرآن: ﴿وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ﴾»</em>.<br>
+            • <strong>مسألة رؤية الله ليلة الإسراء:</strong> لما روي أن النبي ﷺ رأى ربه، ردت عائشة بمحكم قوله تعالى: ﴿لَّا تُدْرِكُهُ الْأَبْصَارُ وَهُوَ يُدْرِكُ الْأَبْصَارَ﴾ وقوله: ﴿وَمَا كَانَ لِبَشَرٍ أَن يُكَلِّمَهُ اللَّهُ إِلَّا وَحْياً﴾.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. نظرية شاخت -->
+    <div class="card">
+      <div class="card-header card-header-rose">
+        <span>2. نظرية المدار المشترك (Joseph Schacht)</span>
+        <span class="pill pill-red">فرضية الاستشراق</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#be123c;">فرضية "المدار المشترك" (The Common Link):</div>
+          <div class="item-desc">
+            زعم المستشرق الألماني/الهولندي <strong>جوزيف شاخت (1950م)</strong> أن الإسناد النبوي لم ينشأ إلا في منتصف القرن الثاني الهجري:<br>
+            • ادعى أن الراوي الذي يمثل «المدار المشترك» (Common Link كالزهري أو قتادة) هو واضع الحديث الحقيقي ومخترع متنه.<br>
+            • زعم أن الأسانيد التي تصعد قبله إلى الصحابة والنبي ﷺ هي مجرد أسانيد مختلقة بأثر رجعي (**Back-projection**) لإضفاء الشرعية الدينية على الآراء الفقهية المتأخرة!
+          </div>
+        </div>
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#9f1239;">ثغرة فرضية شاخت:</div>
+          <div class="item-desc">
+            افترض شاخت فراغاً تشريعياً وتوثيقياً كاملاً في القرن الأول، وتجاهل وجود الصحف والوثائق المكتوبة المبكرة، وعدم قدرته على تفسير وجود تباينات طفيفة حقيقية بين تلاميذ المدار الواحد.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. رد هارالد موتسكي -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>3. نسف الشبهة: منهج موتسكي (Isnad-cum-Matn)</span>
+        <span class="pill pill-blue">الرد العلمي الغربي</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج تحليل الإسناد والمتن المتزامن:</div>
+          <div class="item-desc">
+            قام المستشرق الألماني المعاصر <strong>هارالد موتسكي (Harald Motzki - ت 2019م)</strong> بثورة منهجية في الأكاديميا الغربية:<br>
+            • أجرى دراسات إحصائية مقارنة دقيقة على نصوص «مصنف عبد الرزاق» و«مصنف ابن أبي شيبة» ومرويات الزهري وعطاء بن أبي رباح.<br>
+            • <strong>النتيجة الحاسمة:</strong> أثبت أن الفروق اللفظية الدقيقة في متون التلاميذ تثبت استحالة اختلاق المتون من قبل المدار المشترك، وأن الرواية تعود بأمانة علمية موثقة إلى الثلث الأخير من القرن الأول الهجري (زمن الصحابة والتابعين).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">اعتراف الأكاديميا العالمية:</div>
+          <div class="item-desc">
+            أكد موتسكي أن منهج نقاد الحديث المسلمين في تتبع المدارات والعلل كان أسبق وأدق من مناهج النقد التاريخي الغربي بقرون متطاولة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>المحور المعرفي والنقدي: أصالة نقد المتن ودحض دعاوى الاستشراق • ص 2 من 3 (ص 11 من الأطلس)</div>
+  </div>
+</div>
+
+<!-- ================= PAGE 12 (اللوحة 3) ================= -->
+<div class="page">
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">جغرافيا الرواية ومدارس الأمصار وميزان طبقات النقاد</span>
+      </div>
+      <div class="sub-title">المحور الجغرافي والطبقي: خريطة مراكز الحديث في العالم الإسلامي، وتصنيف الأئمة بين التشدد والاعتدال والتساهل</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (12)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>الجغرافيا النقدية: تمايز مدارس الأمصار وميزان العدالة في تقييم الرواة</h2>
+      <p>تأثرت رواية الحديث ببيئات الأمصار وعادات أصحابها؛ فتميزت البصرة بنقد الألفاظ والتشدد، والكوفة بالاتساع والإسناد، والمدينة بالفقه والعمل. ولضبط أحكام الجرح والتعديل، صنّف العلماء كبار النقاد إلى ثلاث طبقات (متعنت، معتدل، ومتساهل) لموازنة أحكامهم موازنة موضوعية دقيقة.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-gold" style="font-size:9.5px; padding:3px 9px; font-weight:800; background:#fef3c7; color:#92400e;">خرائط الرواة والموازين</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- العمود الأيمن: مدارس الأمصار -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>خريطة مراكز الرواية ومدارس الأمصار الكبرى</span>
+        <span class="pill pill-green">جغرافيا الحديث</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">1. مدرسة المدينة المنورة (عاصمة السنة والعمل):</div>
+          <div class="item-desc">
+            عمدة الرواية الصحيحة الخالية من الغرائب. أعلامها: فقهاء المدينة السبعة، سعيد بن المسيب، نافع مولى ابن عمر، ابن شهاب الزهري، والإمام مالك بن أنس. تميزت بموافقة الحديث لعمل أهل المدينة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">2. مدرسة مكة المكرمة (التفسير والمناسك):</div>
+          <div class="item-desc">
+            تأسست على مرويات عبد الله بن عباس. أعلامها: مجاهد بن جبر، عطاء بن أبي رباح، عمرو بن دينار، وسفيان بن عيينة. مرجع الأمة في فقه المناسك والتفسير النبوي.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">3. مدرسة البصرة (مهد التفتيش والنقد الصارم للرجال):</div>
+          <div class="item-desc">
+            أشد الأمصار تحرياً وضبطاً لحروف الأحاديث. أعلامها: الحسن البصري، محمد بن سيرين، قتادة، أيوب السختياني، شعبة بن الحجاج، يحيى بن سعيد القطان، وحماد بن زيد.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">4. مدرسة الكوفة (مدرسة الرأي والآثار الفقهية):</div>
+          <div class="item-desc">
+            تأسست على روايات علي بن أبي طالب وعبد الله بن مسعود. أعلامها: علقمة، إبراهيم النخعي، الشعبي، أبو إسحاق السبيعي، الأعمش، وسفيان الثوري. كثر فيها التدليس وتفريع الفقه.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">5. مدرسة الشام ومصر:</div>
+          <div class="item-desc">
+            الشام رائدة فقه المغازي والسير (الأوزاعي، مكحول). ومصر اشتهرت بحفظ كتب الليث بن سعد، عبد الله بن وهب، ويونس بن يزيد الأيلي.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الأيسر: ميزان النقاد -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>ميزان طبقات النقاد في الجرح والتعديل</span>
+        <span class="pill pill-amber">معيار التوثيق</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#be123c;">1. المتشددون (المتعنتون في نقد الرجال):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> يحيى بن معين، أبو حاتم الرازي، النسائي، ابن حبان (في كتاب المجروحين)، والجوزجاني.<br>
+            • <strong>المنهج:</strong> يغمزون الراوي بالخطأ اليسير، ويجرحون بما لا يقتضي رد الرواية، وإذا وثقوا راوياً فهو في أعلى درجات الصحة (توثيقهم ذهب خالص، وجرحهم يحتاج إلى تثبت ومقارنة).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">2. المعتدلون والمنصفون (أهل التوسط والميزان):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> أحمد بن حنبل، البخاري، مسلم، أبو زرعة الرازي، علي بن المديني، الدارقطني، الذهبي، وابن حجر العسقلاني.<br>
+            • <strong>المنهج:</strong> أحكامهم هي العمدة وميزان الاعتدال في الأمة؛ ينظرون إلى مجموع مرويات الراوي ونسبة خطئه إلى صوابه دون تعسف أو تساهل.
+          </div>
+        </div>
+        <div class="item-box" style="background:#f8fafc; border-color:#cbd5e1;">
+          <div class="item-title" style="color:#1e3a8a;">3. المتساهلون (أهل السعة والترخص):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> الحاكم النيسابوري (في المستدرك)، الترمذي (في بعض تحسيناته)، وابن حبان (في توثيق مجاهيل العين والحال بكتاب الثقات).<br>
+            • <strong>المنهج:</strong> يصححون أو يحسنون أحاديث فيها ضعف يسير أو رواة مجهولون، ولا يُعتمد توثيقهم الفردي إلا بمتابع أو قرينة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>جغرافيا الرواية ومدارس الأمصار وميزان طبقات النقاد • ص 3 من 3 (ص 12 من الأطلس)</div>
+  </div>
+</div>
+
+</body>
+</html>

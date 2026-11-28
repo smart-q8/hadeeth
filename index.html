@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرك أسانيد الحديث التفاعلي | Computational Hadithology Engine</title>
+<style>
+  :root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-panel: #0b1120;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-teal: #0d9488;
+    --accent-teal-light: #14b8a6;
+    --accent-gold: #f59e0b;
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
+    --accent-red: #ef4444;
+    --accent-emerald: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Header */
+  header {
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-badge {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: white;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-title h1 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .logo-title p {
+    font-size: 11px;
+    color: var(--accent-teal-light);
+    font-weight: 600;
+  }
+
+  /* Hadith Switcher Tabs */
+  .tab-group {
+    display: flex;
+    gap: 8px;
+    background: #1e293b;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .tab-btn.active {
+    background: var(--accent-teal);
+    color: white;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.4);
+  }
+
+  /* Main Workspace */
+  .workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Graph Canvas Area */
+  .canvas-area {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+    overflow: hidden;
+  }
+
+  #graph-svg {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+
+  #graph-svg:active {
+    cursor: grabbing;
+  }
+
+  /* Control Floating Bar */
+  .graph-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 6px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-secondary);
+    z-index: 10;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* Inspector Sidebar */
+  .sidebar {
+    width: 380px;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 20;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.3);
+  }
+
+  .sidebar-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar-header h2 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--accent-teal-light);
+  }
+
+  .sidebar-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .info-card {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .info-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #334155;
+    font-size: 11.5px;
+  }
+
+  .info-row:last-child {
+    border-bottom: none;
+  }
+
+  .info-label {
+    color: var(--text-secondary);
+  }
+
+  .info-val {
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .bg-gold { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+  .bg-teal { background: rgba(13, 148, 136, 0.2); color: #2dd4bf; border: 1px solid #0d9488; }
+  .bg-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #2563eb; }
+  .bg-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid #9333ea; }
+  .bg-red { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+  .bg-emerald { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
+
+  /* SVG node styling */
+  .graph-node {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .graph-node:hover circle {
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+  }
+
+  .graph-edge {
+    stroke-width: 2px;
+    transition: stroke-width 0.2s ease;
+  }
+
+  .edge-dashed {
+    stroke-dasharray: 4, 4;
+  }
+
+  .node-label {
+    fill: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .node-subtext {
+    fill: #94a3b8;
+    font-size: 8.5px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  /* Hadith Matn Box */
+  .matn-banner {
+    background: #0b1329;
+    border: 1px solid #1e3a8a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #93c5fd;
+  }
+  .matn-banner strong {
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-group">
+    <div class="logo-badge">نظام الأسانيد الذكي</div>
+    <div class="logo-title">
+      <h1>محرك أسانيد الحديث التفاعلي (Computational Hadith Graph Engine)</h1>
+      <p>نمذجة شبكات النقل • استخراج المدارات • التحليل الزمني وفحص الرواة</p>
+    </div>
+  </div>
+
+  <div class="tab-group">
+    <button class="tab-btn active" onclick="loadCase('niyyat')">1. حديث «إنما الأعمال بالنيات»</button>
+    <button class="tab-btn" onclick="loadCase('nikah')">2. حديث «لا نكاح إلا بولي» (إعلال المدار)</button>
+    <button class="tab-btn" onclick="loadCase('qullatayn')">3. حديث «القلتين» (تعدد الطرق والشواهد)</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- Interactive Canvas -->
+  <div class="canvas-area">
+    <svg id="graph-svg"></svg>
+
+    <div class="graph-controls">
+      <span style="font-weight:800; color:#f1f5f9;">دليل العقد:</span>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div><span>المصدر النبوي</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0d9488;"></div><span>الصحابة والتابعون</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a855f7;"></div><span>المدار العام (Pivot)</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div><span>أئمة المصنفات / النقلة</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div><span>سقط أو إرسال</span></div>
+      <span style="color:#64748b; margin-right:8px;">• اضغط على أي عقدة لاستعراض بطاقة الراوي وبيانات التحقق</span>
+    </div>
+  </div>
+
+  <!-- Sidebar Inspector -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>فاحص العقدة الإسنادية (Node Inspector)</h2>
+      <span id="node-tag" class="badge-tag bg-teal">صحابي</span>
+    </div>
+
+    <div class="sidebar-content">
+      <div class="matn-banner" id="case-matn">
+        <strong>متن الحديث:</strong> «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى...»
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">
+          <span>بطاقة تعريف الراوي</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">الاسم والكنية:</span>
+          <span class="info-val" id="i-name">عمر بن الخطاب رضي الله عنه</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">سنة الوفاة / الطبقة:</span>
+          <span class="info-val" id="i-death">23 هـ (كبار الصحابة)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">البلد / الإقليم:</span>
+          <span class="info-val" id="i-city">المدينة المنورة</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">الرتبة في التقريب:</span>
+          <span class="info-val" id="i-rank"><span class="badge-tag bg-gold">صحابي جليل أمير المؤمنين</span></span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">
+          <span>التحليل الإسنادي والعلاقات</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">طبيعة الاتصال بالشيخ:</span>
+          <span class="info-val" id="i-transmission">سماع مباشر قطعي من النبي ﷺ</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">التفرد / المتابعة:</span>
+          <span class="info-val" id="i-followup">تفرّد مطلق (لم يروه غيره من الصحابة)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">حالة التدليس:</span>
+          <span class="info-val" id="i-tadlis">مبرأ تماماً (لا تدليس)</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">
+          <span>التشخيص الحسابي والنقدي للحديث</span>
+        </div>
+        <p id="i-analysis" style="color: #cbd5e1; line-height:1.5; font-size:11px;">
+          يمثل هذا الإسناد نموذجاً معيارياً لـ "الانفراد الأحادي المتصل"؛ حيث انحصر الحديث في عنق زجاجة رباعي (عمر ← علقمة ← التيمي ← يحيى الأنصاري) ومع ذلك بلغ أعلى درجات الصحة الاستفاضية لتسالم الأئمة على جلالة نقلته.
+        </p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const casesData = {
+    nyyat: {
+      matn: "«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله...» [صحيح البخاري ومسلم]",
+      nodes: [
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+          name: "محمد بن عبد الله رسول الله ﷺ", death: "11 هـ", city: "مكة / المدينة", rank: "خاتم الأنبياء والمرسلين",
+          transmission: "المصدر الأول للوحي", followup: "بلاغ قطعي", tadlis: "معصوم",
+          analysis: "المصدر الإلهي للتشريع والسنة المشرفة." },
+        
+        { id: "umar", label: "عمر بن الخطاب", sub: "صحابي (انفراد)", type: "sahabi", x: 450, y: 130,
+          name: "عمر بن الخطاب بن نفيل القرشي (أبو حفص)", death: "23 هـ", city: "المدينة المنورة", rank: "أمير المؤمنين، صحابي قطعي العدالة",
+          transmission: "سماع مباشر على المنبر من النبي ﷺ", followup: "انفراد تام؛ لم يصح عن غيره من الصحابة", tadlis: "منزه عن ذلك إجماعاً",
+          analysis: "خطب به عمر على منبر رسول الله ﷺ بالمدينة، ولم ينكره أحد من الصحابة." },
+
+        { id: "alqama", label: "علقمة بن وقاص", sub: "تابعي (انفراد)", type: "tabii", x: 450, y: 210,
+          name: "علقمة بن وقاص الليثي (أبو نصر)", death: "نحو 65 هـ", city: "المدينة المنورة", rank: "ثقة ثبت من كبار التابعين",
+          transmission: "سماع صريح من عمر بن الخطاب", followup: "انفرد به عن عمر بن الخطاب", tadlis: "بريء من التدليس",
+          analysis: "من كبار فقهاء المدينة وثقاتهم، انحصر مدار الرواية فيه بعد عمر." },
+
+        { id: "taymi", label: "محمد بن إبراهيم", sub: "تابعي أوسط (انفراد)", type: "tabii", x: 450, y: 290,
+          name: "محمد بن إبراهيم بن الحارث التيمي (أبو عبد الله)", death: "120 هـ", city: "المدينة المنورة", rank: "ثقة حافظ متقن",
+          transmission: "سماع صريح وملازمة لعلقمة", followup: "انفرد به عن علقمة بن وقاص", tadlis: "سليم من التدليس",
+          analysis: "عقدة الإسناد الثالثة في مسار عنق الزجاجة، حافظ ثبت احتج به الشيخان." },
+
+        { id: "yahya", label: "يحيى بن سعيد", sub: "المدار العام الأكبر", type: "pivot", x: 450, y: 380,
+          name: "يحيى بن سعيد بن قيس الأنصاري (أبو سعيد)", death: "143 هـ", city: "المدينة / الكوفة", rank: "ثقة ثبت فقيه إمام قاضي المدينة",
+          transmission: "سماع صريح متقن من التيمي", followup: "المدار العام (Global Nexus) الذي تشعبت منه الطرق", tadlis: "لا يدلس",
+          analysis: "عنده انفجر الحديث إسناداً؛ فرواه عنه أكثر من 200 راوٍ من جبال الأئمة، ومن هنا تحول الحديث من الغرابة إلى الاستفاضة والشهرة المطلقة." },
+
+        { id: "malik", label: "الإمام مالك", sub: "الموطأ (ت 179هـ)", type: "author", x: 220, y: 470,
+          name: "مالك بن أنس الأصبحي (إمام دار الهجرة)", death: "179 هـ", city: "المدينة المنورة", rank: "أمير المؤمنين في الحديث ونجم السنن",
+          transmission: "سماع متقن من يحيى بن سعيد الأنصاري", followup: "متابع لمئات الحفاظ", tadlis: "أشد الناس تحرزاً من التدليس",
+          analysis: "افتتح به الإمام مالك كتابه العظيم «الموطأ» أصلاً للنيات وصحة الأعمال." },
+
+        { id: "thawri", label: "سفيان الثوري", sub: "أمير المؤمنين بالحديث", type: "author", x: 370, y: 470,
+          name: "سفيان بن سعيد الثوري (أبو عبد الله)", death: "161 هـ", city: "الكوفة / البصرة", rank: "إمام ثبت حجة أمير المؤمنين",
+          transmission: "سماع صريح من يحيى بن سعيد", followup: "متابع للأئمة", tadlis: "يدلس تدليس إسناد نادراً (وهنا صرح)",
+          analysis: "رواه الثوري وأشاعه في أهل الكوفة والعراق." },
+
+        { id: "uyaynah", label: "ابن عيينة", sub: "إمام مكة (ت 198هـ)", type: "author", x: 530, y: 470,
+          name: "سفيان بن عيينة الهلالي (أبو محمد)", death: "198 هـ", city: "مكة المكرمة / الكوفة", rank: "ثقة حافظ متقن حجة",
+          transmission: "سماع مباشر من يحيى الأنصاري", followup: "رواية عمدة أهل الحجاز", tadlis: "لا يدلس إلا عن ثقة",
+          analysis: "افتتح به الحميدي مسنده، وتلقاه عنه الشافعي وأحمد بن حنبل." },
+
+        { id: "hammad", label: "حماد بن زيد", sub: "إمام البصرة (ت 179هـ)", type: "author", x: 680, y: 470,
+          name: "حماد بن زيد الأزدي البصري (أبو إسماعيل)", death: "179 هـ", city: "البصرة", rank: "ثقة ثبت فقيه إمام أمة",
+          transmission: "سماع صريح بالبصرة", followup: "رواية أهل البصرة", tadlis: "سليم تماماً",
+          analysis: "نشر الحديث في البصرة ورواه عنه خلق لا يحصون." }
+      ],
+      edges: [
+        { from: "prophet", to: "umar", type: "solid" },
+        { from: "umar", to: "alqama", type: "solid" },
+        { from: "alqama", to: "taymi", type: "solid" },
+        { from: "taymi", to: "yahya", type: "solid" },
+        { from: "yahya", to: "malik", type: "solid" },
+        { from: "yahya", to: "thawri", type: "solid" },
+        { from: "yahya", to: "uyaynah", type: "solid" },
+        { from: "yahya", to: "hammad", type: "solid" }
+      ]
+    },
+
+    nikah: {
+      matn: "«لا نكاح إلا بولي» [رواه أحمد وأبو داود والترمذي وابن ماجه، واختلف في وصله وإرساله على أبي إسحاق]",
+      nodes: [
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+          name: "النبي المصطفى ﷺ", death: "11 هـ", city: "المدينة", rank: "رسول الله", transmission: "الوحي", followup: "أصل الباب", tadlis: "معصوم",
+          analysis: "الأصل التشريعي في اشتراط الولي في عقد النكاح." },
+
+        { id: "abumusa", label: "أبو موسى الأشعري", sub: "الصحابي الموصول", type: "sahabi", x: 320, y: 140,
+          name: "عبد الله بن قيس الأشعري (أبو موسى)", death: "نحو 44 هـ", city: "الكوفة / البصرة", rank: "صحابي جليل فقيه مقرئ",
+          transmission: "سماع مباشر من النبي ﷺ", followup: "رواية إسرائيل وشريك تثبت ذكره", tadlis: "منزه",
+          analysis: "العقدة الصحابية في المسار الموصول المرفوع." },
+
+        { id: "dropped", label: "[سقط الصحابي]", sub: "المسار المرسل", type: "defect", x: 580, y: 140,
+          name: "إسقاط الواسطة الصحابية (إرسال)", death: "-", city: "-", rank: "انقطاع ظاهري",
+          transmission: "أرسله شعبة والثوري مباشرة عن النبي ﷺ", followup: "مسار الإرسال", tadlis: "-",
+          analysis: "وجه الإعلال عند من رجّح الإرسال لكثرة وجلالة من أسقط الصحابي." },
+
+        { id: "abuburda", label: "أبو بردة بن أبي موسى", sub: "تابعي كوفي", type: "tabii", x: 450, y: 220,
+          name: "أبو بردة عامر بن أبي موسى الأشعري", death: "104 هـ", city: "الكوفة", rank: "ثقة إمام قاضي الكوفة",
+          transmission: "رواية عن أبيه تارة، ومرسلاً تارة", followup: "مدار الرواية العائلية", tadlis: "بريء",
+          analysis: "ابن الصحابي أبي موسى، روي عنه متصلاً ومرسلاً." },
+
+        { id: "abuis-haq", label: "أبو إسحاق السبيعي", sub: "المدار المشكل (Pivot)", type: "pivot", x: 450, y: 310,
+          name: "عمرو بن عبد الله السبيعي الكوفي", death: "127 هـ", city: "الكوفة", rank: "ثقة ثبت مكثر عابد، كبر فتغير حفظه قليلاً ويدلس",
+          transmission: "سماع من أبي بردة", followup: "مدار الخلاف بين الرواة الأثبات", tadlis: "يدلس ويدور عليه الخلاف",
+          analysis: "عقدة الإشكال والنزاع بين كبار نقاد الحديث في العالم الإسلامي." },
+
+        { id: "israil", label: "إسرائيل بن يونس", sub: "حفيده وصاحب كتابه", type: "author", x: 260, y: 410,
+          name: "إسرائيل بن يونس بن أبي إسحاق السبيعي", death: "162 هـ", city: "الكوفة", rank: "ثقة ثبت خصوصاً في حديث جده",
+          transmission: "وصل الحديث ورفعه: عن جده عن أبي بردة عن أبي موسى", followup: "تابعه شريك وقيس بن الربيع", tadlis: "سليم",
+          analysis: "رجّح البخاري والترمذي وابن المديني روايته؛ لملازمته التامة لجده وكتابته لأصوله القديمة." },
+
+        { id: "shubah", label: "شعبة بن الحجاج", sub: "أمير المؤمنين بالحديث", type: "defect", x: 640, y: 410,
+          name: "شعبة بن الحجاج العتكي (أبو بسطام)", death: "160 هـ", city: "البصرة / الكوفة", rank: "أمير المؤمنين في الحديث وأثبت الناس",
+          transmission: "رواه مرسلاً: عن أبي إسحاق عن أبي بردة عن النبي ﷺ", followup: "تابعه سفيان الثوري على الإرسال", tadlis: "أول من فتش عن التدليس",
+          analysis: "رغم جلالة شعبة، رجح النقاد رواية إسرائيل لخصوصية ملازمة الجد والاعتماد على الكتاب." }
+      ],
+      edges: [
+        { from: "prophet", to: "abumusa", type: "solid" },
+        { from: "prophet", to: "dropped", type: "dashed" },
+        { from: "abumusa", to: "abuburda", type: "solid" },
+        { from: "dropped", to: "abuburda", type: "dashed" },
+        { from: "abuburda", to: "abuis-haq", type: "solid" },
+        { from: "abuis-haq", to: "israil", type: "solid" },
+        { from: "abuis-haq", to: "shubah", type: "dashed" }
+      ]
+    },
+
+    qullatayn: {
+      matn: "«إذا كان الماء قلتين لم يحمل الخبث» [رواه أحمد وأصحاب السنن، وصححه ابن خزيمة وابن حبان والحاكم]",
+      nodes: [
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+          name: "النبي الأكرم ﷺ", death: "11 هـ", city: "المدينة", rank: "رسول الله", transmission: "الوحي", followup: "أصل الباب", tadlis: "معصوم",
+          analysis: "أصل تقدير مقادير طهارة المياه عند الشافعية والحنابلة." },
+
+        { id: "ibnumar", label: "عبد الله بن عمر", sub: "صحابي فقيه", type: "sahabi", x: 450, y: 130,
+          name: "عبد الله بن عمر بن الخطاب رضي الله عنهما", death: "73 هـ", city: "المدينة", rank: "صحابي فقيه متتبع للآثار",
+          transmission: "سماع مباشر من النبي ﷺ", followup: "رواية متفق على عدالة صاحبها", tadlis: "منزه",
+          analysis: "راوي الحديث الأساسي الذي تدور عليه أغلب الطرق." },
+
+        { id: "ubaydullah", label: "عبيد الله بن عبد الله", sub: "تابعي مدني", type: "tabii", x: 450, y: 210,
+          name: "عبيد الله بن عبد الله بن عمر بن الخطاب", death: "106 هـ", city: "المدينة", rank: "ثقة ثبت",
+          transmission: "سماع من أبيه ابن عمر", followup: "المدار العائلي", tadlis: "سليم",
+          analysis: "نقل الحديث عن أبيه بحفظ وإتقان." },
+
+        { id: "yahya-bin-uqail", label: "يحيى بن عقيل", sub: "تابعي بصري", type: "pivot", x: 450, y: 290,
+          name: "يحيى بن عقيل الخزاعي البصري", death: "نحو 120 هـ", city: "البصرة", rank: "ثقة",
+          transmission: "سماع من عبيد الله بن عبد الله", followup: "مدار الرواية البصرية", tadlis: "سليم",
+          analysis: "مدار الحديث الذي نقله من الحجاز إلى العراق." },
+
+        { id: "ibn-abi-arubah", label: "سعيد بن أبي عروبة", sub: "حفاظ البصرة", type: "author", x: 300, y: 390,
+          name: "سعيد بن أبي عروبة مهران البصري", death: "156 هـ", city: "البصرة", rank: "ثقة حافظ مصنف، اختلط بأخرة",
+          transmission: "رواية عن يحيى بن عقيل", followup: "متابع لقتادة وحماد", tadlis: "يدلس وله أصول",
+          analysis: "ممن نشر حديث القلتين في مصنفات السنن." },
+
+        { id: "hamad-salama", label: "حماد بن سلمة", sub: "إمام البصرة والسنن", type: "author", x: 600, y: 390,
+          name: "حماد بن سلمة بن دينار البصري", death: "167 هـ", city: "البصرة", rank: "ثقة إمام عابد أثبت الناس في ثابت",
+          transmission: "سماع مباشر في البصرة", followup: "تثبيت لمتن القلتين", tadlis: "سليم",
+          analysis: "روايته عضدت ضبط ألفاظ الحديث وتحديد مقدار القلتين." }
+      ],
+      edges: [
+        { from: "prophet", to: "ibnumar", type: "solid" },
+        { from: "ibnumar", to: "ubaydullah", type: "solid" },
+        { from: "ubaydullah", to: "yahya-bin-uqail", type: "solid" },
+        { from: "yahya-bin-uqail", to: "ibn-abi-arubah", type: "solid" },
+        { from: "yahya-bin-uqail", to: "hamad-salama", type: "solid" }
+      ]
+    }
+  };
+
+  let currentCase = 'niyyat';
+
+  function getNodeColor(type) {
+    switch(type) {
+      case 'prophet': return { fill: '#78350f', stroke: '#f59e0b', ring: '#d97706' };
+      case 'sahabi': return { fill: '#134e4a', stroke: '#0d9488', ring: '#14b8a6' };
+      case 'tabii': return { fill: '#1e3a8a', stroke: '#3b82f6', ring: '#60a5fa' };
+      case 'pivot': return { fill: '#581c87', stroke: '#a855f7', ring: '#c084fc' };
+      case 'author': return { fill: '#0f172a', stroke: '#38bdf8', ring: '#0284c7' };
+      case 'defect': return { fill: '#7f1d1d', stroke: '#ef4444', ring: '#dc2626' };
+      default: return { fill: '#1e293b', stroke: '#64748b', ring: '#94a3b8' };
+    }
+  }
+
+  function renderGraph(caseKey) {
+    const data = casesData[caseKey];
+    const svg = document.getElementById('graph-svg');
+    svg.innerHTML = '';
+
+    // Draw Edges first
+    data.edges.forEach(edge => {
+      const fromNode = data.nodes.find(n => n.id === edge.from);
+      const toNode = data.nodes.find(n => n.id === edge.to);
+      if (!fromNode || !toNode) return;
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', fromNode.x);
+      line.setAttribute('y1', fromNode.y + 20);
+      line.setAttribute('x2', toNode.x);
+      line.setAttribute('y2', toNode.y - 20);
+      line.setAttribute('class', `graph-edge ${edge.type === 'dashed' ? 'edge-dashed' : ''}`);
+      line.setAttribute('stroke', edge.type === 'dashed' ? '#ef4444' : '#0d9488');
+      svg.appendChild(line);
+    });
+
+    // Draw Nodes
+    data.nodes.forEach(node => {
+      const colors = getNodeColor(node.type);
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'graph-node');
+      g.setAttribute('onclick', `selectNode('${caseKey}', '${node.id}')`);
+
+      // Outer glow/ring
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', node.x);
+      ring.setAttribute('cy', node.y);
+      ring.setAttribute('r', 25);
+      ring.setAttribute('fill', colors.fill);
+      ring.setAttribute('stroke', colors.stroke);
+      ring.setAttribute('stroke-width', '2.5');
+      g.appendChild(ring);
+
+      // Label
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', node.x);
+      text.setAttribute('y', node.y + 4);
+      text.setAttribute('class', 'node-label');
+      text.textContent = node.label;
+      g.appendChild(text);
+
+      // Subtext
+      const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      sub.setAttribute('x', node.x);
+      sub.setAttribute('y', node.y + 36);
+      sub.setAttribute('class', 'node-subtext');
+      sub.textContent = node.sub;
+      g.appendChild(sub);
+
+      svg.appendChild(g);
+    });
+  }
+
+  function selectNode(caseKey, nodeId) {
+    const node = casesData[caseKey].nodes.find(n => n.id === nodeId);
+    if (!node) return;
+
+    document.getElementById('i-name').textContent = node.name;
+    document.getElementById('i-death').textContent = node.death;
+    document.getElementById('i-city').textContent = node.city;
+    document.getElementById('i-rank').innerHTML = `<span class="badge-tag bg-gold">${node.rank}</span>`;
+    document.getElementById('i-transmission').textContent = node.transmission;
+    document.getElementById('i-followup').textContent = node.followup;
+    document.getElementById('i-tadlis').textContent = node.tadlis;
+    document.getElementById('i-analysis').textContent = node.analysis;
+    document.getElementById('node-tag').textContent = node.sub;
+  }
+
+  function loadCase(caseKey) {
+    currentCase = caseKey;
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    document.getElementById('case-matn').innerHTML = `<strong>متن الحديث:</strong> ${casesData[caseKey].matn}`;
+    renderGraph(caseKey);
+    // select first node by default
+    selectNode(caseKey, casesData[caseKey].nodes[1].id);
+  }
+
+  // Initial render
+  window.onload = () => {
+    renderGraph('nyyat');
+    selectNode('nyyat', 'umar');
+  };
+</script>
+
+</body>
+</html>
