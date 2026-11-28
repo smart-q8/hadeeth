@@ -3,22 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محرك أسانيد الحديث التفاعلي | Computational Hadithology Engine</title>
+<title>أطلس علوم الحديث ومحرك هندسة الأسانيد | Hadith Science Atlas & Computational Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-main: #0f172a;
-    --bg-card: #1e293b;
-    --bg-panel: #0b1120;
-    --border-color: #334155;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --accent-teal: #0d9488;
-    --accent-teal-light: #14b8a6;
-    --accent-gold: #f59e0b;
-    --accent-blue: #3b82f6;
-    --accent-purple: #a855f7;
-    --accent-red: #ef4444;
-    --accent-emerald: #10b981;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --teal-dark: #0f766e;
+    --teal-main: #0d9488;
+    --teal-light: #ccfbf1;
+    --navy-main: #1e3a8a;
+    --amber-main: #b45309;
+    --emerald-main: #047857;
+    --rose-main: #be123c;
+    --purple-main: #6b21a8;
   }
 
   * {
@@ -31,423 +35,2616 @@
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
+    line-height: 1.6;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
   }
 
-  /* Header */
-  header {
-    background-color: var(--bg-panel);
-    border-bottom: 1px solid var(--border-color);
-    padding: 10px 20px;
+  /* Top Global Header */
+  header.global-header {
+    background: #0f172a;
+    color: #ffffff;
+    border-bottom: 2px solid var(--teal-main);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 15px;
   }
 
-  .logo-group {
+  .brand-group {
     display: flex;
     align-items: center;
     gap: 12px;
   }
 
-  .logo-badge {
-    background: linear-gradient(135deg, #0d9488, #0284c7);
-    color: white;
+  .brand-badge {
+    background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    color: #ffffff;
     font-weight: 900;
-    font-size: 13px;
-    padding: 5px 12px;
+    font-size: 14px;
+    padding: 6px 14px;
     border-radius: 8px;
-    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.4);
   }
 
-  .logo-title h1 {
-    font-size: 16px;
-    font-weight: 800;
+  .brand-text h1 {
+    font-size: 17px;
+    font-weight: 900;
     color: #f8fafc;
+    line-height: 1.2;
   }
 
-  .logo-title p {
+  .brand-text p {
     font-size: 11px;
-    color: var(--accent-teal-light);
-    font-weight: 600;
+    color: #38bdf8;
+    font-weight: 700;
   }
 
-  /* Hadith Switcher Tabs */
-  .tab-group {
+  /* Main Navigation Tabs */
+  nav.main-nav {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     background: #1e293b;
     padding: 4px;
     border-radius: 10px;
-    border: 1px solid var(--border-color);
+    border: 1px solid #334155;
   }
 
-  .tab-btn {
+  .nav-btn {
     background: transparent;
-    color: var(--text-secondary);
     border: none;
-    padding: 6px 14px;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .nav-btn.active {
+    background: var(--teal-main);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(13, 148, 136, 0.4);
+  }
+
+  /* User Attribution Tag */
+  .author-tag {
+    font-size: 11px;
+    color: #94a3b8;
+    background: rgba(255,255,255,0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+  }
+  .author-tag strong {
+    color: #38bdf8;
+  }
+
+  /* Main Content Layout */
+  main.main-body {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px 20px;
+    flex: 1;
+    width: 100%;
+  }
+
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Filter Toolbar */
+  .filter-toolbar {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
     font-size: 11.5px;
     font-weight: 700;
-    border-radius: 7px;
+    padding: 6px 14px;
+    border-radius: 20px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
-  .tab-btn:hover {
-    color: white;
-    background: rgba(255,255,255,0.05);
+  .filter-chip:hover {
+    background: #e2e8f0;
+    color: #0f172a;
   }
 
-  .tab-btn.active {
-    background: var(--accent-teal);
-    color: white;
-    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.4);
+  .filter-chip.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
   }
 
-  /* Main Workspace */
-  .workspace {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
+  .search-box input {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: #0f172a;
+    width: 260px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .search-box input:focus {
+    border-color: var(--teal-main);
+    background: #ffffff;
+  }
+
+  /* Panel Cards (The 12 Master Panels) */
+  .panel-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    margin-bottom: 30px;
+    padding: 22px 24px;
     position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  /* Graph Canvas Area */
-  .canvas-area {
+  .panel-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  }
+
+  .panel-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+
+  .category-pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  .panel-indicator {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 700;
+  }
+
+  /* Internal Panel Styles (from Original Design) */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sub-title {
+    font-size: 12px;
+    color: #0f766e;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .badge-page {
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .hero-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-text h2 {
+    font-size: 14px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+
+  .hero-text p {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-header {
+    padding: 7px 12px;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-header-teal { background: #0f766e; color: #ffffff; }
+  .card-header-slate { background: #1e293b; color: #ffffff; }
+  .card-header-navy { background: #1e3a8a; color: #ffffff; }
+  .card-header-amber { background: #b45309; color: #ffffff; }
+  .card-header-emerald { background: #047857; color: #ffffff; }
+  .card-header-rose { background: #be123c; color: #ffffff; }
+  .card-header-purple { background: #6b21a8; color: #ffffff; }
+
+  .card-body {
+    padding: 10px 14px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #334155;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .item-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+
+  .item-title {
+    font-weight: 800;
+    font-size: 11.5px;
+    color: #0f172a;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .item-desc {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  .book-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px dashed #e2e8f0;
+    padding: 5px 0;
+  }
+  .book-row:last-child {
+    border-bottom: none;
+  }
+
+  .book-name {
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 11.5px;
+  }
+
+  .book-author {
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .book-note {
+    font-size: 10.5px;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-red { background: #ffe4e6; color: #9f1239; }
+  .pill-purple { background: #f3e8ff; color: #6b21a8; }
+  .pill-slate { background: #e2e8f0; color: #334155; }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 8px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #64748b;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-left {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .subgrid-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+
+  /* Graph Container Inside Panel 9 */
+  .graph-container {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0;
+  }
+  .node-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .node-box {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .node-gold { background: #fef3c7; border-color: #d97706; color: #92400e; }
+  .node-teal { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+  .node-navy { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+  .node-purple { background: #f3e8ff; border-color: #9333ea; color: #6b21a8; }
+  .node-red { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+  .connector-arrow {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: bold;
+  }
+
+  /* Interactive Tab Styling */
+  .interactive-workspace {
+    background: #0f172a;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    overflow: hidden;
+    display: flex;
+    height: 700px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .interactive-canvas-box {
     flex: 1;
     position: relative;
     background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
     overflow: hidden;
   }
 
-  #graph-svg {
-    width: 100%;
-    height: 100%;
-    cursor: grab;
-  }
-
-  #graph-svg:active {
-    cursor: grabbing;
-  }
-
-  /* Control Floating Bar */
-  .graph-controls {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 6px 12px;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    font-size: 11px;
-    color: var(--text-secondary);
-    z-index: 10;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  /* Inspector Sidebar */
-  .sidebar {
+  .interactive-sidebar {
     width: 380px;
-    background-color: var(--bg-card);
-    border-right: 1px solid var(--border-color);
+    background: #1e293b;
+    border-right: 1px solid #334155;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    z-index: 20;
-    box-shadow: -4px 0 15px rgba(0,0,0,0.3);
-  }
-
-  .sidebar-header {
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--border-color);
-    background: var(--bg-panel);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .sidebar-header h2 {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--accent-teal-light);
-  }
-
-  .sidebar-content {
     padding: 16px;
+    gap: 14px;
+    color: #f8fafc;
+  }
+
+  /* PDF Library Tab Styling */
+  .library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .pdf-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    font-size: 12px;
+    justify-content: space-between;
   }
 
-  .info-card {
-    background: #0f172a;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 12px;
-  }
-
-  .info-title {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--accent-gold);
-    margin-bottom: 6px;
+  .pdf-card-header {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
-  .info-row {
+  .pdf-icon {
+    background: #fee2e2;
+    color: #dc2626;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
     display: flex;
-    justify-content: space-between;
-    padding: 4px 0;
-    border-bottom: 1px dashed #334155;
-    font-size: 11.5px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
   }
 
-  .info-row:last-child {
-    border-bottom: none;
+  .pdf-title h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
   }
 
-  .info-label {
-    color: var(--text-secondary);
-  }
-
-  .info-val {
-    font-weight: 700;
-    color: #f1f5f9;
-  }
-
-  .badge-tag {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: 700;
-  }
-
-  .bg-gold { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
-  .bg-teal { background: rgba(13, 148, 136, 0.2); color: #2dd4bf; border: 1px solid #0d9488; }
-  .bg-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #2563eb; }
-  .bg-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid #9333ea; }
-  .bg-red { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
-  .bg-emerald { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
-
-  /* SVG node styling */
-  .graph-node {
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-
-  .graph-node:hover circle {
-    stroke: #ffffff;
-    stroke-width: 3.5px;
-  }
-
-  .graph-edge {
-    stroke-width: 2px;
-    transition: stroke-width 0.2s ease;
-  }
-
-  .edge-dashed {
-    stroke-dasharray: 4, 4;
-  }
-
-  .node-label {
-    fill: #f8fafc;
+  .pdf-title span {
     font-size: 11px;
-    font-weight: 700;
-    text-anchor: middle;
-    pointer-events: none;
+    color: #64748b;
   }
 
-  .node-subtext {
-    fill: #94a3b8;
-    font-size: 8.5px;
-    text-anchor: middle;
-    pointer-events: none;
-  }
-
-  /* Hadith Matn Box */
-  .matn-banner {
-    background: #0b1329;
-    border: 1px solid #1e3a8a;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 11.5px;
+  .pdf-desc {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 16px;
     line-height: 1.5;
-    color: #93c5fd;
   }
-  .matn-banner strong {
+
+  .btn-download {
+    background: var(--teal-main);
     color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-align: center;
+    transition: background 0.2s ease;
+    display: block;
+  }
+  .btn-download:hover {
+    background: var(--teal-dark);
+  }
+
+  .btn-download-gold {
+    background: #d97706;
+  }
+  .btn-download-gold:hover {
+    background: #b45309;
+  }
+
+  .pdf-viewer-box {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  }
+
+  .pdf-viewer-box h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+
+  /* Global Footer */
+  footer.global-footer {
+    background: #0f172a;
+    color: #94a3b8;
+    border-top: 1px solid #1e293b;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  footer.global-footer a {
+    color: #38bdf8;
+    text-decoration: none;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-group">
-    <div class="logo-badge">نظام الأسانيد الذكي</div>
-    <div class="logo-title">
-      <h1>محرك أسانيد الحديث التفاعلي (Computational Hadith Graph Engine)</h1>
-      <p>نمذجة شبكات النقل • استخراج المدارات • التحليل الزمني وفحص الرواة</p>
+<!-- GLOBAL HEADER -->
+<header class="global-header">
+  <div class="header-container">
+    <div class="brand-group">
+      <div class="brand-badge">أطلس ومحرك الحديث</div>
+      <div class="brand-text">
+        <h1>أطلس علوم الحديث ومحرك هندسة الأسانيد</h1>
+        <p>Hadith Science Atlas & Computational Isnad Engine</p>
+      </div>
     </div>
-  </div>
 
-  <div class="tab-group">
-    <button class="tab-btn active" onclick="loadCase('niyyat')">1. حديث «إنما الأعمال بالنيات»</button>
-    <button class="tab-btn" onclick="loadCase('nikah')">2. حديث «لا نكاح إلا بولي» (إعلال المدار)</button>
-    <button class="tab-btn" onclick="loadCase('qullatayn')">3. حديث «القلتين» (تعدد الطرق والشواهد)</button>
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+      <button class="nav-btn active" onclick="switchNav('encyclopedia')">📑 الموسوعة الشاملة (12 لوحة)</button>
+      <button class="nav-btn" onclick="switchNav('interactive')">🔬 محرك الأسانيد التفاعلي</button>
+      <button class="nav-btn" onclick="switchNav('library')">📥 تحميل وثائق الـ PDF</button>
+      <button class="nav-btn" onclick="switchNav('about')">ℹ️ منهجية المشروع</button>
+    </nav>
+
+    <div class="author-tag">
+      إعداد وتوثيق: <strong>م/ يوسف المطيري</strong>
+    </div>
   </div>
 </header>
 
-<div class="workspace">
-  <!-- Interactive Canvas -->
-  <div class="canvas-area">
-    <svg id="graph-svg"></svg>
+<!-- MAIN BODY -->
+<main class="main-body">
 
-    <div class="graph-controls">
-      <span style="font-weight:800; color:#f1f5f9;">دليل العقد:</span>
-      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div><span>المصدر النبوي</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:#0d9488;"></div><span>الصحابة والتابعون</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:#a855f7;"></div><span>المدار العام (Pivot)</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div><span>أئمة المصنفات / النقلة</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div><span>سقط أو إرسال</span></div>
-      <span style="color:#64748b; margin-right:8px;">• اضغط على أي عقدة لاستعراض بطاقة الراوي وبيانات التحقق</span>
+  <!-- ================= TAB 1: ENCYCLOPEDIA ================= -->
+  <section id="tab-encyclopedia" class="tab-content active">
+    
+    <!-- Filter Toolbar -->
+    <div class="filter-toolbar">
+      <div class="filter-buttons">
+        <button class="filter-chip active" onclick="filterCategory('all')">عرض كل اللوحات (12 لوحة)</button>
+        <button class="filter-chip" onclick="filterCategory('cat-1')">المحور 1: التأصيل والمصطلح (3)</button>
+        <button class="filter-chip" onclick="filterCategory('cat-2')">المحور 2: الأئمة والمصنفات (3)</button>
+        <button class="filter-chip" onclick="filterCategory('cat-3')">المحور 3: هندسة التخريج والعلل (3)</button>
+        <button class="filter-chip" onclick="filterCategory('cat-4')">المحور 4: الفقه والاستشراق وجغرافيا النقاد (3)</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="liveSearch" placeholder="🔍 ابحث في عناوين ونصوص اللوحات..." oninput="doSearch()">
+      </div>
+    </div>
+
+    <!-- Panels Container -->
+    <div id="panels-list">
+      
+        <article class="panel-card cat-1" id="panel-1" data-category="cat-1">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 1: التأصيل والمصطلح</span>
+            <span class="panel-indicator">لوحة (1 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>خارطة علم مصطلح الحديث الشريف</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">التموضع العلمي والتأصيل المنهجي</span>
+      </div>
+      <div class="sub-title">المحور الأول: هل هو علم مستقل أم فرع من علم أكبر؟ وما هي أركان استقلاله المعرفي؟</div>
+    </div>
+    <div class="badge-page">المخطط الشامل • لوحة (1)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>الخلاصة التحقيقية: فرع أصيل من علوم الحديث وعلم مستقل بذاته</h2>
+      <p>علم مصطلح الحديث هو في تصنيفه الكلي **ركن رئيسي من منظومة علوم الحديث (الحديث دراية)** في مقابل (الحديث رواية)، وهو في الوقت ذاته **علم مستقل بذاته استقلالاً تاماً** لاكتمال مقومات العلم المستقل الثلاثة المعيارية: موضوعه المتميز (السند والمتن)، غايته المستقلة (تمييز الصحيح وصيانة السنة)، ومسائله وقواعده الكلية المدونة في أصول النقد والتوثيق.</p>
+    </div>
+    <div style="text-align: center; min-width: 130px;">
+      <span class="pill pill-green" style="font-size:10px; padding:4px 10px; font-weight:800;">مكتمل الأركان المعرفية</span>
     </div>
   </div>
 
-  <!-- Sidebar Inspector -->
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <h2>فاحص العقدة الإسنادية (Node Inspector)</h2>
-      <span id="node-tag" class="badge-tag bg-teal">صحابي</span>
-    </div>
-
-    <div class="sidebar-content">
-      <div class="matn-banner" id="case-matn">
-        <strong>متن الحديث:</strong> «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى...»
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- الحديث رواية -->
+    <div class="card">
+      <div class="card-header card-header-slate">
+        <span>1. علم الحديث رواية (النقل والضبط اللفظي)</span>
+        <span class="pill pill-slate">الشق النقلي</span>
       </div>
-
-      <div class="info-card">
-        <div class="info-title">
-          <span>بطاقة تعريف الراوي</span>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title">التعريف والماهية:</div>
+          <div class="item-desc">علم يشتمل على نقل ما أُضيف إلى النبي ﷺ من قول، أو فعل، أو تقرير، أو صفة خَلقية أو خُلقية، وكذلك ما أُضيف للصحابة والتابعين، مع ضبط ألفاظها وتحرير نصوصها.</div>
         </div>
-        <div class="info-row">
-          <span class="info-label">الاسم والكنية:</span>
-          <span class="info-val" id="i-name">عمر بن الخطاب رضي الله عنه</span>
+        <div class="item-box">
+          <div class="item-title">موضوعه وغايته:</div>
+          <div class="item-desc"><strong>موضوعه:</strong> أقوال وأفعال النبي ﷺ والآثار النبوية من حيث نقلها وضبطها.<br><strong>غايته:</strong> الاحتراز عن الخطأ في نقل اللفظ النبوي الشريف وصيانته من التبديل.</div>
         </div>
-        <div class="info-row">
-          <span class="info-label">سنة الوفاة / الطبقة:</span>
-          <span class="info-val" id="i-death">23 هـ (كبار الصحابة)</span>
+        <div class="item-box">
+          <div class="item-title">أبرز المصنفات والمخرجات:</div>
+          <div class="item-desc">كتب الجوامع والصحاح (كالبخاري ومسلم)، السنن الأربعة (أبو داود، الترمذي، النسائي، ابن ماجه)، المسانيد (كمسند الإمام أحمد)، المعاجم الثلاثة للطبراني، والمصنفات المسندة.</div>
         </div>
-        <div class="info-row">
-          <span class="info-label">البلد / الإقليم:</span>
-          <span class="info-val" id="i-city">المدينة المنورة</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">الرتبة في التقريب:</span>
-          <span class="info-val" id="i-rank"><span class="badge-tag bg-gold">صحابي جليل أمير المؤمنين</span></span>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-title">
-          <span>التحليل الإسنادي والعلاقات</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">طبيعة الاتصال بالشيخ:</span>
-          <span class="info-val" id="i-transmission">سماع مباشر قطعي من النبي ﷺ</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">التفرد / المتابعة:</span>
-          <span class="info-val" id="i-followup">تفرّد مطلق (لم يروه غيره من الصحابة)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">حالة التدليس:</span>
-          <span class="info-val" id="i-tadlis">مبرأ تماماً (لا تدليس)</span>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-title">
-          <span>التشخيص الحسابي والنقدي للحديث</span>
-        </div>
-        <p id="i-analysis" style="color: #cbd5e1; line-height:1.5; font-size:11px;">
-          يمثل هذا الإسناد نموذجاً معيارياً لـ "الانفراد الأحادي المتصل"؛ حيث انحصر الحديث في عنق زجاجة رباعي (عمر ← علقمة ← التيمي ← يحيى الأنصاري) ومع ذلك بلغ أعلى درجات الصحة الاستفاضية لتسالم الأئمة على جلالة نقلته.
-        </p>
       </div>
     </div>
-  </aside>
-</div>
 
+    <!-- الحديث دراية -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>2. علم الحديث دراية (أصول الحديث / المصطلح)</span>
+        <span class="pill pill-green">الشق النقدي والقواعدي</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title">التعريف والماهية:</div>
+          <div class="item-desc">علم بقواعد وضوابط كليّة يُعرف بها حال الراوي (السند) والمروي (المتن) من حيث القبول والرد، ونقد أسانيد الأخبار ومعرفة شروط الاحتجاج بها والعمل بمقتضاها.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">موضوعه وغايته:</div>
+          <div class="item-desc"><strong>موضوعه:</strong> السند والمتن من حيث الصحة والحسن والضعف والعلل.<br><strong>غايته:</strong> تمييز الحديث المقبول للعمل به من المردود لاجتنابه، وحماية الشريعة من التحريف والدخيل.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">أبرز المصنفات المعيارية:</div>
+          <div class="item-desc">المحدث الفاصل (الرامهرمزي)، معرفة علوم الحديث (الحاكم)، الكفاية في علم الرواية (الخطيب البغدادي)، علوم الحديث ومقدمته (ابن الصلاح)، تدريب الراوي (السيوطي)، ونخبة الفكر (ابن حجر).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- أركان استقلال العلم -->
+  <div class="card">
+    <div class="card-header card-header-navy">
+      <span>أركان استقلال علم مصطلح الحديث الأربعة (مقومات الاستقلال العلمي الأكاديمي)</span>
+      <span class="pill pill-blue">معايير الاستقلال</span>
+    </div>
+    <div class="card-body" style="padding: 6px 10px;">
+      <div class="tag-grid">
+        <div class="item-box" style="border-right: 3px solid #1e3a8a;">
+          <div class="item-title">1. الموضوع المتميز (Subject)</div>
+          <div class="item-desc">الراوي والمروي (السند والمتن) من حيث القبول والرد، وهو موضوع مستقل لا يشاركه فيه علم شرعي آخر؛ فالفقيه يبحث في الدلالة، والمحدث يبحث في الثبوت.</div>
+        </div>
+        <div class="item-box" style="border-right: 3px solid #0f766e;">
+          <div class="item-title">2. الغاية والثمرة (Purpose)</div>
+          <div class="item-desc">حفظ الدين وصيانة السنة من الوضع، والفرز الدقيق بين ما يجب تصديقه واعتقاده والعمل به من الأحكام، وما لا يحل الاعتماد عليه ولا إسناده للدين.</div>
+        </div>
+        <div class="item-box" style="border-right: 3px solid #b45309;">
+          <div class="item-title">3. المسائل والقواعد (Principles)</div>
+          <div class="item-desc">القواعد الكلية الضابطة: كشروط الصحة الخمسة (الاتصال، العدالة، الضبط، نفي الشذوذ، نفي العلة)، وقواعد تعارض الجرح والتعديل، وضوابط الانقطاع.</div>
+        </div>
+        <div class="item-box" style="border-right: 3px solid #6b21a8;">
+          <div class="item-title">4. الاستمداد والمنهج (Method)</div>
+          <div class="item-desc">مستمد من هدي القرآن في التثبت (آية النبأ)، ومنهج الصحابة في نقد الأخبار والرواة، والاستقراء التام لأحوال نقلة الآثار النبوية ومروياتهم.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • علم مصطلح الحديث وأصول الرواية</div>
+    <div>وثيقة مرجعية علمية • مصممة للطباعة والمطالعة الأكاديمية</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-1" id="panel-2" data-category="cat-1">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 1: التأصيل والمصطلح</span>
+            <span class="panel-indicator">لوحة (2 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الفروع التخصصية المنهجية لعلوم الحديث</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">التقسيم الوظيفي حسب محل البحث</span>
+      </div>
+      <div class="sub-title">المحور الثاني: فروع علم المصطلح والعلوم الخادمة له (السند، المتن، والعلم المشترك الجامع)</div>
+    </div>
+    <div class="badge-page">المخطط الشامل • لوحة (2)</div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- العمود 1: السند والرواة -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>المسار الأول: علوم السند والرواة</span>
+        <span class="pill pill-blue">نقد سلسلة النقل</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">1. علم الجرح والتعديل</div>
+          <div class="item-desc">ميزان نقد الرواة في العدالة والضبط، ومعرفة مراتب التوثيق والتضعيف، وقواعد تعارض أقوال النقاد وضوابط الجرح المفسر.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">2. علم تواريخ الرواة ووفياتهم</div>
+          <div class="item-desc">تحقيق سنوات الولادة والوفاة وسماع الرواة ورحلاتهم، للتأكد من المعاصرة وإثبات اللقاء المباشر أو كشف الانقطاع والإرسال الخفي.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">3. علم طبقات الرواة</div>
+          <div class="item-desc">ترتيب الرواة في طبقات بحسب الأجيال والأقران والشيوخ (الصحابة، كبار التابعين، صغارهم، أتباعهم) لتيسير معرفة السند النازل والعالي.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">4. علم المؤتلف والمختلف والمشتبه</div>
+          <div class="item-desc">ضبط ما يتفق خطاً وكتابة ويختلف لفظاً ونطقاً من أسماء الرواة وكناهم وأنسابهم، صيانةً للأسانيد من التصحيف والخلط بين الثقة والضعيف.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">5. علم المبهمات والوحدان</div>
+          <div class="item-desc">معرفة من لم يُسمَّ في الإسناد ("عن رجل" أو "عن شيخ")، ومعرفة الرواة الذين لم يروِ عنهم إلا شخص واحد لتقدير جهالة العين والصفة.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود 2: العلم الجامع بينهما (العلل) -->
+    <div class="card" style="border: 2px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>المسار الثاني: علم علل الحديث (الرابط)</span>
+        <span class="pill pill-amber">أدق وأشرف علوم الحديث</span>
+      </div>
+      <div class="card-body" style="background: #fffdfa;">
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">التعريف والمنزلة:</div>
+          <div class="item-desc">علم يبحث في الأسباب الخفية الغامضة القادحة في صحة الحديث، مع أن ظاهره السلامة والعدالة والاتصال. ولا ينهض به إلا جهابذة النقاد الراسخون.</div>
+        </div>
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">منهج الكشف عن العلة:</div>
+          <div class="item-desc">يتحقق بجمع كافة طرق الحديث وأسانيده وألفاظ متونه، ومقارنة روايات الحفاظ، مع استصحاب قرائن الاختصاص والتلمذة وطبقات المشايخ.</div>
+        </div>
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أبرز صور العلة القادحة:</div>
+          <ul class="clean-list">
+            <li><strong>إعلال الموصول بالإرسال:</strong> ترجيح أن الحديث مرسل لا متصل.</li>
+            <li><strong>إعلال المرفوع بالوقف:</strong> ثبوت كونه من كلام الصحابي لا النبي ﷺ.</li>
+            <li><strong>الإدراج:</strong> دخول كلام بعض الرواة تفسيراً في صلب المتن النبوي.</li>
+            <li><strong>المقلوب والتبديل:</strong> تركيب إسناد على غير متنه أو إبدال راوٍ ثقة بآخر.</li>
+          </ul>
+        </div>
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أئمة فن العلل الكبار:</div>
+          <div class="item-desc">علي بن المديني، أحمد بن حنبل، يحيى بن معين، البخاري، أبو حاتم وأبو زرعة الرازيان، النسائي، والدارقطني.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود 3: المتن والدلالة -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>المسار الثالث: علوم المتن والدلالة</span>
+        <span class="pill pill-green">نقد وفهم المروي</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">1. علم غريب الحديث</div>
+          <div class="item-desc">تفسير الألفاظ الغامضة واللغات النادرة التي قلّ استعمالها في لغة قريش والعرب الواردة في الأحاديث لبيان المعنى المراد (النهاية لابن الأثير).</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">2. علم مختلف الحديث ومشكله</div>
+          <div class="item-desc">التوفيق بين الأحاديث التي ظاهرها التعارض باتباع منهج محكم: (الجمع والتوفيق أولاً، ثم إثبات النسخ، ثم الترجيح بمرجحات السند والمتن، فالتوقف).</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">3. علم ناسخ الحديث ومنسوخه</div>
+          <div class="item-desc">معرفة ما رفع حكماً شرعياً سابقاً بحكم لاحق، ويُعرف بالتاريخ الصريح أو تصريح النبي ﷺ أو دلالة الصحابي وإجماع الأمة.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">4. علم أسباب ورود الحديث</div>
+          <div class="item-desc">معرفة السياق والوقائع والمناسبات والأسئلة التي نطق فيها النبي ﷺ بالحديث، وهو بمثابة أسباب النزول في القرآن لفهم المعنى المقاصدي.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">5. علم فقه الحديث واستنباطه</div>
+          <div class="item-desc">استخراج الأحكام الفقهية والقواعد العقدية والدلالات الأصولية والآداب والتربية من المتون بعد ثبوت صحتها.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • علم مصطلح الحديث وأصول الرواية</div>
+    <div>تكامل السند والمتن والعلل يمثل منظومة النقد التوثيقي التاريخي الأكثر صرامة</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-1" id="panel-3" data-category="cat-1">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 1: التأصيل والمصطلح</span>
+            <span class="panel-indicator">لوحة (3 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الشجرة الكبرى لأنواع مصطلح الحديث</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">التقسيم الاصطلاحي والأنواع التفصيلية</span>
+      </div>
+      <div class="sub-title">المحور الثالث: تقسيمات الحديث الأربعة الكبرى (القبول والرد، منتهى السند، طرق النقل، صيغ الأداء)</div>
+    </div>
+    <div class="badge-page">المخطط الشامل • لوحة (3)</div>
+  </div>
+
+  <div class="grid-4" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- 1. القبول والرد -->
+    <div class="card" style="border-top: 3px solid #0f766e;">
+      <div class="card-header card-header-teal">
+        <span>1. من حيث القبول والرد</span>
+        <span class="pill pill-green">الحكم والاحتجاج</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="item-title" style="color:#166534;">أ. المقبول (يُحتج به ويعمل به):</div>
+          <div class="item-desc">
+            • <strong>صحيح لذاته:</strong> ما اتصل سنده بنقل عدل تام الضبط عن مثله إلى منتهاه وسَلِم من الشذوذ والعلة.<br>
+            • <strong>صحيح لغيره:</strong> حسن لذاته تعددت طرقه فتقوى بها.<br>
+            • <strong>حسن لذاته:</strong> خَفّ ضبط راويه مع تمام باقي الشروط.<br>
+            • <strong>حسن لغيره:</strong> ضعيف انجبَر ضعفه بتعدد طرقه المعتبرة.
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#9f1239;">ب. المردود لسقط في السند:</div>
+          <div class="item-desc">
+            • <strong>المعلق:</strong> ما حُذف من مبتدأ إسناده راوٍ فأكثر.<br>
+            • <strong>المرسل:</strong> ما رفعه التابعي للنبي ﷺ دون ذكر واسطة.<br>
+            • <strong>المعضل:</strong> ما سقط من إسناده راويان متتاليان فأكثر.<br>
+            • <strong>المنقطع:</strong> ما سقط من وسطه راوٍ (غير متوالٍ).<br>
+            • <strong>المدلس:</strong> إخفاء العيب وإيهام علو الإسناد بالسماع.<br>
+            • <strong>المرسل الخفي:</strong> رواية الراوي عمن عاصره ولم يلقه.
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#9f1239;">ج. المردود لطعن في الراوي:</div>
+          <div class="item-desc">
+            • <strong>الموضوع:</strong> المكذوب المختلق (أشد المردود).<br>
+            • <strong>المتروك:</strong> في إسناده راوٍ متهم بالكذب.<br>
+            • <strong>المنكر:</strong> رواية الضعيف مخالفاً لمن هو أوثق منه.<br>
+            • <strong>الشاذ:</strong> رواية الثقة المقبول مخالفاً لمن هو أرجح منه.<br>
+            • <strong>المعلل / المدرج / المقلوب / المضطرب / المصحف.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. منتهى السند -->
+    <div class="card" style="border-top: 3px solid #1e3a8a;">
+      <div class="card-header card-header-navy">
+        <span>2. من حيث منتهى السند</span>
+        <span class="pill pill-blue">نسبة الإضافة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">الحديث القدسي:</div>
+          <div class="item-desc">ما رواه النبي ﷺ مضافاً إلى الله تبارك وتعالى: «قال الله تعالى»، واللفظ من النبي ﷺ والمعنى موحى من الله (ليس معجزاً ولا متعبداً بتلاوته في الصلاة كالقرآن الكريم).</div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">الحديث المرفوع:</div>
+          <div class="item-desc">ما أُضيف إلى النبي ﷺ خاصة من قول، أو فعل، أو تقرير، أو صفة خَلقية أو خُلقية، سواء كان الإسناد متصلاً أو منقطعاً.</div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">الحديث الموقوف:</div>
+          <div class="item-desc">ما أُضيف إلى الصحابي رضي الله عنه خاصة من قول أو فعل أو قضاء، ولم يرفعه للنبي ﷺ. وله حكم الرفع إن كان مما لا مجال للرأي والاجتهاد فيه (كأمور الغيب).</div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">الحديث المقطوع:</div>
+          <div class="item-desc">ما أُضيف إلى التابعي أو تابع التابعي فمن بعدهم من أقوالهم وفتاواهم وأفعالهم (ويختلف عن "المنقطع" الذي هو وصف لانقطاع السند).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. عدد الطرق -->
+    <div class="card" style="border-top: 3px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>3. من حيث عدد الطرق</span>
+        <span class="pill pill-amber">الوصول إلينا</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box" style="background:#fffbeb; border-color:#fde68a;">
+          <div class="item-title" style="color:#b45309;">أ. المتواتر (يفيد العلم اليقيني القطعي):</div>
+          <div class="item-desc">
+            ما رواه جمع غفير في كل طبقة تحيل العادة تواطؤهم على الكذب، وكان مستند انتهائهم الحس (سمعنا، رأينا).<br>
+            • <strong>تواتر لفظي:</strong> اتفاق الرواة على لفظه ومعناه («من كذب عليّ متعمداً...»).<br>
+            • <strong>تواتر معنوي:</strong> تواتر قدر مشترك من وقائع متفرقة (كرفع اليدين في الدعاء، وأحاديث الشفاعة، والمسح على الخفين).
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#fffbeb; border-color:#fde68a;">
+          <div class="item-title" style="color:#b45309;">ب. الآحاد (يفيد الظن الراجح):</div>
+          <div class="item-desc">
+            ما لم يجمع شروط التواتر، ويُقسم حسب أقل عدد من الرواة في أي طبقة إلى:
+          </div>
+          <ul class="clean-list" style="margin-top:3px;">
+            <li><strong>المشهور (المستفيض):</strong> ما رواه ثلاثة فأكثر في كل طبقة ما لم يبلغ حد التواتر.</li>
+            <li><strong>العزيز:</strong> ما لا يقل عدد رواته عن اثنين في أي طبقة من طبقات السند.</li>
+            <li><strong>الغريب (الفرد):</strong> ما انفرد بروايته راوٍ واحد (غريب مطلق في أصل سنده، أو غريب نسبي في أثنائه).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. التحمل والأداء -->
+    <div class="card" style="border-top: 3px solid #6b21a8;">
+      <div class="card-header card-header-purple">
+        <span>4. طرق التحمل وصيغ الأداء</span>
+        <span class="pill pill-purple">التلقي والرواية</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#6b21a8;">طرق التحمل الثمانية:</div>
+          <div class="item-desc">
+            1. <strong>السماع:</strong> لفظ الشيخ قراءةً أو إملاءً (أعلاها).<br>
+            2. <strong>العرض:</strong> القراءة على الشيخ بحضوره وضبطه.<br>
+            3. <strong>الإجازة:</strong> الإذن بالرواية لفظاً أو خطاً.<br>
+            4. <strong>المناولة:</strong> إعطاء الشيخ أصله الصحيح للطالب.<br>
+            5. <strong>المكاتبة:</strong> كتابة الشيخ الحديث بخطه للطالب.<br>
+            6. <strong>إعلام الشيخ:</strong> إعلام الطالب أن هذا سماعه.<br>
+            7. <strong>الوصية:</strong> الإيصاء بكتابه عند سفره أو وفاته.<br>
+            8. <strong>الوجادة:</strong> الظفر بكتب الشيخ بخطه الموثوق.
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#6b21a8;">صيغ ومراتب الأداء:</div>
+          <div class="item-desc">
+            • <strong>صريحة في السماع:</strong> (سمعت، حدثنا، أخبرنا).<br>
+            • <strong>محتملة للسماع والواسطة:</strong> (عن، أن، قال) ولا تُقبل من المدلس إلا إذا صرّح بالسماع المباشر.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • علم مصطلح الحديث وأصول الرواية</div>
+    <div>المنظومة الحديثية تمثل أدق معايير التوثيق ونقد الأسانيد والمتون في التراث الإنساني</div>
+        </article>
+        
+
+        <article class="panel-card cat-2" id="panel-4" data-category="cat-2">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 2: الأئمة والمصادر العمدة</span>
+            <span class="panel-indicator">لوحة (4 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">أمهات كتب المصطلح وعلم العلل</span>
+      </div>
+      <div class="sub-title">المحور الأول: التدوين التاريخي لقواعد المصطلح، وأساطين نقد العلل الخفية ومصنفاتهم</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (1)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>التسلسل التاريخي لتدوين أصول الحديث (من الإفراد إلى التحقيق والاستقرار)</h2>
+      <p>مرّ تدوين مصطلح الحديث بأربع مراحل كبرى: مرحلة **التأسيس والإفراد** (الرامهرمزي والحاكم)، ثم مرحلة **التقعيد والاستقصاء** (الخطيب البغدادي)، ثم مرحلة **الجمع والتهذيب** (ابن الصلاح)، وأخيراً مرحلة **التحرير والنكت والتنقيح المعياري** (العراقي، ابن حجر العسقلاني، السيوطي، والسخاوي).</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:10px; padding:4px 10px; font-weight:800;">أمهات مصادر الرواية والدراية</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- العمود الأيمن: أمهات كتب المصطلح -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>أمهات كتب مصطلح الحديث (التسلسل المنهجي التدويني)</span>
+        <span class="pill pill-green">عمد الدراية</span>
+      </div>
+      <div class="card-body">
+        <div class="subgrid-books">
+          <div class="item-box">
+            <div class="book-name">«المحدث الفاصل بين الراوي والواعي»</div>
+            <div class="book-author">القاضي أبو محمد الرامهرمزي (ت 360هـ)</div>
+            <div class="book-note">أول مصنف مستقل جامع لأصول الرواية وقواعد التحديث وآدابه.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«معرفة علوم الحديث»</div>
+            <div class="book-author">الحاكم النيسابوري (ت 405هـ)</div>
+            <div class="book-note">هذّب أنواع الحديث وجعلها في 52 نوعاً، مستنبطاً من عمل المتقدمين.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«الكفاية في علم الرواية»</div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+            <div class="book-note">عمدة المتأخرين وقانون نقد الأسانيد، وكل من جاء بعده عيال عليه.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«الإلماع إلى معرفة أصول الرواية»</div>
+            <div class="book-author">القاضي عياض اليحصبي (ت 544هـ)</div>
+            <div class="book-note">أدق كتاب في ضبط طرق التحمل الثمانية وصيغ الأداء ومناهج التقييد.</div>
+          </div>
+          <div class="item-box" style="grid-column: span 2; background:#f0fdf4; border-color:#86efac;">
+            <div class="book-name">«علوم الحديث» (مقدمة ابن الصلاح) — الإمام عثمان بن الصلاح الشهرزوري (ت 643هـ)</div>
+            <div class="book-note">أشهر كتب المصطلح قاطبة، جمع فيه شتات كلام الخطيب والمتقدمين في 65 نوعاً، ودارت عليه كل مصنفات المتأخرين اختصاراً وشرحاً ونظماً ومعارضة.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«ألفية العراقي» وشرحها «فتح المغيث»</div>
+            <div class="book-author">الحافظ زين الدين العراقي (ت 806هـ)</div>
+            <div class="book-note">نظم مقدمة ابن الصلاح في 1002 بيت وزاد عليها فوائد ونكت نفيسة.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«نخبة الفكر في مصطلح أهل الأثر» وشرحها</div>
+            <div class="book-author">الحافظ ابن حجر العسقلاني (ت 852هـ)</div>
+            <div class="book-note">أدق ترتيب منطقي وتقسيم حصري لمصطلح الحديث عبر السبر والتقسيم.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«تدريب الراوي في شرح تقريب النواوي»</div>
+            <div class="book-author">الحافظ جلال الدين السيوطي (ت 911هـ)</div>
+            <div class="book-note">موسوعة جامعة بسطت مسائل التقريب ووسعت الأنواع إلى 93 نوعاً.</div>
+          </div>
+          <div class="item-box">
+            <div class="book-name">«فتح المغيث بشرح ألفية الحديث»</div>
+            <div class="book-author">شمس الدين السخاوي (ت 902هـ)</div>
+            <div class="book-note">أوسع وأشمل شروح مصطلح الحديث تحريراً للأقوال وتحقيقاً للمصطلحات.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الأيسر: أساطين ومصنفات علم العلل -->
+    <div class="card" style="border: 2px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>علم علل الحديث (الأئمة الأساطين والمصنفات العمدة)</span>
+        <span class="pill pill-amber">أشرف وأدق الفنون</span>
+      </div>
+      <div class="card-body" style="background: #fffdfa;">
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أئمة النقد التأسيسي للعلل:</div>
+          <div class="item-desc">
+            • <strong>شعبة بن الحجاج (ت 160هـ):</strong> أمير المؤمنين في الحديث وأول من فتش بالعراق عن أسباب الأحاديث.<br>
+            • <strong>يحيى بن سعيد القطان (ت 198هـ) وعبد الرحمن بن مهدي (ت 198هـ):</strong> مدار نقد الأسانيد والكشف عن العلل.<br>
+            • <strong>علي بن المديني (ت 234هـ):</strong> شيخ البخاري في العلل، صاحب «كتاب العلل» وهو أعلم أهل زمانه باختلاف الطرق.
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#ffffff; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">أشهر المصنفات المحررة في العلل:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل ومعرفة الرجال»</div>
+              <div class="book-note">مسائل الأئمة ورواية ابنه عبد الله بن أحمد، كاشفة لمناهج المتقدمين.</div>
+            </div>
+            <div class="book-author">الإمام أحمد بن حنبل (ت 241هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«علل الحديث» (موسوعة أبي حاتم وأبي زرعة)</div>
+              <div class="book-note">جمع فيه ابن أبي حاتم مرويات أبيه وأبي زرعة في تمييز دقائق العلل.</div>
+            </div>
+            <div class="book-author">ابن أبي حاتم الرازي (ت 327هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل الكبير» و«العلل الصغير»</div>
+              <div class="book-note">ختم به جامعه وشرح فيه شرطه وطرق الأئمة في نقد الحديث وتصحيحه.</div>
+            </div>
+            <div class="book-author">الإمام أبو عيسى الترمذي (ت 279هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«العلل الواردة في الأحاديث النبوية» (15 مجلداً)</div>
+              <div class="book-note">أعظم وأوسع كتاب كشفاً لعلل الأسانيد، أملاه حفظاً من غير كتاب.</div>
+            </div>
+            <div class="book-author">الإمام أبو الحسن الدارقطني (ت 385هـ)</div>
+          </div>
+
+          <div class="book-row">
+            <div>
+              <div class="book-name">«شرح علل الترمذي»</div>
+              <div class="book-note">أنفس كتاب أصّل لقواعد المتقدمين في الإعلال والترجيح بين الروايات.</div>
+            </div>
+            <div class="book-author">الحافظ ابن رجب الحنبلي (ت 795هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>وثيقة مرجعية ببليوغرافية شاملة • ص 1 من 3</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-2" id="panel-5" data-category="cat-2">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 2: الأئمة والمصادر العمدة</span>
+            <span class="panel-indicator">لوحة (5 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">مصنفات وأعلام علوم السند والرواة</span>
+      </div>
+      <div class="sub-title">المحور الثاني: مراجع الجرح والتعديل، تواريخ الرواة، الطبقات، المؤتلف والمختلف، والمبهمات</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (2)</div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- 1. الجرح والتعديل -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. مصنفات الجرح والتعديل ونقد الرجال</span>
+        <span class="pill pill-blue">ميزان الرواة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«التاريخ الكبير» و«الضعفاء الصغير»</div>
+          <div class="book-author">الإمام محمد بن إسماعيل البخاري (ت 256هـ)</div>
+          <div class="book-note">أصل تراجم الرواة ونقدهم بالعبارات الدقيقة المتزنة.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الجرح والتعديل» (9 مجلدات)</div>
+          <div class="book-author">عبد الرحمن بن أبي حاتم الرازي (ت 327هـ)</div>
+          <div class="book-note">العمدة الأوسع الذي استوعب أحكام أحمد ويحيى والرازيين.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الثقات» و«المجروحين من المحدثين»</div>
+          <div class="book-author">الإمام ابن حبان البستي (ت 354هـ)</div>
+          <div class="book-note">تفريق منهجي بين الثقات والضعفاء مع إيضاح علل الرواية.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الكامل في ضعفاء الرجال»</div>
+          <div class="book-author">أبو أحمد ابن عدي الجرجاني (ت 365هـ)</div>
+          <div class="book-note">أجمع كتاب في ذكر الضعفاء واستقصاء غرائب مروياتهم.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«ميزان الاعتدال في نقد الرجال»</div>
+          <div class="book-author">الإمام شمس الدين الذهبي (ت 748هـ)</div>
+          <div class="book-note">أعدل كتاب وأشمله في نقد المتروكين والضعفاء والمتكلم فيهم.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«تهذيب الكمال» وتجريداته</div>
+          <div class="book-author">المزي (ت 742هـ) / ابن حجر (ت 852هـ)</div>
+          <div class="book-note">موسوعة رجال الكتب الستة، وهذبه ابن حجر في «تهذيب التهذيب» و«تقريب التهذيب».</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. التواريخ والوفيات والطبقات -->
+    <div class="card">
+      <div class="card-header card-header-slate">
+        <span>2. تواريخ الرواة والوفيات والطبقات</span>
+        <span class="pill pill-slate">ضبط الزمان والأجيال</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f172a;">أ. مصنفات تواريخ الرواة والوفيات:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تاريخ بغداد» (14 مجلداً)</div>
+              <div class="book-note">ترجم فيه لرواة الحديث والعلماء الذين دخلوا بغداد.</div>
+            </div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تاريخ دمشق» (80 مجلداً)</div>
+              <div class="book-note">أعظم تاريخ جامع لتراجم الرواة والشاميين ونقلة الآثار.</div>
+            </div>
+            <div class="book-author">ابن عساكر (ت 571هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«سير أعلام النبلاء» و«تاريخ الإسلام»</div>
+              <div class="book-note">تراجم نقدية استوعبت الرواة عبر القرون مع التحقيق.</div>
+            </div>
+            <div class="book-author">الإمام الذهبي (ت 748هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#0f172a;">ب. مصنفات طبقات الرواة:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الطبقات الكبرى»</div>
+              <div class="book-note">أقدم وأشمل كتاب في ترتيب الصحابة والتابعين طبقات.</div>
+            </div>
+            <div class="book-author">محمد بن سعد (ت 230هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«طبقات خليفة بن خياط»</div>
+              <div class="book-note">تقسيم الرواة حسب الأمصار وطبقات الأجيال.</div>
+            </div>
+            <div class="book-author">خليفة بن خياط (ت 240هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تذكرة الحفاظ»</div>
+              <div class="book-note">طبقات أئمة الحديث وجهابذة التوثيق عبر العصور.</div>
+            </div>
+            <div class="book-author">الإمام الذهبي (ت 748هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المؤتلف والمختلف والمبهمات -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>3. المؤتلف والمختلف والمبهمات والمدلسين</span>
+        <span class="pill pill-green">صيانة الأسماء</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">أ. المؤتلف والمختلف والمشتبه (دفع التصحيف):</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«المؤتلف والمختلف»</div>
+              <div class="book-note">أول مصنف واسع محرَّر في ضبط الأسماء المتشابهة خطاً.</div>
+            </div>
+            <div class="book-author">الإمام الدارقطني (ت 385هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الإكمال في رفع الارتياب» (8 مجلدات)</div>
+              <div class="book-note">أعظم ديوان صنف في ضبط أسماء الرواة وأنسابهم وكناهم.</div>
+            </div>
+            <div class="book-author">ابن ماكولا (ت 475هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تبصير المنتبه بتحرير المشتبه»</div>
+              <div class="book-note">تحرير بديع محكم لما يشتبه من أسماء النقلة.</div>
+            </div>
+            <div class="book-author">ابن حجر العسقلاني (ت 852هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">ب. المبهمات والوحدان والمدلسين:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الأسماء المبهمة في الأنباء المحكمة»</div>
+              <div class="book-note">كشف من قيل فيه: "عن فلان" أو "عن امرأة/رجل".</div>
+            </div>
+            <div class="book-author">الخطيب البغدادي (ت 463هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«كتاب المنفردات والوحدان»</div>
+              <div class="book-note">الرواة الذين لم يروِ عنهم سوى راوٍ واحد لتقدير الجهالة.</div>
+            </div>
+            <div class="book-author">الإمام مسلم بن الحجاج (ت 261هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تعريف أهل التقديس بمراتب الموصوفين بالتدليس»</div>
+              <div class="book-note">حصر المدلسين في 5 مراتب لتمييز من يُقبل حديثه ومن يُرد.</div>
+            </div>
+            <div class="book-author">ابن حجر العسقلاني (ت 852هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>توثيق السند وحفظ تراجم النقلة شكل أضخم نظام أرشفة نقدية عرفته الحضارة البشرية • ص 2 من 3</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-2" id="panel-6" data-category="cat-2">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 2: الأئمة والمصادر العمدة</span>
+            <span class="panel-indicator">لوحة (6 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">علوم المتن والمصنفات المفردة في الأنواع</span>
+      </div>
+      <div class="sub-title">المحور الثالث: مراجع الغريب، مختلف الحديث، الناسخ والمنسوخ، المتواتر، والموضوعات</div>
+    </div>
+    <div class="badge-page">دليل المصنفات • لوحة (3)</div>
+  </div>
+
+  <div class="grid-4" style="flex-grow: 1; margin-bottom: 6px;">
+    <!-- 1. غريب الحديث -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>1. مصنفات غريب الحديث</span>
+        <span class="pill pill-green">معاني الألفاظ</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«غريب الحديث»</div>
+          <div class="book-author">أبو عبيد القاسم بن سلام (ت 224هـ)</div>
+          <div class="book-note">أول وأقدم كتاب أصل تفسير لغات الأحاديث النادرة بشواهد كلام العرب.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«غريب الحديث»</div>
+          <div class="book-author">إبراهيم بن إسحاق الحربي (ت 285هـ)</div>
+          <div class="book-note">توسع في إيراد الروايات وشرح غريب ألفاظ المتون.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«معالم السنن» و«غريب الحديث»</div>
+          <div class="book-author">أبو سليمان الخطابي (ت 388هـ)</div>
+          <div class="book-note">بيان معاني غريب سنن أبي داود ومتون الصحاح.</div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="book-name">«النهاية في غريب الحديث والأثر»</div>
+          <div class="book-author">مجد الدين ابن الأثير الجزري (ت 606هـ)</div>
+          <div class="book-note">أعظم وأشمل مرجع محرَّر مرتب على حروف المعجم، وهو المعتمد الأول عند كافة العلماء.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. مختلف الحديث والناسخ والمنسوخ -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>2. مختلف ومشكيل الحديث والناسخ</span>
+        <span class="pill pill-blue">دفع التعارض</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">أ. مختلف الحديث ومشكله:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«اختلاف الحديث»</div>
+              <div class="book-note">أول من أصّل لقواعد الجمع والتوفيق والترجيح.</div>
+            </div>
+            <div class="book-author">الإمام الشافعي (ت 204هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«تأويل مختلف الحديث»</div>
+              <div class="book-note">رد علمي رصين على شبهات الطاعنين في المتون.</div>
+            </div>
+            <div class="book-author">ابن قتيبة الدينوري (ت 276هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«شرح مشكل الآثار» (16 مجلداً)</div>
+              <div class="book-note">أوسع موسوعة في دفع التعارض وفقه النصوص.</div>
+            </div>
+            <div class="book-author">أبو جعفر الطحاوي (ت 321هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">ب. الناسخ والمنسوخ وأسباب الورود:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الاعتبار في الناسخ والمنسوخ»</div>
+              <div class="book-note">أدق كتاب في بيان المتقدم والمتأخر في الأحكام.</div>
+            </div>
+            <div class="book-author">أبو بكر الحازمي (ت 584هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«اللمع في أسباب ورود الحديث»</div>
+              <div class="book-note">حصر أسباب ورود النصوص لفهم مقاصدها.</div>
+            </div>
+            <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المتواتر والقدسي -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>3. الحديث المتواتر والقدسي</span>
+        <span class="pill pill-amber">أنواع خاصة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">أ. مصنفات الحديث المتواتر:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الأزهار المتناثرة في الأخبار المتواترة»</div>
+              <div class="book-note">حصر الأحاديث التي بلغت رتبة التواتر اللفظي والمعنوي.</div>
+            </div>
+            <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«قطف الأزهار المتناثرة»</div>
+              <div class="book-note">تهذيب وتلخيص موجز للأزهار المتناثرة.</div>
+            </div>
+            <div class="book-author">السيوطي (ت 911هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«نظم المتناثر من الحديث المتواتر»</div>
+              <div class="book-note">استوعب ما يقارب 310 أحاديث متواترة مع تخريجها.</div>
+            </div>
+            <div class="book-author">محمد بن جعفر الكتاني (ت 1345هـ)</div>
+          </div>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">ب. مصنفات الأحاديث القدسية:</div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«الإتحافات السنية بالأحاديث القدسية»</div>
+              <div class="book-note">جمع الروايات المضافة إلى الله تعالى وتصنيفها.</div>
+            </div>
+            <div class="book-author">محمد المدني (ت 1200هـ)</div>
+          </div>
+          <div class="book-row">
+            <div>
+              <div class="book-name">«جامع الأحاديث القدسية»</div>
+              <div class="book-note">موسوعة معاصرة مسندة ومحققة للروايات القدسية.</div>
+            </div>
+            <div class="book-author">لجنة من كبار علماء الحديث</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. الموضوعات والضعيفة -->
+    <div class="card">
+      <div class="card-header card-header-rose">
+        <span>4. الأحاديث الموضوعة والضعيفة</span>
+        <span class="pill pill-red">صيانة الشريعة من الكذب</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="book-name">«كتاب الموضوعات»</div>
+          <div class="book-author">ابن الجوزي (ت 597هـ)</div>
+          <div class="book-note">أشهر مصنف مستقل في جمع الأحاديث المكذوبة (وفيه بعض التشدد في الحكم).</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«اللآلئ المصنوعة في الأحاديث الموضوعة»</div>
+          <div class="book-author">جلال الدين السيوطي (ت 911هـ)</div>
+          <div class="book-note">تعقب على ابن الجوزي وحرّر ما لا يصل إلى رتبة الوضع.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«الفوائد المجموعة في الأحاديث الموضوعة»</div>
+          <div class="book-author">محمد بن علي الشوكاني (ت 1250هـ)</div>
+          <div class="book-note">تحقيق متين مرتب حسب الأبواب الفقهية والعقدية.</div>
+        </div>
+        <div class="item-box">
+          <div class="book-name">«سلسلة الأحاديث الضعيفة والموضوعة»</div>
+          <div class="book-author">محمد ناصر الدين الألباني (ت 1420هـ)</div>
+          <div class="book-note">موسوعة حديثية معاصرة استوعبت آلاف الروايات الضعيفة في 14 مجلداً.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • دليل أعلام ومصادر علوم الحديث الشريف</div>
+    <div>المكتبة الحديثية الإسلامية تمثل أضخم نتاج فكري وتوثيقي ونقدي في تاريخ الثقافة الإنسانية • ص 3 من 3</div>
+        </article>
+        
+
+        <article class="panel-card cat-3" id="panel-7" data-category="cat-3">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 3: هندسة التخريج والعلل</span>
+            <span class="panel-indicator">لوحة (7 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">هندسة التخريج وخوارزمية دراسة الأسانيد</span>
+      </div>
+      <div class="sub-title">المحور الإجرائي الميداني: مسار التحقق المتسلسل من فحص الرواية وتحديد المدار إلى الحكم النهائي</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (1)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>المسار الإجرائي المعياري لدراسة الأسانيد (The Isnad Verification Pipeline)</h2>
+      <p>يتحول نقد الحديث عند التطبيق العملي إلى خوارزمية منطقية محكمة ذات 4 مراحل متتابعة: يبدأ بـ **استرجاع البيانات** (التخريج)، ثم **نمذجة الشبكة وتحديد المدارات** (الرسم الإسنادي)، تليها **المصادقة الفردية للعقد** (الجرح والتعديل والاتصال)، وينتهي بـ **المقارنة التقاطعية وكشف العلل** وإصدار الحكم.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:9.5px; padding:3px 9px; font-weight:800;">خوارزمية التدقيق الحسابي</span>
+    </div>
+  </div>
+
+  <div class="grid-4" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- المرحلة 1 -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span><span class="step-badge">1</span> التخريج واسترجاع الطرق</span>
+        <span class="pill pill-green">Ingestion</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">طرق التفتيش الخمس المعتمدة:</div>
+          <div class="item-desc">
+            • <strong>بطرف المتن (المطلع):</strong> بالأحرف الهجائية (عبر الجامع الصغير للسيوطي، مفاتيح الصحاح).<br>
+            • <strong>براوي الحديث (الصحابي):</strong> عبر المسانيد (مسند أحمد)، والمعاجم (الطبراني)، وكتب الأطراف (تحفة الأشراف للمزي).<br>
+            • <strong>بلفظة مميزة ونادرة:</strong> عبر «المعجم المفهرس لألفاظ الحديث النبوي» لفنسنك والمستشرقين.<br>
+            • <strong>بالموضوع الفقهي:</strong> عبر المصنفات والسنن والأبواب الموضوعية.<br>
+            • <strong>بحال الإسناد وصفته:</strong> بكتب العلل والموضوعات والأحاديث المشتهرة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">قاعدة توثيق المصادر:</div>
+          <div class="item-desc">
+            البدء بالكتب الستة والموطأ، ثم المسانيد المعتمدة، ثم المعاجم والمستخرجات، مع تسجيل صيغة الأداء (حدثنا، أخبرنا، عن) بدقة تامة.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 2 -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span><span class="step-badge">2</span> شجرة الإسناد وتحديد المدار</span>
+        <span class="pill pill-blue">Graph Analysis</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">استخراج المدار (Pivot / Nexus):</div>
+          <div class="item-desc">
+            <strong>مدار الحديث:</strong> هو الراوي المشترك الذي تلتقي عنده جميع أسانيد الحديث ويرجع إليه سياق الرواية.<br>
+            • <strong>مدار كلي (Common Source):</strong> يدور عليه أصل الحديث (كالزهري، أو قتادة، أو أبي إسحاق).<br>
+            • <strong>مدار فرعي (Sub-pivot):</strong> تفرّع محلي داخل مصر أو بلد معين (كالبصرة أو الكوفة).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">رصد نقاط التفرد والاختلاف:</div>
+          <div class="item-desc">
+            مقارنة طبقات الرواة: هل تفرّد الراوي عن شيخه؟ هل توبع برواية أخرى (المتابعة التامة أو القاصرة)؟ أين نقطة الانفصال بين طرقه الموصولة والمرسلة؟
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 3 -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span><span class="step-badge">3</span> فحص الرواة والاتصال</span>
+        <span class="pill pill-amber">Node Validation</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">أركان نقد الرواة الفردية:</div>
+          <div class="item-desc">
+            • <strong>العدالة:</strong> ديانة الراوي وتقواه وأمانته العلمية وسلامته من البدع المغلظة.<br>
+            • <strong>الضبط:</strong> ضبط صدر (قوة الحفظ) أو ضبط كتاب (صيانة نسخته وصحتها).<br>
+            • <strong>الموازنة النقدية:</strong> تقديم الجرح المفسر على التعديل المجمل، وتصنيف درجات التوثيق (ثقة ثبت، صدوق، لين، ضعيف، متروك).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">فحص الاتصال الحافي بين العقد:</div>
+          <div class="item-desc">
+            التحقق من المعاصرة وتاريخ الوفيات، وإثبات اللقاء والسماع، وفحص عنعنة المدلسين؛ فالمعنعن لا يقبل إلا إذا صرّح بالسماع من غير الطبقة الرابعة والخامسة.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المرحلة 4 -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span><span class="step-badge">4</span> كشف العلل وتركيب الحكم</span>
+        <span class="pill pill-green">Final Verdict</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">المقارنة التقاطعية (Cross-Check):</div>
+          <div class="item-desc">
+            عرض روايات الثقات على بعضها لمعرفة الشذوذ والزيادة والعلل الخفية (مخالفة الثقة للأوثق أو للأكثر عدداً، أو وقوع القلب والاضطراب).
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">خوارزمية الحكم النهائي:</div>
+          <div class="item-desc">
+            • <strong>صحيح لذاته:</strong> اتصال + ثقات ضابطون + انتفاء الشذوذ والعلة.<br>
+            • <strong>حسن لذاته:</strong> قصر ضبط الراوي قليلاً مع سائر شروط الصحة.<br>
+            • <strong>الترقية بالشواهد:</strong> الضعف اليسير ينجبر بالمتابعات ليرقى إلى (حسن لغيره)، أما الضعف الشديد (كالمتروك والمنكر) فلا ينجبر قط.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>المسار الإجرائي لخوارزمية التحقق والنقد الحديثي • ص 1 من 3</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-3" id="panel-8" data-category="cat-3">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 3: هندسة التخريج والعلل</span>
+            <span class="panel-indicator">لوحة (8 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">فلسفة النقد ومناهج التعليل ودفع التعارض</span>
+      </div>
+      <div class="sub-title">المحور التحليلي: المقارنة بين نقد المتقدمين والمتأخرين، وقواعد سبر العلل الخفية، ومراتب التعامل مع المتون</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (2)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>فلسفة النقد: الاستقراء القرائني (المتقدمون) مقابل التقعيد المعياري (المتأخرون)</h2>
+      <p>تميّز جهابذة القرون الأولى (شعبة، أحمد، البخاري، أبو حاتم، الدارقطني) بنقد كلي استقرائي يقوم على موازنة القرائن وجمع الطرق واستنطاق السياق دون جمود على ظاهر السند؛ بينما اتجه المتأخرون (ابن الصلاح ومن بعده) نحو التقنين المنطقي ووضع الضوابط الشاملة لحفظ القواعد وتدريسها.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-blue" style="font-size:9.5px; padding:3px 9px; font-weight:800;">أصول الصنعة الحديثية</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. مقارنة المتقدمين والمتأخرين -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. نقد المتقدمين مقابل المتأخرين</span>
+        <span class="pill pill-blue">Methodology</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج أئمة النقد المتقدمين:</div>
+          <div class="item-desc">
+            • <strong>النقد القرائني:</strong> لا يكتفون بظاهر عدالة السند، بل يفحصون تفرد الراوي حتى لو كان ثقة جليلاً.<br>
+            • <strong>زيادة الثقة:</strong> لا تُقبل مطلقاً، بل تفحص؛ فإن خالفت الأثبت أو خالف فيها الجمع عُدّت وهماً وشذوذاً.<br>
+            • <strong>العلة بالقرائن:</strong> الاعتماد على ملازمة الشيخ، كتابة الحديث في الأصول القديمة، وتغير الحفظ في الكبر.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج المصنفين المتأخرين:</div>
+          <div class="item-desc">
+            • <strong>التقعيد الحصري:</strong> بناء أحكام كبرى كـ «زيادة الثقة مقبولة دائماً» أو تقوية الأسانيد بمجرد كثرة الطرق الضعيفة.<br>
+            • <strong>الفصل بين السند والمتن:</strong> تجويز تصحيح السند مع التوقف في صحة المتن أو استنكار لفظه.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. علل الحديث وقواعد الترجيح -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>2. كشف العلل وترجيح الاختلاف</span>
+        <span class="pill pill-amber">Defect Detection</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">تعارض الوصل والإرسال / الرفع والوقف:</div>
+          <div class="item-desc">
+            إذا روى جماعة الحديث مرسلاً (أو موقوفاً) ورواه ثقة موصولاً (أو مرفوعاً):<br>
+            • <strong>قرائن الترجيح المعتمدة:</strong><br>
+            1. **الأحفظ والأتقن:** يقدم من عُرف بطول الملازمة وتدوين الشيخ.<br>
+            2. **الكثرة العددية:** ترجيح الكثرة إذا تساوى الرواة في الحفظ والطبقة.<br>
+            3. **رواية أهل بلد الشيخ:** أهل بلد الراوي أدرى بحديثه من الغرباء.<br>
+            4. **مجلس التحديث:** هل حُدث به في المذاكرة (يقع فيها التساهل) أم في مجلس الإملاء وضبط الأصول؟
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">أخطر صور العلل الخفية:</div>
+          <div class="item-desc">
+            • <strong>الإدراج:</strong> دمج كلام الراوي التفسيري في المتن دون تنبيه.<br>
+            • <strong>القلب:</strong> تركيب إسناد لمتن آخر، أو عكس الترتيب.<br>
+            • <strong>الاضطراب:</strong> اختلاف الروايات دون مرجح يقطع بصحة أحدها.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. نقد المتن ودفع التعارض -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>3. نقد المتن وقواعد دفع التعارض</span>
+        <span class="pill pill-green">Textual Criticism</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">المراتب الأربع لدفع تعارض المتون:</div>
+          <div class="item-desc">
+            1. <strong>الجمع والتوفيق (التأويل المعتبر):</strong> إعمال النصين أولى من إهمال أحدهما (عبر التخصيص، التقييد، أو تنزيل الأفعال على حالات متباينة).<br>
+            2. <strong>النسخ:</strong> إذا تعذر الجمع وثبت التاريخ بدليل قطعي؛ فيكون المتأخر ناسخاً للمتقدم في الحكم.<br>
+            3. <strong>الترجيح:</strong> تقديم الأقوى سنداً، أو الأكثر موافقة للقواعد القرآنية الكلية، أو ما عمل به الخلفاء.<br>
+            4. <strong>التوقف:</strong> إذا استوت الأدلة وتعذر الترجيح.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">معايير نكارة المتن الذاتية:</div>
+          <div class="item-desc">
+            • مخالفة صريح القرآن الكريم أو السنة المتواترة القطعية.<br>
+            • مصادمة الحقائق التاريخية القطعية أو البديهيات العقلية.<br>
+            • ركاكة اللفظ واشتماله على وعيد هائل على فعل تافه، أو ثواب عظيم لا يتناسب مع العمل.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>الفلسفة النقدية ومناهج التعليل وموازنة المتون والأسانيد • ص 2 من 3</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-3" id="panel-9" data-category="cat-3">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 3: هندسة التخريج والعلل</span>
+            <span class="panel-indicator">لوحة (9 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>الدليل التطبيقي لنقد الحديث</span>
+        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">دراستان تطبيقيتان: تفكيك مدارات الأسانيد وشبكات الرواية</span>
+      </div>
+      <div class="sub-title">المحور الميداني: نمذجة بصرية لحديث غريب فرد متصل (الأعمال بالنيات)، وحديث معل مختلف على مداره (لا نكاح إلا بولي)</div>
+    </div>
+    <div class="badge-page">الدليل التطبيقي • لوحة (3)</div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- الحالة الأولى: حديث الأعمال بالنيات -->
+    <div class="card" style="border: 2px solid #0f766e;">
+      <div class="card-header card-header-teal">
+        <span>الحالة (1): حديث «إنما الأعمال بالنيات» (عنق الزجاجة ثم الانفجار)</span>
+        <span class="pill pill-green">أصح الغرائب</span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:9px; color:#475569; margin-bottom:2px;">
+          <strong>النص:</strong> «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى...» [متفق عليه]
+        </div>
+
+        <!-- مخطط الشجرة -->
+        <div class="graph-container">
+          <div class="node-row">
+            <div class="node-box node-gold">رسول الله ﷺ</div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد صحابي واحد قطعي]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">عمر بن الخطاب رضي الله عنه <span class="tag-label">(الصحابي الوحيد)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد تابعي واحد]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">علقمة بن وقاص الليثي <span class="tag-label">(كبار التابعين)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [انفراد تابعي أوسط]</div>
+          <div class="node-row">
+            <div class="node-box node-teal">محمد بن إبراهيم التيمي <span class="tag-label">(أوساط التابعين)</span></div>
+          </div>
+          <div class="connector-arrow">↓ [المدار العام الأكبر - The Global Pivot]</div>
+          <div class="node-row">
+            <div class="node-box node-purple" style="font-size:10px; border-width:2px;">يحيى بن سعيد الأنصاري (ت 143هـ)</div>
+          </div>
+          <div class="connector-arrow">↓↓↓ [انفجار إسنادي: رواه عنه أكثر من 200 راوٍ ومصنف] ↓↓↓</div>
+          <div class="node-row" style="gap:4px; flex-wrap:wrap;">
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">الإمام مالك</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">سفيان الثوري</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">ابن عيينة</div>
+            <div class="node-box node-navy" style="min-width:65px; font-size:8.5px;">حماد بن زيد</div>
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">التشخيص والتحليل الهندسي:</div>
+          <div class="item-desc">
+            • <strong>هيكل الشبكة:</strong> يمثل الإسناد مساراً خطياً أحادياً (Bottleneck / Pipeline) في 4 طبقات متتالية، تلاه انتشار شجري واسع (Fan-out).<br>
+            • <strong>الحكم النقدي:</strong> غريب مطلق في مبتدئه، مشهور متواتر استفاضة في منتهاه. صححه الأئمة قاطبة لرسوخ وضبط حلقاته الأربع، مما يثبت أن مجرد انفراد الثقة الضابط لا يقدح قط في صحة الرواية.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحالة الثانية: حديث لا نكاح إلا بولي -->
+    <div class="card" style="border: 2px solid #b45309;">
+      <div class="card-header card-header-amber">
+        <span>الحالة (2): حديث «لا نكاح إلا بولي» (الاختلاف على المدار والترجيح)</span>
+        <span class="pill pill-amber">معركة التعليل</span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:9px; color:#475569; margin-bottom:2px;">
+          <strong>النص:</strong> «لا نكاح إلا بولي» [الترمذي، أبو داود، ابن ماجه، أحمد]
+        </div>
+
+        <!-- مخطط الشجرة المعقد -->
+        <div class="graph-container">
+          <div class="node-row">
+            <div class="node-box node-gold">رسول الله ﷺ</div>
+          </div>
+          <div class="connector-arrow">▲ (خلاف في الرفع والاتصال) ▲</div>
+          <div class="node-row" style="gap:20px;">
+            <div class="node-box node-teal" style="min-width:100px;">أبو موسى الأشعري</div>
+            <div class="node-box node-red" style="min-width:100px; font-size:8.5px;">[سقط الصحابي: إرسال]</div>
+          </div>
+          <div class="connector-arrow">▲ ───────────────── ▲</div>
+          <div class="node-row">
+            <div class="node-box node-navy">أبو بردة بن أبي موسى الأشعري (التابعي)</div>
+          </div>
+          <div class="connector-arrow">▲ [المدار المشترك الذي وقع عليه الاختلاف] ▲</div>
+          <div class="node-row">
+            <div class="node-box node-purple" style="font-size:10px; border-width:2px;">أبو إسحاق السبيعي (مدار الكوفة)</div>
+          </div>
+          <div class="connector-arrow">↓↓ [تفرع الرواة عن أبي إسحاق إلى فريقين] ↓↓</div>
+          <div class="node-row" style="gap:10px;">
+            <div class="node-box node-emerald" style="min-width:120px; font-size:8.5px; border-color:#059669;">
+              <strong>إسرائيل بن يونس + شريك</strong><br>
+              روياه: موصولاً مرفوعاً
+            </div>
+            <div class="node-box node-rose" style="min-width:120px; font-size:8.5px; border-color:#e11d48;">
+              <strong>سفيان الثوري + شعبة</strong><br>
+              روياه: مرسلاً منقطعاً
+            </div>
+          </div>
+        </div>
+
+        <div class="item-box" style="background:#fffdfa; border-color:#fed7aa;">
+          <div class="item-title" style="color:#b45309;">فك اللغز وحكم جهابذة العلل:</div>
+          <div class="item-desc">
+            • <strong>معضلة النقد الظاهري:</strong> شعبة والثوري هما أئمة الحفظ وروايتهما مرسلة، بينما إسرائيل دونهما فروايته موصولة.<br>
+            • <strong>قرار أئمة النقد (البخاري والترمذي وعلي بن المديني):</strong> رجّحوا رواية إسرائيل الموصولة! والعلة: إسرائيل هو حفيد أبي إسحاق، كان ملازماً لجده وأحفظ الناس لحديثه وصاحب كتابه الأصلي، بينما سمع شعبة والثوري من أبي إسحاق في المذاكرة. فقُدّمت خصوصية الملازمة على مجرد جلالة الحفظ.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • هندسة التخريج ودراسة الأسانيد</div>
+    <div>تحليل شبكات الأسانيد ونمذجة العلل والمدارات عملياً • ص 3 من 3</div>
+        </article>
+        
+
+        <article class="panel-card cat-4" id="panel-10" data-category="cat-4">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 4: الفقه والاستشراق وجغرافيا النقاد</span>
+            <span class="panel-indicator">لوحة (10 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">الأفق الفقهي والأصولي: توليد الأحكام وخلاف المذاهب الأربعة</span>
+      </div>
+      <div class="sub-title">المحور الفقهي: كيف تحولت القواعد الحديثية الإسنادية إلى أصول لتفريعات الأحكام الفقهية وتمايز المذاهب</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (10)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>أثر قواعد مصطلح الحديث في بناء الفقه الإسلامي واختلاف الأئمة</h2>
+      <p>لم يكن علم الحديث ترفاً نظرياً، بل كان المحرك الرئيس لتشكل المذاهب الفقهية؛ فاختلاف الأئمة الأربعة (أبو حنيفة، مالك، الشافعي، وأحمد) في قبول المراسيل، أو تقديم خبر الآحاد على القياس، أو العمل بحديث أهل المدينة، هو المنبع الذي سالت منه آلاف الفروع الفقهية.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-green" style="font-size:9.5px; padding:3px 9px; font-weight:800;">ثمرة الإسناد في الفقه</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. المراسيل والآحاد -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>1. تمايز المذاهب في شروط قبول الرواية</span>
+        <span class="pill pill-blue">أصول المذاهب</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">حجية الحديث المرسل:</div>
+          <div class="item-desc">
+            • <strong>أبو حنيفة ومالك:</strong> مرسل الثقة حجة شرعية مقبولة؛ إذ جزم الثقة بالرواية يدل على تعديله لمن سقط.<br>
+            • <strong>الشافعي:</strong> لا يُقبل المرسل إلا إذا اعتضد (بمرسل آخر، أو قول صحابي، أو عمل أكثر أهل العلم، أو كان من مراسيل كبار التابعين كسعيد بن المسيب).<br>
+            • <strong>أحمد بن حنبل:</strong> يقدم المرسل والضعيف غير المتروك على القياس المحض والآراء المجردة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">خبر الآحاد مقابل القياس والأصول:</div>
+          <div class="item-desc">
+            • <strong>الحنفية:</strong> يشترطون ألا يخالف الآحاد الأصول العامة القطعية، وألا يكون فيما تعم به البلوى.<br>
+            • <strong>المالكية:</strong> يقدمون «عمل أهل المدينة» المتوارث والقياس الجلي على خبر الآحاد الفرد.<br>
+            • <strong>الشافعية والحنابلة:</strong> يوجبون تقديم الحديث الصحيح على كل قياس مهما كان.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. دراسة حالة مس الذكر -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>2. دراسة تطبيقية: مسألة مس الذكر والوضوء</span>
+        <span class="pill pill-green">دراسة مقارنة</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">تعارض النصين في المسألة:</div>
+          <div class="item-desc">
+            • <strong>حديث بسرة بنت صفوان:</strong> «من مس ذكره فليتوضأ» (أخرجه أحمد وأصحاب السنن وصححه الترمذي والدارقطني).<br>
+            • <strong>حديث طلق بن علي:</strong> سئل النبي ﷺ عن مس الذكر فقال: «هل هو إلا بضعة منك؟» (أخرجه أبو داود والترمذي).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">كيف وجهت المذاهب هذا التعارض؟</div>
+          <div class="item-desc">
+            1. <strong>الشافعي وأحمد:</strong> قالا بوجوب الوضوء؛ ورجحا حديث بسرة لصحة سنده وكثرة طرقه، أو اعتبرا حديث بسرة ناسخاً لحديث طلق لأن طلقاً قدم المدينة في أول الهجرة أثناء بناء المسجد.<br>
+            2. <strong>أبو حنيفة:</strong> قال لا وضوء؛ رجح حديث طلق لموافقته للأصل والبراءة الأصلية، وضعّف حديث بسرة بالاضطراب وتفرد امرأة بما تعم به البلوى.<br>
+            3. <strong>مالك (التوفيق):</strong> حمل الأمر على الاستحباب (ينقض مع الشهوة دون غيرها) إعمالاً للنصين.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. دراسة بيع الغرر والشروط -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>3. دراسة تطبيقية: بيوع الغرر والشروط في العقود</span>
+        <span class="pill pill-amber">فقه المعاملات</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">قاعدة «نهى رسول الله عن بيع الغرر»:</div>
+          <div class="item-desc">
+            حديث صحيح أخرجه مسلم عن أبي هريرة؛ اتفق الفقهاء على أصله لكنهم تباينوا في تحديد حد «الغرر المؤثر»:<br>
+            • المالكية توسعوا في استثناء «الغرر اليسير» للحاجة وعموم البلوى كبيع الثمار بعد بدو صلاح بعضها.<br>
+            • الشافعية ضيقوا الشروط جداً طلباً لليقين الحسابي في العقد.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#b45309;">تعارض أحاديث الشروط مع البيع:</div>
+          <div class="item-desc">
+            • حديث «لا يحل سلف وبيع ولا شرطان في بيع» مقابل حديث جابر بن عبد الله لما اشترى منه النبي ﷺ بعيره «واستثنى حملانه إلى المدينة».<br>
+            • استنبط ابن تيمية وأحمد من حديث جابر أن **الأصل في الشروط والعقود الحل والإباحة** ما لم تصادم نصاً تحريمياً قطيعاً.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>الأفق الفقهي والأصولي: كيف يولد الحكم الفقهي من الأسانيد • ص 1 من 3 (ص 10 من الأطلس)</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-4" id="panel-11" data-category="cat-4">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 4: الفقه والاستشراق وجغرافيا النقاد</span>
+            <span class="panel-indicator">لوحة (11 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">نقد المتون، استدراكات الصحابة، وتفكيك المناهج الاستشراقية</span>
+      </div>
+      <div class="sub-title">المحور المعرفي والنقدي: نقد المتن عند كبار الصحابة (السيدة عائشة)، ودحض نظريات شاخت عبر منهج هارالد موتسكي</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (11)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>المواجهة المعرفية: أصالة نقد المتن الإسلامي وتهافت شبهات الاستشراق الحديث</h2>
+      <p>لم يغفل المحدثون نقد المتن كما يزعم المستشرقون، بل بدأ نقد المتن مبكراً مع كبار الصحابة كالسيدة عائشة رضي الله عنها بعرض الروايات على محكم القرآن. وفي العصر الحديث، أسقطت أبحاث المستشرق الألماني «هارالد موتسكي» أوهام «شاخت» و«غولدتسيهر» بإثبات صحة وتاريخية الأسانيد عبر التحليل المقارن.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-purple" style="font-size:9.5px; padding:3px 9px; font-weight:800;">حوار الحضارات والنقد الحديثي</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- 1. استدراكات السيدة عائشة -->
+    <div class="card">
+      <div class="card-header card-header-emerald">
+        <span>1. استدراكات عائشة رضي الله عنها (نقد المتن المبكر)</span>
+        <span class="pill pill-green">أصالة نقد المتن</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">كتاب «الإجابة لما استدركته عائشة على الصحابة»:</div>
+          <div class="item-desc">
+            أفرد الإمام بدر الدين الزركشي (ت 794هـ) مؤلفاً بديعاً جمع فيه استدراكات أم المؤمنين على كبار الصحابة نقدياً:
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#047857;">أبرز الأمثلة المنهجية التطبيقية:</div>
+          <div class="item-desc">
+            • <strong>مسألة تعذيب الميت ببكاء أهله:</strong> لما روى عمر وابنه رضي الله عنهما: «إن الميت يعذب ببكاء أهله»، ردت عائشة: <em>«يرحم الله أبا عبد الرحمن، لم يكذب ولكنه وهم؛ إنما مر النبي ﷺ على يهودية يُبكى عليها فقال: إنهم ليبكون عليها وإنها لتعذب في قبرها، وحسبكم القرآن: ﴿وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ﴾»</em>.<br>
+            • <strong>مسألة رؤية الله ليلة الإسراء:</strong> لما روي أن النبي ﷺ رأى ربه، ردت عائشة بمحكم قوله تعالى: ﴿لَّا تُدْرِكُهُ الْأَبْصَارُ وَهُوَ يُدْرِكُ الْأَبْصَارَ﴾ وقوله: ﴿وَمَا كَانَ لِبَشَرٍ أَن يُكَلِّمَهُ اللَّهُ إِلَّا وَحْياً﴾.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. نظرية شاخت -->
+    <div class="card">
+      <div class="card-header card-header-rose">
+        <span>2. نظرية المدار المشترك (Joseph Schacht)</span>
+        <span class="pill pill-red">فرضية الاستشراق</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#be123c;">فرضية "المدار المشترك" (The Common Link):</div>
+          <div class="item-desc">
+            زعم المستشرق الألماني/الهولندي <strong>جوزيف شاخت (1950م)</strong> أن الإسناد النبوي لم ينشأ إلا في منتصف القرن الثاني الهجري:<br>
+            • ادعى أن الراوي الذي يمثل «المدار المشترك» (Common Link كالزهري أو قتادة) هو واضع الحديث الحقيقي ومخترع متنه.<br>
+            • زعم أن الأسانيد التي تصعد قبله إلى الصحابة والنبي ﷺ هي مجرد أسانيد مختلقة بأثر رجعي (**Back-projection**) لإضفاء الشرعية الدينية على الآراء الفقهية المتأخرة!
+          </div>
+        </div>
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#9f1239;">ثغرة فرضية شاخت:</div>
+          <div class="item-desc">
+            افترض شاخت فراغاً تشريعياً وتوثيقياً كاملاً في القرن الأول، وتجاهل وجود الصحف والوثائق المكتوبة المبكرة، وعدم قدرته على تفسير وجود تباينات طفيفة حقيقية بين تلاميذ المدار الواحد.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. رد هارالد موتسكي -->
+    <div class="card">
+      <div class="card-header card-header-navy">
+        <span>3. نسف الشبهة: منهج موتسكي (Isnad-cum-Matn)</span>
+        <span class="pill pill-blue">الرد العلمي الغربي</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#1e3a8a;">منهج تحليل الإسناد والمتن المتزامن:</div>
+          <div class="item-desc">
+            قام المستشرق الألماني المعاصر <strong>هارالد موتسكي (Harald Motzki - ت 2019م)</strong> بثورة منهجية في الأكاديميا الغربية:<br>
+            • أجرى دراسات إحصائية مقارنة دقيقة على نصوص «مصنف عبد الرزاق» و«مصنف ابن أبي شيبة» ومرويات الزهري وعطاء بن أبي رباح.<br>
+            • <strong>النتيجة الحاسمة:</strong> أثبت أن الفروق اللفظية الدقيقة في متون التلاميذ تثبت استحالة اختلاق المتون من قبل المدار المشترك، وأن الرواية تعود بأمانة علمية موثقة إلى الثلث الأخير من القرن الأول الهجري (زمن الصحابة والتابعين).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">اعتراف الأكاديميا العالمية:</div>
+          <div class="item-desc">
+            أكد موتسكي أن منهج نقاد الحديث المسلمين في تتبع المدارات والعلل كان أسبق وأدق من مناهج النقد التاريخي الغربي بقرون متطاولة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>المحور المعرفي والنقدي: أصالة نقد المتن ودحض دعاوى الاستشراق • ص 2 من 3 (ص 11 من الأطلس)</div>
+  </div>
+        </article>
+        
+
+        <article class="panel-card cat-4" id="panel-12" data-category="cat-4">
+          <div class="panel-toolbar">
+            <span class="category-pill">المحور 4: الفقه والاستشراق وجغرافيا النقاد</span>
+            <span class="panel-indicator">لوحة (12 من 12)</span>
+          </div>
+          
+  <div class="header">
+    <div class="header-titles">
+      <div class="main-title">
+        <span>موسوعة علوم الحديث المتقدمة</span>
+        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="font-size:14px; font-weight:700; color:#334155;">جغرافيا الرواية ومدارس الأمصار وميزان طبقات النقاد</span>
+      </div>
+      <div class="sub-title">المحور الجغرافي والطبقي: خريطة مراكز الحديث في العالم الإسلامي، وتصنيف الأئمة بين التشدد والاعتدال والتساهل</div>
+    </div>
+    <div class="badge-page">الموسوعة المتقدمة • لوحة (12)</div>
+  </div>
+
+  <div class="hero-box">
+    <div class="hero-text">
+      <h2>الجغرافيا النقدية: تمايز مدارس الأمصار وميزان العدالة في تقييم الرواة</h2>
+      <p>تأثرت رواية الحديث ببيئات الأمصار وعادات أصحابها؛ فتميزت البصرة بنقد الألفاظ والتشدد، والكوفة بالاتساع والإسناد، والمدينة بالفقه والعمل. ولضبط أحكام الجرح والتعديل، صنّف العلماء كبار النقاد إلى ثلاث طبقات (متعنت، معتدل، ومتساهل) لموازنة أحكامهم موازنة موضوعية دقيقة.</p>
+    </div>
+    <div style="text-align: center; min-width: 140px;">
+      <span class="pill pill-gold" style="font-size:9.5px; padding:3px 9px; font-weight:800; background:#fef3c7; color:#92400e;">خرائط الرواة والموازين</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex-grow: 1; margin-bottom: 4px;">
+    <!-- العمود الأيمن: مدارس الأمصار -->
+    <div class="card">
+      <div class="card-header card-header-teal">
+        <span>خريطة مراكز الرواية ومدارس الأمصار الكبرى</span>
+        <span class="pill pill-green">جغرافيا الحديث</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">1. مدرسة المدينة المنورة (عاصمة السنة والعمل):</div>
+          <div class="item-desc">
+            عمدة الرواية الصحيحة الخالية من الغرائب. أعلامها: فقهاء المدينة السبعة، سعيد بن المسيب، نافع مولى ابن عمر، ابن شهاب الزهري، والإمام مالك بن أنس. تميزت بموافقة الحديث لعمل أهل المدينة.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">2. مدرسة مكة المكرمة (التفسير والمناسك):</div>
+          <div class="item-desc">
+            تأسست على مرويات عبد الله بن عباس. أعلامها: مجاهد بن جبر، عطاء بن أبي رباح، عمرو بن دينار، وسفيان بن عيينة. مرجع الأمة في فقه المناسك والتفسير النبوي.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">3. مدرسة البصرة (مهد التفتيش والنقد الصارم للرجال):</div>
+          <div class="item-desc">
+            أشد الأمصار تحرياً وضبطاً لحروف الأحاديث. أعلامها: الحسن البصري، محمد بن سيرين، قتادة، أيوب السختياني، شعبة بن الحجاج، يحيى بن سعيد القطان، وحماد بن زيد.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">4. مدرسة الكوفة (مدرسة الرأي والآثار الفقهية):</div>
+          <div class="item-desc">
+            تأسست على روايات علي بن أبي طالب وعبد الله بن مسعود. أعلامها: علقمة، إبراهيم النخعي، الشعبي، أبو إسحاق السبيعي، الأعمش، وسفيان الثوري. كثر فيها التدليس وتفريع الفقه.
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="item-title" style="color:#0f766e;">5. مدرسة الشام ومصر:</div>
+          <div class="item-desc">
+            الشام رائدة فقه المغازي والسير (الأوزاعي، مكحول). ومصر اشتهرت بحفظ كتب الليث بن سعد، عبد الله بن وهب، ويونس بن يزيد الأيلي.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الأيسر: ميزان النقاد -->
+    <div class="card">
+      <div class="card-header card-header-amber">
+        <span>ميزان طبقات النقاد في الجرح والتعديل</span>
+        <span class="pill pill-amber">معيار التوثيق</span>
+      </div>
+      <div class="card-body">
+        <div class="item-box" style="background:#fff1f2; border-color:#fecdd3;">
+          <div class="item-title" style="color:#be123c;">1. المتشددون (المتعنتون في نقد الرجال):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> يحيى بن معين، أبو حاتم الرازي، النسائي، ابن حبان (في كتاب المجروحين)، والجوزجاني.<br>
+            • <strong>المنهج:</strong> يغمزون الراوي بالخطأ اليسير، ويجرحون بما لا يقتضي رد الرواية، وإذا وثقوا راوياً فهو في أعلى درجات الصحة (توثيقهم ذهب خالص، وجرحهم يحتاج إلى تثبت ومقارنة).
+          </div>
+        </div>
+        <div class="item-box" style="background:#f0fdf4; border-color:#86efac;">
+          <div class="item-title" style="color:#166534;">2. المعتدلون والمنصفون (أهل التوسط والميزان):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> أحمد بن حنبل، البخاري، مسلم، أبو زرعة الرازي، علي بن المديني، الدارقطني، الذهبي، وابن حجر العسقلاني.<br>
+            • <strong>المنهج:</strong> أحكامهم هي العمدة وميزان الاعتدال في الأمة؛ ينظرون إلى مجموع مرويات الراوي ونسبة خطئه إلى صوابه دون تعسف أو تساهل.
+          </div>
+        </div>
+        <div class="item-box" style="background:#f8fafc; border-color:#cbd5e1;">
+          <div class="item-title" style="color:#1e3a8a;">3. المتساهلون (أهل السعة والترخص):</div>
+          <div class="item-desc">
+            • <strong>الأعلام:</strong> الحاكم النيسابوري (في المستدرك)، الترمذي (في بعض تحسيناته)، وابن حبان (في توثيق مجاهيل العين والحال بكتاب الثقات).<br>
+            • <strong>المنهج:</strong> يصححون أو يحسنون أحاديث فيها ضعف يسير أو رواة مجهولون، ولا يُعتمد توثيقهم الفردي إلا بمتابع أو قرينة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">إعداد وتوثيق: م/ يوسف المطيري • موسوعة علوم الحديث المتقدمة</div>
+    <div>جغرافيا الرواية ومدارس الأمصار وميزان طبقات النقاد • ص 3 من 3 (ص 12 من الأطلس)</div>
+        </article>
+        
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: INTERACTIVE ENGINE ================= -->
+  <section id="tab-interactive" class="tab-content">
+    <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:15px 20px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 style="font-size:16px; font-weight:900; color:#0f172a;">محرك أسانيد الحديث التفاعلي (Computational Graph Engine)</h2>
+        <p style="font-size:12px; color:#64748b;">اختر الحديث المراد تحليله لاستعراض شجرة الإسناد الشبكية وفحص العقد والمدارات:</p>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="filter-chip active" id="btn-c-niyyat" onclick="loadCase('niyyat')">1. إنما الأعمال بالنيات</button>
+        <button class="filter-chip" id="btn-c-nikah" onclick="loadCase('nikah')">2. لا نكاح إلا بولي</button>
+        <button class="filter-chip" id="btn-c-qullatayn" onclick="loadCase('qullatayn')">3. حديث القلتين</button>
+      </div>
+    </div>
+
+    <div class="interactive-workspace">
+      <div class="interactive-canvas-box">
+        <svg id="graph-svg" style="width:100%; height:100%;"></svg>
+        <div style="position:absolute; bottom:15px; left:15px; background:rgba(15,23,42,0.85); backdrop-filter:blur(6px); border:1px solid #334155; border-radius:8px; padding:6px 12px; font-size:11px; color:#cbd5e1; display:flex; gap:12px; align-items:center;">
+          <span style="font-weight:800; color:#ffffff;">دليل العقد:</span>
+          <span>🟡 المصدر النبوي</span>
+          <span>🟢 الصحابة والتابعون</span>
+          <span>🟣 المدار الكلي (Pivot)</span>
+          <span>🔵 المصنفون والنقلة</span>
+          <span>🔴 سقط أو إرسال</span>
+          <span style="color:#94a3b8; margin-right:8px;">• انقر على أي عقدة لاستعراض بطاقتها</span>
+        </div>
+      </div>
+
+      <aside class="interactive-sidebar">
+        <div style="padding-bottom:10px; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:13px; font-weight:800; color:#2dd4bf;">فاحص العقدة الإسنادية</h3>
+          <span id="node-tag" style="background:#0f766e; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:10px;">صحابي</span>
+        </div>
+
+        <div id="case-matn" style="background:#0b1329; border:1px solid #1e3a8a; border-radius:6px; padding:10px; font-size:11.5px; color:#93c5fd; line-height:1.5;">
+          <strong>متن الحديث:</strong> «إنما الأعمال بالنيات...»
+        </div>
+
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
+          <div style="color:#fbbf24; font-weight:800; font-size:11px; margin-bottom:2px;">بطاقة تعريف الراوي</div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
+            <span style="color:#94a3b8;">الاسم:</span>
+            <span id="i-name" style="font-weight:700;">عمر بن الخطاب رضي الله عنه</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
+            <span style="color:#94a3b8;">الوفاة / الطبقة:</span>
+            <span id="i-death" style="font-weight:700;">23 هـ</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
+            <span style="color:#94a3b8;">البلد:</span>
+            <span id="i-city" style="font-weight:700;">المدينة المنورة</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:3px 0;">
+            <span style="color:#94a3b8;">الرتبة في التقريب:</span>
+            <span id="i-rank" style="color:#fbbf24; font-weight:700;">أمير المؤمنين، صحابي جليل</span>
+          </div>
+        </div>
+
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
+          <div style="color:#38bdf8; font-weight:800; font-size:11px; margin-bottom:2px;">التحليل الإسنادي والعلاقات</div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
+            <span style="color:#94a3b8;">طبيعة الاتصال:</span>
+            <span id="i-transmission" style="font-weight:700;">سماع قطعي على المنبر</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
+            <span style="color:#94a3b8;">التفرد / المتابعة:</span>
+            <span id="i-followup" style="font-weight:700;">انفراد تام</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:3px 0;">
+            <span style="color:#94a3b8;">حالة التدليس:</span>
+            <span id="i-tadlis" style="font-weight:700;">مبرأ إجماعاً</span>
+          </div>
+        </div>
+
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11px; line-height:1.5;">
+          <div style="color:#34d399; font-weight:800; font-size:11px; margin-bottom:4px;">التشخيص الحسابي والنقدي</div>
+          <p id="i-analysis" style="color:#cbd5e1;">انفراد أحادي رباعي متصل بلغ أعلى درجات الصحة والاستفاضة.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: PDF LIBRARY ================= -->
+  <section id="tab-library" class="tab-content">
+    <div style="margin-bottom:20px;">
+      <h2 style="font-size:18px; font-weight:900; color:#0f172a;">المكتبة الرقمية: وثائق الموسوعة المعتمدة للتحميل والمطالعة</h2>
+      <p style="font-size:12.5px; color:#64748b;">جميع الوثائق مجهزة بتنسيق (A4 Landscape) عالي الدقة ومخصصة للطباعة والمطالعة الأكاديمية:</p>
+    </div>
+
+    <div class="library-grid">
+      <!-- Master Complete -->
+      <div class="pdf-card" style="border: 2px solid #0f766e; background:#f0fdf4;">
+        <div>
+          <div class="pdf-card-header">
+            <div class="pdf-icon" style="background:#0f766e; color:#ffffff;">12</div>
+            <div class="pdf-title">
+              <h3>الموسوعة الكبرى الكاملة (12 لوحة)</h3>
+              <span>المرجع الشامل الموحد • 2.4 MB</span>
+            </div>
+          </div>
+          <p class="pdf-desc">تجمع كافة أجزاء المشروع الأربعة (التأصيل، الأعلام والمصنفات، الهندسة التطبيقية، والأبعاد الفقهية والاستشراقية) في وثيقة موحدة متكاملة.</p>
+        </div>
+        <a href="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" target="_blank" class="btn-download">تحميل الموسوعة الكاملة (PDF)</a>
+      </div>
+
+      <!-- Part 1 -->
+      <div class="pdf-card">
+        <div>
+          <div class="pdf-card-header">
+            <div class="pdf-icon">1</div>
+            <div class="pdf-title">
+              <h3>الجزء (1): التأصيل النظري والمصطلح</h3>
+              <span>اللوحات 1 - 3 • 602 KB</span>
+            </div>
+          </div>
+          <p class="pdf-desc">التموضع العلمي للرواية والدراية، الفروع التخصصية الوظيفية، والشجرة الكبرى لأنواع علوم الحديث.</p>
+        </div>
+        <a href="pdf/hadith_terminology_guide.pdf" target="_blank" class="btn-download">تحميل الجزء الأول (PDF)</a>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="pdf-card">
+        <div>
+          <div class="pdf-card-header">
+            <div class="pdf-icon">2</div>
+            <div class="pdf-title">
+              <h3>الجزء (2): دليل الأئمة والمصنفات العمدة</h3>
+              <span>اللوحات 4 - 6 • 593 KB</span>
+            </div>
+          </div>
+          <p class="pdf-desc">التدوين التاريخي لقواعد المصطلح، أساطين علل الحديث، مراجع الجرح والتعديل، وعلوم المتن.</p>
+        </div>
+        <a href="pdf/hadith_scholars_and_references.pdf" target="_blank" class="btn-download">تحميل الجزء الثاني (PDF)</a>
+      </div>
+
+      <!-- Part 3 -->
+      <div class="pdf-card">
+        <div>
+          <div class="pdf-card-header">
+            <div class="pdf-icon">3</div>
+            <div class="pdf-title">
+              <h3>الجزء (3): الهندسة وخوارزمية التخريج</h3>
+              <span>اللوحات 7 - 9 • 694 KB</span>
+            </div>
+          </div>
+          <p class="pdf-desc">خوارزمية التدقيق الإسنادي، منهج المتقدمين في كشف العلل، ودراستان تطبيقيتان بأشجار إسنادية.</p>
+        </div>
+        <a href="pdf/hadith_practical_guide.pdf" target="_blank" class="btn-download">تحميل الجزء الثالث (PDF)</a>
+      </div>
+
+      <!-- Part 4 -->
+      <div class="pdf-card">
+        <div>
+          <div class="pdf-card-header">
+            <div class="pdf-icon">4</div>
+            <div class="pdf-title">
+              <h3>الجزء (4): الفقه والاستشراق وجغرافيا النقاد</h3>
+              <span>اللوحات 10 - 12 • 622 KB</span>
+            </div>
+          </div>
+          <p class="pdf-desc">توليد الأحكام الفقهية، استدراكات عائشة، رد موتسكي على شاخت، ومدارس الأمصار وموازين النقاد.</p>
+        </div>
+        <a href="pdf/hadith_advanced_dimensions.pdf" target="_blank" class="btn-download">تحميل الجزء الرابع (PDF)</a>
+      </div>
+    </div>
+
+    <!-- Embedded PDF Viewer -->
+    <div class="pdf-viewer-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>المطالعة المباشرة للموسوعة الكاملة (12 لوحة) داخل المتصفح</h3>
+        <a href="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" target="_blank" style="font-size:12px; font-weight:700; color:#0f766e; text-decoration:none;">فتح في نافذة كاملة ↗</a>
+      </div>
+      <iframe src="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" width="100%" height="750px" style="border:1px solid #cbd5e1; border-radius:8px;"></iframe>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: ABOUT ================= -->
+  <section id="tab-about" class="tab-content">
+    <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:25px; box-shadow:0 3px 12px rgba(0,0,0,0.03);">
+      <h2 style="font-size:18px; font-weight:900; color:#0f172a; margin-bottom:12px;">منهجية المشروع وأهدافه الهندسية</h2>
+      <p style="font-size:13px; color:#334155; line-height:1.7; margin-bottom:15px;">
+        يمثل هذا المشروع مبادرة نوعية لإعادة قراءة وتوثيق منظومة <strong>علوم الحديث الشريف</strong> بأدوات ومنهجيات التحليل المعاصرة؛ من خلال الربط بين الدقة التراثية لأئمة النقد الإسلامي القدامى، وأحدث أساليب نمذجة البيانات والشبكات الموجهة (Graph Theory) وهندسة المعرفة الرقمية.
+      </p>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="item-box" style="padding:15px;">
+          <h4 style="font-size:13px; font-weight:800; color:#0f766e; margin-bottom:6px;">الأركان المنهجية الأربعة للمشروع:</h4>
+          <p style="font-size:12px; color:#475569; line-height:1.6;">
+            1. <strong>الهيكلة الشاملة:</strong> الانتقال من السرد الإنشائي إلى التشجير المنطقي الحصري لكافة فروع الرواية والدراية.<br>
+            2. <strong>التوثيق البيبليوغرافي:</strong> ربط كل فرع بأمهات مصادره التاريخية وأئمته الأساطين.<br>
+            3. <strong>النمذجة الحسابية:</strong> تحويل عملية التخريج والتعليل إلى خوارزمية ذات 4 مراحل ومحرك تفاعلي.<br>
+            4. <strong>المقارنة المعرفية والفقهية:</strong> بيان ثمرة الإسناد في الفقه، وحماية السنة بالأدلة العلمية الحديثة.
+          </p>
+        </div>
+
+        <div class="item-box" style="padding:15px;">
+          <h4 style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">بيانات المستودع والتوثيق:</h4>
+          <p style="font-size:12px; color:#475569; line-height:1.6;">
+            • <strong>المعد والباحث:</strong> المهندس يوسف المطيري (Eng. Yousef Al-Mutairi)<br>
+            • <strong>المستودع الرسمي على GitHub:</strong> <a href="https://github.com/smart-q8/hadeeth" target="_blank" style="color:#0284c7; font-weight:700;">github.com/smart-q8/hadeeth</a><br>
+            • <strong>رابط النشر الحي (GitHub Pages):</strong> <a href="https://smart-q8.github.io/hadeeth/" target="_blank" style="color:#0284c7; font-weight:700;">smart-q8.github.io/hadeeth/</a><br>
+            • <strong>الترخيص:</strong> رخصة المشاع الإبداعي / MIT License مفتوح المصدر.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- GLOBAL FOOTER -->
+<footer class="global-footer">
+  <div style="max-width:1400px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div>أطلس علوم الحديث ومحرك هندسة الأسانيد • إعداد وتوثيق: <strong>م/ يوسف المطيري</strong></div>
+    <div>المستودع متاح على <a href="https://github.com/smart-q8/hadeeth" target="_blank">GitHub</a> • مرخص تحت رخصة MIT</div>
+  </div>
+</footer>
+
+<!-- SCRIPT LOGIC -->
 <script>
+  // Navigation Tabs Switcher
+  function switchNav(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    
+    document.getElementById('tab-' + tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+
+    if (tabId === 'interactive') {
+      renderGraph(currentCase);
+    }
+  }
+
+  // Category Filtering
+  function filterCategory(catClass) {
+    document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    const panels = document.querySelectorAll('.panel-card');
+    panels.forEach(p => {
+      if (catClass === 'all') {
+        p.style.display = 'block';
+      } else {
+        if (p.classList.contains(catClass)) {
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      }
+    });
+  }
+
+  // Live Search Filter
+  function doSearch() {
+    const query = document.getElementById('liveSearch').value.trim().toLowerCase();
+    const panels = document.querySelectorAll('.panel-card');
+    
+    panels.forEach(p => {
+      const text = p.innerText.toLowerCase();
+      if (!query || text.includes(query)) {
+        p.style.display = 'block';
+      } else {
+        p.style.display = 'none';
+      }
+    });
+  }
+
+  // Interactive Graph Logic
   const casesData = {
     nyyat: {
-      matn: "«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله...» [صحيح البخاري ومسلم]",
+      matn: "«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله...» [متفق عليه]",
       nodes: [
-        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 420, y: 50,
           name: "محمد بن عبد الله رسول الله ﷺ", death: "11 هـ", city: "مكة / المدينة", rank: "خاتم الأنبياء والمرسلين",
           transmission: "المصدر الأول للوحي", followup: "بلاغ قطعي", tadlis: "معصوم",
           analysis: "المصدر الإلهي للتشريع والسنة المشرفة." },
-        
-        { id: "umar", label: "عمر بن الخطاب", sub: "صحابي (انفراد)", type: "sahabi", x: 450, y: 130,
+        { id: "umar", label: "عمر بن الخطاب", sub: "صحابي (انفراد)", type: "sahabi", x: 420, y: 130,
           name: "عمر بن الخطاب بن نفيل القرشي (أبو حفص)", death: "23 هـ", city: "المدينة المنورة", rank: "أمير المؤمنين، صحابي قطعي العدالة",
           transmission: "سماع مباشر على المنبر من النبي ﷺ", followup: "انفراد تام؛ لم يصح عن غيره من الصحابة", tadlis: "منزه عن ذلك إجماعاً",
           analysis: "خطب به عمر على منبر رسول الله ﷺ بالمدينة، ولم ينكره أحد من الصحابة." },
-
-        { id: "alqama", label: "علقمة بن وقاص", sub: "تابعي (انفراد)", type: "tabii", x: 450, y: 210,
+        { id: "alqama", label: "علقمة بن وقاص", sub: "تابعي (انفراد)", type: "tabii", x: 420, y: 210,
           name: "علقمة بن وقاص الليثي (أبو نصر)", death: "نحو 65 هـ", city: "المدينة المنورة", rank: "ثقة ثبت من كبار التابعين",
           transmission: "سماع صريح من عمر بن الخطاب", followup: "انفرد به عن عمر بن الخطاب", tadlis: "بريء من التدليس",
           analysis: "من كبار فقهاء المدينة وثقاتهم، انحصر مدار الرواية فيه بعد عمر." },
-
-        { id: "taymi", label: "محمد بن إبراهيم", sub: "تابعي أوسط (انفراد)", type: "tabii", x: 450, y: 290,
+        { id: "taymi", label: "محمد بن إبراهيم", sub: "تابعي أوسط (انفراد)", type: "tabii", x: 420, y: 290,
           name: "محمد بن إبراهيم بن الحارث التيمي (أبو عبد الله)", death: "120 هـ", city: "المدينة المنورة", rank: "ثقة حافظ متقن",
           transmission: "سماع صريح وملازمة لعلقمة", followup: "انفرد به عن علقمة بن وقاص", tadlis: "سليم من التدليس",
           analysis: "عقدة الإسناد الثالثة في مسار عنق الزجاجة، حافظ ثبت احتج به الشيخان." },
-
-        { id: "yahya", label: "يحيى بن سعيد", sub: "المدار العام الأكبر", type: "pivot", x: 450, y: 380,
+        { id: "yahya", label: "يحيى بن سعيد", sub: "المدار العام الأكبر", type: "pivot", x: 420, y: 380,
           name: "يحيى بن سعيد بن قيس الأنصاري (أبو سعيد)", death: "143 هـ", city: "المدينة / الكوفة", rank: "ثقة ثبت فقيه إمام قاضي المدينة",
           transmission: "سماع صريح متقن من التيمي", followup: "المدار العام (Global Nexus) الذي تشعبت منه الطرق", tadlis: "لا يدلس",
           analysis: "عنده انفجر الحديث إسناداً؛ فرواه عنه أكثر من 200 راوٍ من جبال الأئمة، ومن هنا تحول الحديث من الغرابة إلى الاستفاضة والشهرة المطلقة." },
-
-        { id: "malik", label: "الإمام مالك", sub: "الموطأ (ت 179هـ)", type: "author", x: 220, y: 470,
-          name: "مالك بن أنس الأصبحي (إمام دار الهجرة)", death: "179 هـ", city: "المدينة المنورة", rank: "أمير المؤمنين في الحديث ونجم السنن",
-          transmission: "سماع متقن من يحيى بن سعيد الأنصاري", followup: "متابع لمئات الحفاظ", tadlis: "أشد الناس تحرزاً من التدليس",
-          analysis: "افتتح به الإمام مالك كتابه العظيم «الموطأ» أصلاً للنيات وصحة الأعمال." },
-
-        { id: "thawri", label: "سفيان الثوري", sub: "أمير المؤمنين بالحديث", type: "author", x: 370, y: 470,
-          name: "سفيان بن سعيد الثوري (أبو عبد الله)", death: "161 هـ", city: "الكوفة / البصرة", rank: "إمام ثبت حجة أمير المؤمنين",
-          transmission: "سماع صريح من يحيى بن سعيد", followup: "متابع للأئمة", tadlis: "يدلس تدليس إسناد نادراً (وهنا صرح)",
+        { id: "malik", label: "الإمام مالك", sub: "الموطأ (ت 179هـ)", type: "author", x: 180, y: 470,
+          name: "مالك بن أنس الأصبحي (إمام دار الهجرة)", death: "179 هـ", city: "المدينة المنورة", rank: "أمير المؤمنين في الحديث",
+          transmission: "سماع متقن من يحيى الأنصاري", followup: "متابع لمئات الحفاظ", tadlis: "سليم",
+          analysis: "افتتح به الموطأ أصلاً لصحة الأعمال." },
+        { id: "thawri", label: "سفيان الثوري", sub: "أمير المؤمنين بالحديث", type: "author", x: 340, y: 470,
+          name: "سفيان بن سعيد الثوري (أبو عبد الله)", death: "161 هـ", city: "الكوفة", rank: "إمام ثبت حجة أمير المؤمنين",
+          transmission: "سماع صريح من يحيى", followup: "متابع للأئمة", tadlis: "صرح بالسماع",
           analysis: "رواه الثوري وأشاعه في أهل الكوفة والعراق." },
-
-        { id: "uyaynah", label: "ابن عيينة", sub: "إمام مكة (ت 198هـ)", type: "author", x: 530, y: 470,
-          name: "سفيان بن عيينة الهلالي (أبو محمد)", death: "198 هـ", city: "مكة المكرمة / الكوفة", rank: "ثقة حافظ متقن حجة",
-          transmission: "سماع مباشر من يحيى الأنصاري", followup: "رواية عمدة أهل الحجاز", tadlis: "لا يدلس إلا عن ثقة",
-          analysis: "افتتح به الحميدي مسنده، وتلقاه عنه الشافعي وأحمد بن حنبل." },
-
-        { id: "hammad", label: "حماد بن زيد", sub: "إمام البصرة (ت 179هـ)", type: "author", x: 680, y: 470,
-          name: "حماد بن زيد الأزدي البصري (أبو إسماعيل)", death: "179 هـ", city: "البصرة", rank: "ثقة ثبت فقيه إمام أمة",
+        { id: "uyaynah", label: "ابن عيينة", sub: "إمام مكة", type: "author", x: 500, y: 470,
+          name: "سفيان بن عيينة الهلالي", death: "198 هـ", city: "مكة المكرمة", rank: "ثقة حافظ متقن حجة",
+          transmission: "سماع مباشر من يحيى", followup: "عمدة أهل الحجاز", tadlis: "لا يدلس إلا عن ثقة",
+          analysis: "افتتح به الحميدي مسنده، وتلقاه عنه الشافعي وأحمد." },
+        { id: "hammad", label: "حماد بن زيد", sub: "إمام البصرة", type: "author", x: 660, y: 470,
+          name: "حماد بن زيد الأزدي البصري", death: "179 هـ", city: "البصرة", rank: "ثقة ثبت فقيه إمام",
           transmission: "سماع صريح بالبصرة", followup: "رواية أهل البصرة", tadlis: "سليم تماماً",
           analysis: "نشر الحديث في البصرة ورواه عنه خلق لا يحصون." }
       ],
@@ -466,38 +2663,32 @@
     nikah: {
       matn: "«لا نكاح إلا بولي» [رواه أحمد وأبو داود والترمذي وابن ماجه، واختلف في وصله وإرساله على أبي إسحاق]",
       nodes: [
-        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 420, y: 50,
           name: "النبي المصطفى ﷺ", death: "11 هـ", city: "المدينة", rank: "رسول الله", transmission: "الوحي", followup: "أصل الباب", tadlis: "معصوم",
           analysis: "الأصل التشريعي في اشتراط الولي في عقد النكاح." },
-
-        { id: "abumusa", label: "أبو موسى الأشعري", sub: "الصحابي الموصول", type: "sahabi", x: 320, y: 140,
-          name: "عبد الله بن قيس الأشعري (أبو موسى)", death: "نحو 44 هـ", city: "الكوفة / البصرة", rank: "صحابي جليل فقيه مقرئ",
-          transmission: "سماع مباشر من النبي ﷺ", followup: "رواية إسرائيل وشريك تثبت ذكره", tadlis: "منزه",
+        { id: "abumusa", label: "أبو موسى الأشعري", sub: "الصحابي الموصول", type: "sahabi", x: 280, y: 140,
+          name: "عبد الله بن قيس الأشعري", death: "نحو 44 هـ", city: "الكوفة / البصرة", rank: "صحابي جليل فقيه",
+          transmission: "سماع مباشر من النبي ﷺ", followup: "رواية إسرائيل تثبت ذكره", tadlis: "منزه",
           analysis: "العقدة الصحابية في المسار الموصول المرفوع." },
-
-        { id: "dropped", label: "[سقط الصحابي]", sub: "المسار المرسل", type: "defect", x: 580, y: 140,
+        { id: "dropped", label: "[سقط الصحابي]", sub: "المسار المرسل", type: "defect", x: 560, y: 140,
           name: "إسقاط الواسطة الصحابية (إرسال)", death: "-", city: "-", rank: "انقطاع ظاهري",
-          transmission: "أرسله شعبة والثوري مباشرة عن النبي ﷺ", followup: "مسار الإرسال", tadlis: "-",
-          analysis: "وجه الإعلال عند من رجّح الإرسال لكثرة وجلالة من أسقط الصحابي." },
-
-        { id: "abuburda", label: "أبو بردة بن أبي موسى", sub: "تابعي كوفي", type: "tabii", x: 450, y: 220,
+          transmission: "أرسله شعبة والثوري مباشرة", followup: "مسار الإرسال", tadlis: "-",
+          analysis: "وجه الإعلال عند من رجّح الإرسال لكثرة من أسقط الصحابي." },
+        { id: "abuburda", label: "أبو بردة بن أبي موسى", sub: "تابعي كوفي", type: "tabii", x: 420, y: 220,
           name: "أبو بردة عامر بن أبي موسى الأشعري", death: "104 هـ", city: "الكوفة", rank: "ثقة إمام قاضي الكوفة",
-          transmission: "رواية عن أبيه تارة، ومرسلاً تارة", followup: "مدار الرواية العائلية", tadlis: "بريء",
+          transmission: "عن أبيه تارة، ومرسلاً تارة", followup: "مدار الرواية العائلية", tadlis: "بريء",
           analysis: "ابن الصحابي أبي موسى، روي عنه متصلاً ومرسلاً." },
-
-        { id: "abuis-haq", label: "أبو إسحاق السبيعي", sub: "المدار المشكل (Pivot)", type: "pivot", x: 450, y: 310,
-          name: "عمرو بن عبد الله السبيعي الكوفي", death: "127 هـ", city: "الكوفة", rank: "ثقة ثبت مكثر عابد، كبر فتغير حفظه قليلاً ويدلس",
-          transmission: "سماع من أبي بردة", followup: "مدار الخلاف بين الرواة الأثبات", tadlis: "يدلس ويدور عليه الخلاف",
-          analysis: "عقدة الإشكال والنزاع بين كبار نقاد الحديث في العالم الإسلامي." },
-
-        { id: "israil", label: "إسرائيل بن يونس", sub: "حفيده وصاحب كتابه", type: "author", x: 260, y: 410,
-          name: "إسرائيل بن يونس بن أبي إسحاق السبيعي", death: "162 هـ", city: "الكوفة", rank: "ثقة ثبت خصوصاً في حديث جده",
+        { id: "abuis-haq", label: "أبو إسحاق السبيعي", sub: "المدار المشكل (Pivot)", type: "pivot", x: 420, y: 310,
+          name: "عمرو بن عبد الله السبيعي الكوفي", death: "127 هـ", city: "الكوفة", rank: "ثقة ثبت مكثر عابد، كبر فتغير حفظه ويدلس",
+          transmission: "سماع من أبي بردة", followup: "مدار الخلاف بين الأثبات", tadlis: "يدلس ويدور عليه الخلاف",
+          analysis: "عقدة الإشكال والنزاع بين كبار نقاد الحديث." },
+        { id: "israil", label: "إسرائيل بن يونس", sub: "حفيده وصاحب كتابه", type: "author", x: 240, y: 410,
+          name: "إسرائيل بن يونس بن أبي إسحاق", death: "162 هـ", city: "الكوفة", rank: "ثقة ثبت خصوصاً في حديث جده",
           transmission: "وصل الحديث ورفعه: عن جده عن أبي بردة عن أبي موسى", followup: "تابعه شريك وقيس بن الربيع", tadlis: "سليم",
-          analysis: "رجّح البخاري والترمذي وابن المديني روايته؛ لملازمته التامة لجده وكتابته لأصوله القديمة." },
-
-        { id: "shubah", label: "شعبة بن الحجاج", sub: "أمير المؤمنين بالحديث", type: "defect", x: 640, y: 410,
-          name: "شعبة بن الحجاج العتكي (أبو بسطام)", death: "160 هـ", city: "البصرة / الكوفة", rank: "أمير المؤمنين في الحديث وأثبت الناس",
-          transmission: "رواه مرسلاً: عن أبي إسحاق عن أبي بردة عن النبي ﷺ", followup: "تابعه سفيان الثوري على الإرسال", tadlis: "أول من فتش عن التدليس",
+          analysis: "رجّح البخاري والترمذي وابن المديني روايته لملازمته لجده وكتابه." },
+        { id: "shubah", label: "شعبة بن الحجاج", sub: "أمير المؤمنين بالحديث", type: "defect", x: 600, y: 410,
+          name: "شعبة بن الحجاج العتكي", death: "160 هـ", city: "البصرة", rank: "أمير المؤمنين في الحديث",
+          transmission: "رواه مرسلاً: عن أبي إسحاق عن أبي بردة مرسلاً", followup: "تابعه سفيان الثوري", tadlis: "سليم",
           analysis: "رغم جلالة شعبة، رجح النقاد رواية إسرائيل لخصوصية ملازمة الجد والاعتماد على الكتاب." }
       ],
       edges: [
@@ -512,34 +2703,29 @@
     },
 
     qullatayn: {
-      matn: "«إذا كان الماء قلتين لم يحمل الخبث» [رواه أحمد وأصحاب السنن، وصححه ابن خزيمة وابن حبان والحاكم]",
+      matn: "«إذا كان الماء قلتين لم يحمل الخبث» [رواه أحمد وأصحاب السنن، وصححه ابن خزيمة وابن حبان]",
       nodes: [
-        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 450, y: 50,
+        { id: "prophet", label: "رسول الله ﷺ", sub: "المصدر النبوي", type: "prophet", x: 420, y: 50,
           name: "النبي الأكرم ﷺ", death: "11 هـ", city: "المدينة", rank: "رسول الله", transmission: "الوحي", followup: "أصل الباب", tadlis: "معصوم",
           analysis: "أصل تقدير مقادير طهارة المياه عند الشافعية والحنابلة." },
-
-        { id: "ibnumar", label: "عبد الله بن عمر", sub: "صحابي فقيه", type: "sahabi", x: 450, y: 130,
-          name: "عبد الله بن عمر بن الخطاب رضي الله عنهما", death: "73 هـ", city: "المدينة", rank: "صحابي فقيه متتبع للآثار",
-          transmission: "سماع مباشر من النبي ﷺ", followup: "رواية متفق على عدالة صاحبها", tadlis: "منزه",
+        { id: "ibnumar", label: "عبد الله بن عمر", sub: "صحابي فقيه", type: "sahabi", x: 420, y: 130,
+          name: "عبد الله بن عمر بن الخطاب", death: "73 هـ", city: "المدينة", rank: "صحابي فقيه متتبع للآثار",
+          transmission: "سماع مباشر من النبي ﷺ", followup: "متفق على عدالته", tadlis: "منزه",
           analysis: "راوي الحديث الأساسي الذي تدور عليه أغلب الطرق." },
-
-        { id: "ubaydullah", label: "عبيد الله بن عبد الله", sub: "تابعي مدني", type: "tabii", x: 450, y: 210,
-          name: "عبيد الله بن عبد الله بن عمر بن الخطاب", death: "106 هـ", city: "المدينة", rank: "ثقة ثبت",
+        { id: "ubaydullah", label: "عبيد الله بن عبد الله", sub: "تابعي مدني", type: "tabii", x: 420, y: 210,
+          name: "عبيد الله بن عبد الله بن عمر", death: "106 هـ", city: "المدينة", rank: "ثقة ثبت",
           transmission: "سماع من أبيه ابن عمر", followup: "المدار العائلي", tadlis: "سليم",
           analysis: "نقل الحديث عن أبيه بحفظ وإتقان." },
-
-        { id: "yahya-bin-uqail", label: "يحيى بن عقيل", sub: "تابعي بصري", type: "pivot", x: 450, y: 290,
+        { id: "yahya-bin-uqail", label: "يحيى بن عقيل", sub: "تابعي بصري", type: "pivot", x: 420, y: 290,
           name: "يحيى بن عقيل الخزاعي البصري", death: "نحو 120 هـ", city: "البصرة", rank: "ثقة",
-          transmission: "سماع من عبيد الله بن عبد الله", followup: "مدار الرواية البصرية", tadlis: "سليم",
+          transmission: "سماع من عبيد الله", followup: "مدار الرواية البصرية", tadlis: "سليم",
           analysis: "مدار الحديث الذي نقله من الحجاز إلى العراق." },
-
-        { id: "ibn-abi-arubah", label: "سعيد بن أبي عروبة", sub: "حفاظ البصرة", type: "author", x: 300, y: 390,
-          name: "سعيد بن أبي عروبة مهران البصري", death: "156 هـ", city: "البصرة", rank: "ثقة حافظ مصنف، اختلط بأخرة",
-          transmission: "رواية عن يحيى بن عقيل", followup: "متابع لقتادة وحماد", tadlis: "يدلس وله أصول",
+        { id: "ibn-abi-arubah", label: "سعيد بن أبي عروبة", sub: "حفاظ البصرة", type: "author", x: 280, y: 390,
+          name: "سعيد بن أبي عروبة مهران البصري", death: "156 هـ", city: "البصرة", rank: "ثقة حافظ مصنف",
+          transmission: "رواية عن يحيى بن عقيل", followup: "متابع لقتادة", tadlis: "يدلس",
           analysis: "ممن نشر حديث القلتين في مصنفات السنن." },
-
-        { id: "hamad-salama", label: "حماد بن سلمة", sub: "إمام البصرة والسنن", type: "author", x: 600, y: 390,
-          name: "حماد بن سلمة بن دينار البصري", death: "167 هـ", city: "البصرة", rank: "ثقة إمام عابد أثبت الناس في ثابت",
+        { id: "hamad-salama", label: "حماد بن سلمة", sub: "إمام البصرة والسنن", type: "author", x: 560, y: 390,
+          name: "حماد بن سلمة بن دينار", death: "167 هـ", city: "البصرة", rank: "ثقة إمام عابد",
           transmission: "سماع مباشر في البصرة", followup: "تثبيت لمتن القلتين", tadlis: "سليم",
           analysis: "روايته عضدت ضبط ألفاظ الحديث وتحديد مقدار القلتين." }
       ],
@@ -553,26 +2739,27 @@
     }
   };
 
-  let currentCase = 'niyyat';
+  let currentCase = 'nyyat';
 
   function getNodeColor(type) {
     switch(type) {
-      case 'prophet': return { fill: '#78350f', stroke: '#f59e0b', ring: '#d97706' };
-      case 'sahabi': return { fill: '#134e4a', stroke: '#0d9488', ring: '#14b8a6' };
-      case 'tabii': return { fill: '#1e3a8a', stroke: '#3b82f6', ring: '#60a5fa' };
-      case 'pivot': return { fill: '#581c87', stroke: '#a855f7', ring: '#c084fc' };
-      case 'author': return { fill: '#0f172a', stroke: '#38bdf8', ring: '#0284c7' };
-      case 'defect': return { fill: '#7f1d1d', stroke: '#ef4444', ring: '#dc2626' };
-      default: return { fill: '#1e293b', stroke: '#64748b', ring: '#94a3b8' };
+      case 'prophet': return { fill: '#78350f', stroke: '#f59e0b' };
+      case 'sahabi': return { fill: '#134e4a', stroke: '#0d9488' };
+      case 'tabii': return { fill: '#1e3a8a', stroke: '#3b82f6' };
+      case 'pivot': return { fill: '#581c87', stroke: '#a855f7' };
+      case 'author': return { fill: '#0f172a', stroke: '#38bdf8' };
+      case 'defect': return { fill: '#7f1d1d', stroke: '#ef4444' };
+      default: return { fill: '#1e293b', stroke: '#64748b' };
     }
   }
 
   function renderGraph(caseKey) {
     const data = casesData[caseKey];
     const svg = document.getElementById('graph-svg');
+    if (!svg) return;
     svg.innerHTML = '';
 
-    // Draw Edges first
+    // Draw Edges
     data.edges.forEach(edge => {
       const fromNode = data.nodes.find(n => n.id === edge.from);
       const toNode = data.nodes.find(n => n.id === edge.to);
@@ -583,8 +2770,9 @@
       line.setAttribute('y1', fromNode.y + 20);
       line.setAttribute('x2', toNode.x);
       line.setAttribute('y2', toNode.y - 20);
-      line.setAttribute('class', `graph-edge ${edge.type === 'dashed' ? 'edge-dashed' : ''}`);
       line.setAttribute('stroke', edge.type === 'dashed' ? '#ef4444' : '#0d9488');
+      line.setAttribute('stroke-width', '2.5');
+      if (edge.type === 'dashed') line.setAttribute('stroke-dasharray', '5,5');
       svg.appendChild(line);
     });
 
@@ -592,32 +2780,36 @@
     data.nodes.forEach(node => {
       const colors = getNodeColor(node.type);
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', 'graph-node');
+      g.style.cursor = 'pointer';
       g.setAttribute('onclick', `selectNode('${caseKey}', '${node.id}')`);
 
-      // Outer glow/ring
-      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      ring.setAttribute('cx', node.x);
-      ring.setAttribute('cy', node.y);
-      ring.setAttribute('r', 25);
-      ring.setAttribute('fill', colors.fill);
-      ring.setAttribute('stroke', colors.stroke);
-      ring.setAttribute('stroke-width', '2.5');
-      g.appendChild(ring);
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', node.x);
+      circle.setAttribute('cy', node.y);
+      circle.setAttribute('r', 24);
+      circle.setAttribute('fill', colors.fill);
+      circle.setAttribute('stroke', colors.stroke);
+      circle.setAttribute('stroke-width', '2.5');
+      g.appendChild(circle);
 
-      // Label
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('x', node.x);
       text.setAttribute('y', node.y + 4);
-      text.setAttribute('class', 'node-label');
+      text.setAttribute('fill', '#f8fafc');
+      text.setAttribute('font-size', '11px');
+      text.setAttribute('font-weight', '700');
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('pointer-events', 'none');
       text.textContent = node.label;
       g.appendChild(text);
 
-      // Subtext
       const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       sub.setAttribute('x', node.x);
       sub.setAttribute('y', node.y + 36);
-      sub.setAttribute('class', 'node-subtext');
+      sub.setAttribute('fill', '#94a3b8');
+      sub.setAttribute('font-size', '9px');
+      sub.setAttribute('text-anchor', 'middle');
+      sub.setAttribute('pointer-events', 'none');
       sub.textContent = node.sub;
       g.appendChild(sub);
 
@@ -632,7 +2824,7 @@
     document.getElementById('i-name').textContent = node.name;
     document.getElementById('i-death').textContent = node.death;
     document.getElementById('i-city').textContent = node.city;
-    document.getElementById('i-rank').innerHTML = `<span class="badge-tag bg-gold">${node.rank}</span>`;
+    document.getElementById('i-rank').textContent = node.rank;
     document.getElementById('i-transmission').textContent = node.transmission;
     document.getElementById('i-followup').textContent = node.followup;
     document.getElementById('i-tadlis').textContent = node.tadlis;
@@ -642,20 +2834,17 @@
 
   function loadCase(caseKey) {
     currentCase = caseKey;
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+    document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-c-' + caseKey).classList.add('active');
 
     document.getElementById('case-matn').innerHTML = `<strong>متن الحديث:</strong> ${casesData[caseKey].matn}`;
     renderGraph(caseKey);
-    // select first node by default
     selectNode(caseKey, casesData[caseKey].nodes[1].id);
   }
 
-  // Initial render
-  window.onload = () => {
+  window.addEventListener('DOMContentLoaded', () => {
     renderGraph('nyyat');
-    selectNode('nyyat', 'umar');
-  };
+  });
 </script>
 
 </body>
