@@ -4,21 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أطلس علوم الحديث ومحرك هندسة الأسانيد | Hadith Science Atlas & Computational Engine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
   :root {
-    --bg-main: #f8fafc;
+    --bg-main: #f5f4fc;
     --bg-card: #ffffff;
     --border-color: #e2e8f0;
-    --text-primary: #0f172a;
+    --text-primary: #120e33;
     --text-secondary: #475569;
     --text-muted: #64748b;
-    --teal-dark: #0f766e;
-    --teal-main: #0d9488;
+    --teal-dark: #07705d;
+    --teal-main: #3a2fe0;
     --teal-light: #ccfbf1;
-    --navy-main: #1e3a8a;
+    --navy-main: #2f2ad0;
     --amber-main: #b45309;
     --emerald-main: #047857;
     --rose-main: #be123c;
@@ -29,7 +27,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    font-family: 'Readex Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
   }
 
   body {
@@ -43,7 +41,7 @@
 
   /* Global Header */
   header.global-header {
-    background: #0f172a;
+    background: #120e33;
     color: #ffffff;
     border-bottom: 2px solid var(--teal-main);
     position: sticky;
@@ -70,25 +68,25 @@
   }
 
   .brand-badge {
-    background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    background: #3a2fe0;
     color: #ffffff;
     font-weight: 900;
     font-size: 13.5px;
     padding: 6px 12px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.4);
+    box-shadow: 0 2px 8px rgba(58, 47, 224, 0.4);
   }
 
   .brand-text h1 {
     font-size: 16px;
     font-weight: 900;
-    color: #f8fafc;
+    color: #f5f4fc;
     line-height: 1.2;
   }
 
   .brand-text p {
     font-size: 11px;
-    color: #38bdf8;
+    color: #b7b1ff;
     font-weight: 700;
   }
 
@@ -96,7 +94,7 @@
   nav.main-nav {
     display: flex;
     gap: 5px;
-    background: #1e293b;
+    background: #1d1750;
     padding: 4px;
     border-radius: 10px;
     border: 1px solid #334155;
@@ -126,12 +124,12 @@
   .nav-btn.active {
     background: var(--teal-main);
     color: #ffffff;
-    box-shadow: 0 2px 10px rgba(13, 148, 136, 0.4);
+    box-shadow: 0 2px 10px rgba(58, 47, 224, 0.4);
   }
 
   .badge-counter {
-    background: #38bdf8;
-    color: #0f172a;
+    background: #b7b1ff;
+    color: #120e33;
     font-size: 10px;
     font-weight: 900;
     padding: 1px 6px;
@@ -195,22 +193,22 @@
 
   .filter-chip:hover {
     background: #e2e8f0;
-    color: #0f172a;
+    color: #120e33;
   }
 
   .filter-chip.active {
-    background: #0f172a;
-    border-color: #0f172a;
+    background: #120e33;
+    border-color: #120e33;
     color: #ffffff;
   }
 
   .search-box input {
-    background: #f8fafc;
+    background: #f5f4fc;
     border: 1px solid #cbd5e1;
     border-radius: 20px;
     padding: 7px 16px;
     font-size: 12px;
-    color: #0f172a;
+    color: #120e33;
     width: 280px;
     outline: none;
   }
@@ -258,7 +256,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #0f766e;
+    border-bottom: 2px solid #07705d;
     padding-bottom: 8px;
     margin-bottom: 14px;
     flex-wrap: wrap;
@@ -267,19 +265,19 @@
   .main-title {
     font-size: 19px;
     font-weight: 900;
-    color: #0f172a;
+    color: #120e33;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .sub-title {
     font-size: 12px;
-    color: #0f766e;
+    color: #07705d;
     font-weight: 700;
     margin-top: 2px;
   }
   .badge-page {
-    background: #0f766e;
+    background: #07705d;
     color: #ffffff;
     font-size: 11px;
     font-weight: 700;
@@ -288,7 +286,7 @@
   }
 
   .hero-box {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: linear-gradient(135deg, #120e33 0%, #1d1750 100%);
     color: #ffffff;
     border-radius: 8px;
     padding: 12px 18px;
@@ -299,10 +297,10 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .hero-text h2 { font-size: 14px; color: #38bdf8; margin-bottom: 4px; font-weight: 800; }
+  .hero-text h2 { font-size: 14px; color: #b7b1ff; margin-bottom: 4px; font-weight: 800; }
   .hero-text p { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; margin-bottom: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px,100%), 1fr)); gap: 14px; margin-bottom: 12px; }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 12px; }
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
 
@@ -316,9 +314,9 @@
     flex-direction: column;
   }
   .card-header { padding: 7px 12px; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
-  .card-header-teal { background: #0f766e; color: #ffffff; }
-  .card-header-slate { background: #1e293b; color: #ffffff; }
-  .card-header-navy { background: #1e3a8a; color: #ffffff; }
+  .card-header-teal { background: #07705d; color: #ffffff; }
+  .card-header-slate { background: #1d1750; color: #ffffff; }
+  .card-header-navy { background: #2f2ad0; color: #ffffff; }
   .card-header-amber { background: #b45309; color: #ffffff; }
   .card-header-emerald { background: #047857; color: #ffffff; }
   .card-header-rose { background: #be123c; color: #ffffff; }
@@ -334,14 +332,14 @@
     flex-direction: column;
     gap: 7px;
   }
-  .item-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; }
-  .item-title { font-weight: 800; font-size: 11.5px; color: #0f172a; margin-bottom: 3px; display: flex; align-items: center; justify-content: space-between; }
+  .item-box { background: #f5f4fc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; }
+  .item-title { font-weight: 800; font-size: 11.5px; color: #120e33; margin-bottom: 3px; display: flex; align-items: center; justify-content: space-between; }
   .item-desc { font-size: 11px; color: #475569; line-height: 1.5; }
 
   .book-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #e2e8f0; padding: 5px 0; }
   .book-row:last-child { border-bottom: none; }
-  .book-name { font-weight: 800; color: #0f172a; font-size: 11.5px; }
-  .book-author { color: #0f766e; font-size: 11px; font-weight: 700; }
+  .book-name { font-weight: 800; color: #120e33; font-size: 11.5px; }
+  .book-author { color: #07705d; font-size: 11px; font-weight: 700; }
   .book-note { font-size: 10.5px; color: #64748b; margin-top: 1px; }
 
   .pill { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 700; }
@@ -365,11 +363,11 @@
   .subgrid-books { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
 
   /* Graph Container in Panel 9 */
-  .graph-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .graph-container { background: #f5f4fc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .node-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .node-box { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; text-align: center; border: 1px solid #94a3b8; background: #ffffff; }
   .node-gold { background: #fef3c7; border-color: #d97706; color: #92400e; }
-  .node-teal { background: #ccfbf1; border-color: #0d9488; color: #115e59; }
+  .node-teal { background: #ccfbf1; border-color: #3a2fe0; color: #115e59; }
   .node-navy { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
   .node-purple { background: #f3e8ff; border-color: #9333ea; color: #6b21a8; }
   .node-red { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
@@ -377,7 +375,7 @@
 
   /* ================= HADITH EXPLORER STYLES ================= */
   .explorer-header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: linear-gradient(135deg, #120e33 0%, #1d1750 100%);
     border-radius: 12px;
     padding: 20px 24px;
     color: #ffffff;
@@ -399,13 +397,13 @@
     border-radius: 8px;
     padding: 10px 16px;
     font-size: 13.5px;
-    color: #0f172a;
+    color: #120e33;
     outline: none;
   }
 
   .explorer-stats {
     font-size: 12px;
-    color: #38bdf8;
+    color: #b7b1ff;
     font-weight: 700;
   }
 
@@ -425,7 +423,7 @@
   }
 
   .hadith-card:hover {
-    border-color: #0d9488;
+    border-color: #3a2fe0;
     transform: translateY(-2px);
   }
 
@@ -446,7 +444,7 @@
     gap: 8px;
     font-weight: 800;
     font-size: 13px;
-    color: #0f172a;
+    color: #120e33;
   }
 
   .badge-source {
@@ -456,10 +454,10 @@
     font-weight: 800;
     color: #ffffff;
   }
-  .bs-bukhari { background: #1e3a8a; }
+  .bs-bukhari { background: #2f2ad0; }
   .bs-muslim { background: #047857; }
   .bs-tirmidhi { background: #6b21a8; }
-  .bs-nawawi { background: #0f766e; }
+  .bs-nawawi { background: #07705d; }
   .bs-qudsi { background: #b45309; }
   .bs-abudawud { background: #0284c7; }
 
@@ -475,7 +473,7 @@
   .hadith-text-block {
     font-size: 14px;
     line-height: 1.8;
-    color: #1e293b;
+    color: #1d1750;
     margin-bottom: 14px;
     text-align: justify;
   }
@@ -515,22 +513,22 @@
 
   .btn-h-action:hover {
     background: #e2e8f0;
-    color: #0f172a;
+    color: #120e33;
   }
 
   .btn-h-graph {
-    background: #0d9488;
-    border-color: #0f766e;
+    background: #3a2fe0;
+    border-color: #07705d;
     color: #ffffff;
   }
   .btn-h-graph:hover {
-    background: #0f766e;
+    background: #07705d;
     color: #ffffff;
   }
 
   /* ================= DYNAMIC GRAPH ENGINE WORKSPACE ================= */
   .interactive-workspace {
-    background: #0f172a;
+    background: #120e33;
     border-radius: 12px;
     border: 1px solid #334155;
     overflow: hidden;
@@ -542,21 +540,21 @@
   .interactive-canvas-box {
     flex: 1;
     position: relative;
-    background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+    background: radial-gradient(circle at 50% 50%, #1d1750 0%, #120e33 100%);
     overflow-y: auto;
     overflow-x: hidden;
   }
 
   .interactive-sidebar {
     width: 380px;
-    background: #1e293b;
+    background: #1d1750;
     border-right: 1px solid #334155;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
     padding: 16px;
     gap: 14px;
-    color: #f8fafc;
+    color: #f5f4fc;
   }
 
   .graph-selector-bar {
@@ -575,13 +573,13 @@
   .graph-select-dropdown {
     flex: 1;
     min-width: 320px;
-    background: #f8fafc;
+    background: #f5f4fc;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 700;
-    color: #0f172a;
+    color: #120e33;
     outline: none;
   }
 
@@ -617,7 +615,7 @@
     border-radius: 10px; display: flex; align-items: center; justify-content: center;
     font-weight: 900; font-size: 14px;
   }
-  .pdf-title h3 { font-size: 14px; font-weight: 800; color: #0f172a; }
+  .pdf-title h3 { font-size: 14px; font-weight: 800; color: #120e33; }
   .pdf-title span { font-size: 11px; color: #64748b; }
   .pdf-desc { font-size: 12px; color: #475569; margin-bottom: 16px; }
   .btn-download {
@@ -627,15 +625,15 @@
 
   /* Footer */
   footer.global-footer {
-    background: #0f172a;
+    background: #120e33;
     color: #94a3b8;
-    border-top: 1px solid #1e293b;
+    border-top: 1px solid #1d1750;
     padding: 20px;
     text-align: center;
     font-size: 12px;
     margin-top: 40px;
   }
-  footer.global-footer a { color: #38bdf8; text-decoration: none; }
+  footer.global-footer a { color: #b7b1ff; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -693,7 +691,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>خارطة علم مصطلح الحديث الشريف</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">التموضع العلمي والتأصيل المنهجي</span>
       </div>
       <div class="sub-title">المحور الأول: هل هو علم مستقل أم فرع من علم أكبر؟ وما هي أركان استقلاله المعرفي؟</div>
@@ -765,11 +763,11 @@
     </div>
     <div class="card-body" style="padding: 6px 10px;">
       <div class="tag-grid">
-        <div class="item-box" style="border-right: 3px solid #1e3a8a;">
+        <div class="item-box" style="border-right: 3px solid #2f2ad0;">
           <div class="item-title">1. الموضوع المتميز (Subject)</div>
           <div class="item-desc">الراوي والمروي (السند والمتن) من حيث القبول والرد، وهو موضوع مستقل لا يشاركه فيه علم شرعي آخر؛ فالفقيه يبحث في الدلالة، والمحدث يبحث في الثبوت.</div>
         </div>
-        <div class="item-box" style="border-right: 3px solid #0f766e;">
+        <div class="item-box" style="border-right: 3px solid #07705d;">
           <div class="item-title">2. الغاية والثمرة (Purpose)</div>
           <div class="item-desc">حفظ الدين وصيانة السنة من الوضع، والفرز الدقيق بين ما يجب تصديقه واعتقاده والعمل به من الأحكام، وما لا يحل الاعتماد عليه ولا إسناده للدين.</div>
         </div>
@@ -802,7 +800,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>الفروع التخصصية المنهجية لعلوم الحديث</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">التقسيم الوظيفي حسب محل البحث</span>
       </div>
       <div class="sub-title">المحور الثاني: فروع علم المصطلح والعلوم الخادمة له (السند، المتن، والعلم المشترك الجامع)</div>
@@ -819,23 +817,23 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">1. علم الجرح والتعديل</div>
+          <div class="item-title" style="color:#2f2ad0;">1. علم الجرح والتعديل</div>
           <div class="item-desc">ميزان نقد الرواة في العدالة والضبط، ومعرفة مراتب التوثيق والتضعيف، وقواعد تعارض أقوال النقاد وضوابط الجرح المفسر.</div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">2. علم تواريخ الرواة ووفياتهم</div>
+          <div class="item-title" style="color:#2f2ad0;">2. علم تواريخ الرواة ووفياتهم</div>
           <div class="item-desc">تحقيق سنوات الولادة والوفاة وسماع الرواة ورحلاتهم، للتأكد من المعاصرة وإثبات اللقاء المباشر أو كشف الانقطاع والإرسال الخفي.</div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">3. علم طبقات الرواة</div>
+          <div class="item-title" style="color:#2f2ad0;">3. علم طبقات الرواة</div>
           <div class="item-desc">ترتيب الرواة في طبقات بحسب الأجيال والأقران والشيوخ (الصحابة، كبار التابعين، صغارهم، أتباعهم) لتيسير معرفة السند النازل والعالي.</div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">4. علم المؤتلف والمختلف والمشتبه</div>
+          <div class="item-title" style="color:#2f2ad0;">4. علم المؤتلف والمختلف والمشتبه</div>
           <div class="item-desc">ضبط ما يتفق خطاً وكتابة ويختلف لفظاً ونطقاً من أسماء الرواة وكناهم وأنسابهم، صيانةً للأسانيد من التصحيف والخلط بين الثقة والضعيف.</div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">5. علم المبهمات والوحدان</div>
+          <div class="item-title" style="color:#2f2ad0;">5. علم المبهمات والوحدان</div>
           <div class="item-desc">معرفة من لم يُسمَّ في الإسناد ("عن رجل" أو "عن شيخ")، ومعرفة الرواة الذين لم يروِ عنهم إلا شخص واحد لتقدير جهالة العين والصفة.</div>
         </div>
       </div>
@@ -920,7 +918,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>الشجرة الكبرى لأنواع مصطلح الحديث</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">التقسيم الاصطلاحي والأنواع التفصيلية</span>
       </div>
       <div class="sub-title">المحور الثالث: تقسيمات الحديث الأربعة الكبرى (القبول والرد، منتهى السند، طرق النقل، صيغ الأداء)</div>
@@ -930,7 +928,7 @@
 
   <div class="grid-4" style="flex-grow: 1; margin-bottom: 6px;">
     <!-- 1. القبول والرد -->
-    <div class="card" style="border-top: 3px solid #0f766e;">
+    <div class="card" style="border-top: 3px solid #07705d;">
       <div class="card-header card-header-teal">
         <span>1. من حيث القبول والرد</span>
         <span class="pill pill-green">الحكم والاحتجاج</span>
@@ -972,29 +970,29 @@
     </div>
 
     <!-- 2. منتهى السند -->
-    <div class="card" style="border-top: 3px solid #1e3a8a;">
+    <div class="card" style="border-top: 3px solid #2f2ad0;">
       <div class="card-header card-header-navy">
         <span>2. من حيث منتهى السند</span>
         <span class="pill pill-blue">نسبة الإضافة</span>
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">الحديث القدسي:</div>
+          <div class="item-title" style="color:#2f2ad0;">الحديث القدسي:</div>
           <div class="item-desc">ما رواه النبي ﷺ مضافاً إلى الله تبارك وتعالى: «قال الله تعالى»، واللفظ من النبي ﷺ والمعنى موحى من الله (ليس معجزاً ولا متعبداً بتلاوته في الصلاة كالقرآن الكريم).</div>
         </div>
 
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">الحديث المرفوع:</div>
+          <div class="item-title" style="color:#2f2ad0;">الحديث المرفوع:</div>
           <div class="item-desc">ما أُضيف إلى النبي ﷺ خاصة من قول، أو فعل، أو تقرير، أو صفة خَلقية أو خُلقية، سواء كان الإسناد متصلاً أو منقطعاً.</div>
         </div>
 
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">الحديث الموقوف:</div>
+          <div class="item-title" style="color:#2f2ad0;">الحديث الموقوف:</div>
           <div class="item-desc">ما أُضيف إلى الصحابي رضي الله عنه خاصة من قول أو فعل أو قضاء، ولم يرفعه للنبي ﷺ. وله حكم الرفع إن كان مما لا مجال للرأي والاجتهاد فيه (كأمور الغيب).</div>
         </div>
 
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">الحديث المقطوع:</div>
+          <div class="item-title" style="color:#2f2ad0;">الحديث المقطوع:</div>
           <div class="item-desc">ما أُضيف إلى التابعي أو تابع التابعي فمن بعدهم من أقوالهم وفتاواهم وأفعالهم (ويختلف عن "المنقطع" الذي هو وصف لانقطاع السند).</div>
         </div>
       </div>
@@ -1078,7 +1076,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">أمهات كتب المصطلح وعلم العلل</span>
       </div>
       <div class="sub-title">المحور الأول: التدوين التاريخي لقواعد المصطلح، وأساطين نقد العلل الخفية ومصنفاتهم</div>
@@ -1232,7 +1230,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">مصنفات وأعلام علوم السند والرواة</span>
       </div>
       <div class="sub-title">المحور الثاني: مراجع الجرح والتعديل، تواريخ الرواة، الطبقات، المؤتلف والمختلف، والمبهمات</div>
@@ -1289,7 +1287,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#0f172a;">أ. مصنفات تواريخ الرواة والوفيات:</div>
+          <div class="item-title" style="color:#120e33;">أ. مصنفات تواريخ الرواة والوفيات:</div>
           <div class="book-row">
             <div>
               <div class="book-name">«تاريخ بغداد» (14 مجلداً)</div>
@@ -1314,7 +1312,7 @@
         </div>
 
         <div class="item-box">
-          <div class="item-title" style="color:#0f172a;">ب. مصنفات طبقات الرواة:</div>
+          <div class="item-title" style="color:#120e33;">ب. مصنفات طبقات الرواة:</div>
           <div class="book-row">
             <div>
               <div class="book-name">«الطبقات الكبرى»</div>
@@ -1417,7 +1415,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>دليل أئمة ومصنفات علوم الحديث ومصطلحه</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">علوم المتن والمصنفات المفردة في الأنواع</span>
       </div>
       <div class="sub-title">المحور الثالث: مراجع الغريب، مختلف الحديث، الناسخ والمنسوخ، المتواتر، والموضوعات</div>
@@ -1464,7 +1462,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">أ. مختلف الحديث ومشكله:</div>
+          <div class="item-title" style="color:#2f2ad0;">أ. مختلف الحديث ومشكله:</div>
           <div class="book-row">
             <div>
               <div class="book-name">«اختلاف الحديث»</div>
@@ -1489,7 +1487,7 @@
         </div>
 
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">ب. الناسخ والمنسوخ وأسباب الورود:</div>
+          <div class="item-title" style="color:#2f2ad0;">ب. الناسخ والمنسوخ وأسباب الورود:</div>
           <div class="book-row">
             <div>
               <div class="book-name">«الاعتبار في الناسخ والمنسوخ»</div>
@@ -1607,7 +1605,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>الدليل التطبيقي لنقد الحديث</span>
-        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style=\"color:#07705d; font-weight:400;\">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">هندسة التخريج وخوارزمية دراسة الأسانيد</span>
       </div>
       <div class="sub-title">المحور الإجرائي الميداني: مسار التحقق المتسلسل من فحص الرواية وتحديد المدار إلى الحكم النهائي</div>
@@ -1634,7 +1632,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">طرق التفتيش الخمس المعتمدة:</div>
+          <div class="item-title" style="color:#07705d;">طرق التفتيش الخمس المعتمدة:</div>
           <div class="item-desc">
             • <strong>بطرف المتن (المطلع):</strong> بالأحرف الهجائية (عبر الجامع الصغير للسيوطي، مفاتيح الصحاح).<br>
             • <strong>براوي الحديث (الصحابي):</strong> عبر المسانيد (مسند أحمد)، والمعاجم (الطبراني)، وكتب الأطراف (تحفة الأشراف للمزي).<br>
@@ -1660,7 +1658,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">استخراج المدار (Pivot / Nexus):</div>
+          <div class="item-title" style="color:#2f2ad0;">استخراج المدار (Pivot / Nexus):</div>
           <div class="item-desc">
             <strong>مدار الحديث:</strong> هو الراوي المشترك الذي تلتقي عنده جميع أسانيد الحديث ويرجع إليه سياق الرواية.<br>
             • <strong>مدار كلي (Common Source):</strong> يدور عليه أصل الحديث (كالزهري، أو قتادة، أو أبي إسحاق).<br>
@@ -1742,7 +1740,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>الدليل التطبيقي لنقد الحديث</span>
-        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style=\"color:#07705d; font-weight:400;\">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">فلسفة النقد ومناهج التعليل ودفع التعارض</span>
       </div>
       <div class="sub-title">المحور التحليلي: المقارنة بين نقد المتقدمين والمتأخرين، وقواعد سبر العلل الخفية، ومراتب التعامل مع المتون</div>
@@ -1769,7 +1767,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">منهج أئمة النقد المتقدمين:</div>
+          <div class="item-title" style="color:#2f2ad0;">منهج أئمة النقد المتقدمين:</div>
           <div class="item-desc">
             • <strong>النقد القرائني:</strong> لا يكتفون بظاهر عدالة السند، بل يفحصون تفرد الراوي حتى لو كان ثقة جليلاً.<br>
             • <strong>زيادة الثقة:</strong> لا تُقبل مطلقاً، بل تفحص؛ فإن خالفت الأثبت أو خالف فيها الجمع عُدّت وهماً وشذوذاً.<br>
@@ -1777,7 +1775,7 @@
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">منهج المصنفين المتأخرين:</div>
+          <div class="item-title" style="color:#2f2ad0;">منهج المصنفين المتأخرين:</div>
           <div class="item-desc">
             • <strong>التقعيد الحصري:</strong> بناء أحكام كبرى كـ «زيادة الثقة مقبولة دائماً» أو تقوية الأسانيد بمجرد كثرة الطرق الضعيفة.<br>
             • <strong>الفصل بين السند والمتن:</strong> تجويز تصحيح السند مع التوقف في صحة المتن أو استنكار لفظه.
@@ -1860,7 +1858,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>الدليل التطبيقي لنقد الحديث</span>
-        <span style=\"color:#0f766e; font-weight:400;\">|</span>
+        <span style=\"color:#07705d; font-weight:400;\">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">دراستان تطبيقيتان: تفكيك مدارات الأسانيد وشبكات الرواية</span>
       </div>
       <div class="sub-title">المحور الميداني: نمذجة بصرية لحديث غريب فرد متصل (الأعمال بالنيات)، وحديث معل مختلف على مداره (لا نكاح إلا بولي)</div>
@@ -1870,7 +1868,7 @@
 
   <div class="grid-2" style="flex-grow: 1; margin-bottom: 4px;">
     <!-- الحالة الأولى: حديث الأعمال بالنيات -->
-    <div class="card" style="border: 2px solid #0f766e;">
+    <div class="card" style="border: 2px solid #07705d;">
       <div class="card-header card-header-teal">
         <span>الحالة (1): حديث «إنما الأعمال بالنيات» (عنق الزجاجة ثم الانفجار)</span>
         <span class="pill pill-green">أصح الغرائب</span>
@@ -1989,7 +1987,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>موسوعة علوم الحديث المتقدمة</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">الأفق الفقهي والأصولي: توليد الأحكام وخلاف المذاهب الأربعة</span>
       </div>
       <div class="sub-title">المحور الفقهي: كيف تحولت القواعد الحديثية الإسنادية إلى أصول لتفريعات الأحكام الفقهية وتمايز المذاهب</div>
@@ -2016,7 +2014,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">حجية الحديث المرسل:</div>
+          <div class="item-title" style="color:#2f2ad0;">حجية الحديث المرسل:</div>
           <div class="item-desc">
             • <strong>أبو حنيفة ومالك:</strong> مرسل الثقة حجة شرعية مقبولة؛ إذ جزم الثقة بالرواية يدل على تعديله لمن سقط.<br>
             • <strong>الشافعي:</strong> لا يُقبل المرسل إلا إذا اعتضد (بمرسل آخر، أو قول صحابي، أو عمل أكثر أهل العلم، أو كان من مراسيل كبار التابعين كسعيد بن المسيب).<br>
@@ -2024,7 +2022,7 @@
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">خبر الآحاد مقابل القياس والأصول:</div>
+          <div class="item-title" style="color:#2f2ad0;">خبر الآحاد مقابل القياس والأصول:</div>
           <div class="item-desc">
             • <strong>الحنفية:</strong> يشترطون ألا يخالف الآحاد الأصول العامة القطعية، وألا يكون فيما تعم به البلوى.<br>
             • <strong>المالكية:</strong> يقدمون «عمل أهل المدينة» المتوارث والقياس الجلي على خبر الآحاد الفرد.<br>
@@ -2042,7 +2040,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">تعارض النصين في المسألة:</div>
+          <div class="item-title" style="color:#07705d;">تعارض النصين في المسألة:</div>
           <div class="item-desc">
             • <strong>حديث بسرة بنت صفوان:</strong> «من مس ذكره فليتوضأ» (أخرجه أحمد وأصحاب السنن وصححه الترمذي والدارقطني).<br>
             • <strong>حديث طلق بن علي:</strong> سئل النبي ﷺ عن مس الذكر فقال: «هل هو إلا بضعة منك؟» (أخرجه أبو داود والترمذي).
@@ -2102,7 +2100,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>موسوعة علوم الحديث المتقدمة</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">نقد المتون، استدراكات الصحابة، وتفكيك المناهج الاستشراقية</span>
       </div>
       <div class="sub-title">المحور المعرفي والنقدي: نقد المتن عند كبار الصحابة (السيدة عائشة)، ودحض نظريات شاخت عبر منهج هارالد موتسكي</div>
@@ -2176,7 +2174,7 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#1e3a8a;">منهج تحليل الإسناد والمتن المتزامن:</div>
+          <div class="item-title" style="color:#2f2ad0;">منهج تحليل الإسناد والمتن المتزامن:</div>
           <div class="item-desc">
             قام المستشرق الألماني المعاصر <strong>هارالد موتسكي (Harald Motzki - ت 2019م)</strong> بثورة منهجية في الأكاديميا الغربية:<br>
             • أجرى دراسات إحصائية مقارنة دقيقة على نصوص «مصنف عبد الرزاق» و«مصنف ابن أبي شيبة» ومرويات الزهري وعطاء بن أبي رباح.<br>
@@ -2210,7 +2208,7 @@
     <div class="header-titles">
       <div class="main-title">
         <span>موسوعة علوم الحديث المتقدمة</span>
-        <span style="color:#0f766e; font-weight:400;">|</span>
+        <span style="color:#07705d; font-weight:400;">|</span>
         <span style="font-size:14px; font-weight:700; color:#334155;">جغرافيا الرواية ومدارس الأمصار وميزان طبقات النقاد</span>
       </div>
       <div class="sub-title">المحور الجغرافي والطبقي: خريطة مراكز الحديث في العالم الإسلامي، وتصنيف الأئمة بين التشدد والاعتدال والتساهل</div>
@@ -2237,31 +2235,31 @@
       </div>
       <div class="card-body">
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">1. مدرسة المدينة المنورة (عاصمة السنة والعمل):</div>
+          <div class="item-title" style="color:#07705d;">1. مدرسة المدينة المنورة (عاصمة السنة والعمل):</div>
           <div class="item-desc">
             عمدة الرواية الصحيحة الخالية من الغرائب. أعلامها: فقهاء المدينة السبعة، سعيد بن المسيب، نافع مولى ابن عمر، ابن شهاب الزهري، والإمام مالك بن أنس. تميزت بموافقة الحديث لعمل أهل المدينة.
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">2. مدرسة مكة المكرمة (التفسير والمناسك):</div>
+          <div class="item-title" style="color:#07705d;">2. مدرسة مكة المكرمة (التفسير والمناسك):</div>
           <div class="item-desc">
             تأسست على مرويات عبد الله بن عباس. أعلامها: مجاهد بن جبر، عطاء بن أبي رباح، عمرو بن دينار، وسفيان بن عيينة. مرجع الأمة في فقه المناسك والتفسير النبوي.
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">3. مدرسة البصرة (مهد التفتيش والنقد الصارم للرجال):</div>
+          <div class="item-title" style="color:#07705d;">3. مدرسة البصرة (مهد التفتيش والنقد الصارم للرجال):</div>
           <div class="item-desc">
             أشد الأمصار تحرياً وضبطاً لحروف الأحاديث. أعلامها: الحسن البصري، محمد بن سيرين، قتادة، أيوب السختياني، شعبة بن الحجاج، يحيى بن سعيد القطان، وحماد بن زيد.
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">4. مدرسة الكوفة (مدرسة الرأي والآثار الفقهية):</div>
+          <div class="item-title" style="color:#07705d;">4. مدرسة الكوفة (مدرسة الرأي والآثار الفقهية):</div>
           <div class="item-desc">
             تأسست على روايات علي بن أبي طالب وعبد الله بن مسعود. أعلامها: علقمة، إبراهيم النخعي، الشعبي، أبو إسحاق السبيعي، الأعمش، وسفيان الثوري. كثر فيها التدليس وتفريع الفقه.
           </div>
         </div>
         <div class="item-box">
-          <div class="item-title" style="color:#0f766e;">5. مدرسة الشام ومصر:</div>
+          <div class="item-title" style="color:#07705d;">5. مدرسة الشام ومصر:</div>
           <div class="item-desc">
             الشام رائدة فقه المغازي والسير (الأوزاعي، مكحول). ومصر اشتهرت بحفظ كتب الليث بن سعد، عبد الله بن وهب، ويونس بن يزيد الأيلي.
           </div>
@@ -2290,8 +2288,8 @@
             • <strong>المنهج:</strong> أحكامهم هي العمدة وميزان الاعتدال في الأمة؛ ينظرون إلى مجموع مرويات الراوي ونسبة خطئه إلى صوابه دون تعسف أو تساهل.
           </div>
         </div>
-        <div class="item-box" style="background:#f8fafc; border-color:#cbd5e1;">
-          <div class="item-title" style="color:#1e3a8a;">3. المتساهلون (أهل السعة والترخص):</div>
+        <div class="item-box" style="background:#f5f4fc; border-color:#cbd5e1;">
+          <div class="item-title" style="color:#2f2ad0;">3. المتساهلون (أهل السعة والترخص):</div>
           <div class="item-desc">
             • <strong>الأعلام:</strong> الحاكم النيسابوري (في المستدرك)، الترمذي (في بعض تحسيناته)، وابن حبان (في توثيق مجاهيل العين والحال بكتاب الثقات).<br>
             • <strong>المنهج:</strong> يصححون أو يحسنون أحاديث فيها ضعف يسير أو رواة مجهولون، ولا يُعتمد توثيقهم الفردي إلا بمتابع أو قرينة.
@@ -2314,7 +2312,7 @@
     <div class="explorer-header">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 style="font-size:18px; font-weight:900; color:#f8fafc;">جامع ومتون الأحاديث النبوية المسندة</h2>
+          <h2 style="font-size:18px; font-weight:900; color:#f5f4fc;">جامع ومتون الأحاديث النبوية المسندة</h2>
           <p style="font-size:12.5px; color:#cbd5e1; margin-top:2px;">
             قاعدة بيانات مسندة تضم أصول الأحاديث من الصحاح والسنن وجوامع الكلم، مع إمكانية البحث والفرز وتحليل الإسناد:
           </p>
@@ -2340,7 +2338,7 @@
       </div>
 
       <div style="display:flex; gap:8px;">
-        <select id="hadithCategorySelect" onchange="filterHadiths()" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:15px; padding:5px 12px; font-size:11.5px; color:#0f172a; outline:none;">
+        <select id="hadithCategorySelect" onchange="filterHadiths()" style="background:#f5f4fc; border:1px solid #cbd5e1; border-radius:15px; padding:5px 12px; font-size:11.5px; color:#120e33; outline:none;">
           <option value="all">جميع الأبواب والموضوعات</option>
           <option value="قواعد الدين والأصول">قواعد الدين والأصول</option>
           <option value="الرقائق والإيمان">الرقائق والإيمان</option>
@@ -2364,7 +2362,7 @@
     <!-- Top Selector Bar -->
     <div class="graph-selector-bar">
       <div style="display:flex; align-items:center; gap:10px; flex:1;">
-        <span style="font-weight:900; font-size:13px; color:#0f172a; white-space:nowrap;">اختر الحديث لتحليل إسناده:</span>
+        <span style="font-weight:900; font-size:13px; color:#120e33; white-space:nowrap;">اختر الحديث لتحليل إسناده:</span>
         <select id="caseOrHadithSelect" class="graph-select-dropdown" onchange="onSelectGraphOption(this.value)">
           <optgroup label="🌟 دراسات الحالة المقارنة المتقدمة (أشجار المدارات والعلل)">
   <option value="case_niyyat" selected>1. حديث «إنما الأعمال بالنيات» (عنق الزجاجة وتفريع المدار)</option>
@@ -2567,7 +2565,7 @@
         </select>
       </div>
 
-      <div style="font-size:11.5px; color:#0f766e; font-weight:700;" id="graph-status-badge">
+      <div style="font-size:11.5px; color:#07705d; font-weight:700;" id="graph-status-badge">
         ✨ تحليل ديناميكي ذكي للسلسلة
       </div>
     </div>
@@ -2589,14 +2587,14 @@
       <aside class="interactive-sidebar">
         <div style="padding-bottom:10px; border-bottom:1px solid #334155; display:flex; justify-content:space-between; align-items:center;">
           <h3 style="font-size:13px; font-weight:800; color:#2dd4bf;">فاحص العقدة الإسنادية</h3>
-          <span id="node-tag" style="background:#0f766e; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:10px;">صحابي</span>
+          <span id="node-tag" style="background:#07705d; color:#ffffff; font-size:10px; padding:2px 8px; border-radius:10px;">صحابي</span>
         </div>
 
-        <div id="case-matn" style="background:#0b1329; border:1px solid #1e3a8a; border-radius:6px; padding:10px; font-size:11.5px; color:#93c5fd; line-height:1.5;">
+        <div id="case-matn" style="background:#0b1329; border:1px solid #2f2ad0; border-radius:6px; padding:10px; font-size:11.5px; color:#93c5fd; line-height:1.5;">
           <strong>متن الحديث:</strong> «إنما الأعمال بالنيات...»
         </div>
 
-        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
+        <div style="background:#120e33; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
           <div style="color:#fbbf24; font-weight:800; font-size:11px; margin-bottom:2px;">بطاقة تعريف الراوي</div>
           <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
             <span style="color:#94a3b8;">الاسم:</span>
@@ -2616,8 +2614,8 @@
           </div>
         </div>
 
-        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
-          <div style="color:#38bdf8; font-weight:800; font-size:11px; margin-bottom:2px;">التحليل الإسنادي والعلاقات</div>
+        <div style="background:#120e33; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11.5px; display:flex; flex-direction:column; gap:6px;">
+          <div style="color:#b7b1ff; font-weight:800; font-size:11px; margin-bottom:2px;">التحليل الإسنادي والعلاقات</div>
           <div style="display:flex; justify-content:space-between; border-bottom:1px dashed #334155; padding:3px 0;">
             <span style="color:#94a3b8;">طبيعة الاتصال:</span>
             <span id="i-transmission" style="font-weight:700;">سماع قطعي على المنبر</span>
@@ -2632,7 +2630,7 @@
           </div>
         </div>
 
-        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11px; line-height:1.5;">
+        <div style="background:#120e33; border:1px solid #334155; border-radius:8px; padding:12px; font-size:11px; line-height:1.5;">
           <div style="color:#34d399; font-weight:800; font-size:11px; margin-bottom:4px;">التشخيص الحسابي والنقدي</div>
           <p id="i-analysis" style="color:#cbd5e1;">انفراد أحادي رباعي متصل بلغ أعلى درجات الصحة والاستفاضة.</p>
         </div>
@@ -2643,16 +2641,16 @@
   <!-- ================= TAB 4: PDF LIBRARY ================= -->
   <section id="tab-library" class="tab-content">
     <div style="margin-bottom:20px;">
-      <h2 style="font-size:18px; font-weight:900; color:#0f172a;">المكتبة الرقمية: وثائق الموسوعة المعتمدة للتحميل والمطالعة</h2>
+      <h2 style="font-size:18px; font-weight:900; color:#120e33;">المكتبة الرقمية: وثائق الموسوعة المعتمدة للتحميل والمطالعة</h2>
       <p style="font-size:12.5px; color:#64748b;">جميع الوثائق مجهزة بتنسيق (A4 Landscape) عالي الدقة ومخصصة للطباعة والمطالعة الأكاديمية:</p>
     </div>
 
     <div class="library-grid">
       <!-- Master Complete -->
-      <div class="pdf-card" style="border: 2px solid #0f766e; background:#f0fdf4;">
+      <div class="pdf-card" style="border: 2px solid #07705d; background:#f0fdf4;">
         <div>
           <div class="pdf-card-header">
-            <div class="pdf-icon" style="background:#0f766e; color:#ffffff;">12</div>
+            <div class="pdf-icon" style="background:#07705d; color:#ffffff;">12</div>
             <div class="pdf-title">
               <h3>الموسوعة الكبرى الكاملة (12 لوحة)</h3>
               <span>المرجع الشامل الموحد • 2.4 MB</span>
@@ -2727,8 +2725,8 @@
     <!-- Embedded PDF Viewer -->
     <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-size:15px; font-weight:800; color:#0f172a;">المطالعة المباشرة للموسوعة الكاملة (12 لوحة) داخل المتصفح</h3>
-        <a href="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" target="_blank" style="font-size:12px; font-weight:700; color:#0f766e; text-decoration:none;">فتح في نافذة كاملة ↗</a>
+        <h3 style="font-size:15px; font-weight:800; color:#120e33;">المطالعة المباشرة للموسوعة الكاملة (12 لوحة) داخل المتصفح</h3>
+        <a href="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" target="_blank" style="font-size:12px; font-weight:700; color:#07705d; text-decoration:none;">فتح في نافذة كاملة ↗</a>
       </div>
       <iframe src="pdf/hadith_grand_encyclopedia_complete_12_pages.pdf" width="100%" height="750px" style="border:1px solid #cbd5e1; border-radius:8px;"></iframe>
     </div>
@@ -2737,14 +2735,14 @@
   <!-- ================= TAB 5: ABOUT ================= -->
   <section id="tab-about" class="tab-content">
     <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:25px; box-shadow:0 3px 12px rgba(0,0,0,0.03);">
-      <h2 style="font-size:18px; font-weight:900; color:#0f172a; margin-bottom:12px;">منهجية المشروع وأهدافه الهندسية</h2>
+      <h2 style="font-size:18px; font-weight:900; color:#120e33; margin-bottom:12px;">منهجية المشروع وأهدافه الهندسية</h2>
       <p style="font-size:13px; color:#334155; line-height:1.7; margin-bottom:15px;">
         يمثل هذا المشروع مبادرة نوعية لإعادة قراءة وتوثيق منظومة <strong>علوم الحديث الشريف</strong> بأدوات ومنهجيات التحليل المعاصرة؛ من خلال الربط بين الدقة التراثية لأئمة النقد الإسلامي القدامى، وأحدث أساليب نمذجة البيانات والشبكات الموجهة (Graph Theory) وهندسة المعرفة الرقمية.
       </p>
 
       <div class="grid-2" style="margin-top:20px;">
         <div class="item-box" style="padding:15px;">
-          <h4 style="font-size:13px; font-weight:800; color:#0f766e; margin-bottom:6px;">الأركان المنهجية الأربعة للمشروع:</h4>
+          <h4 style="font-size:13px; font-weight:800; color:#07705d; margin-bottom:6px;">الأركان المنهجية الأربعة للمشروع:</h4>
           <p style="font-size:12px; color:#475569; line-height:1.6;">
             1. <strong>الهيكلة الشاملة:</strong> الانتقال من السرد الإنشائي إلى التشجير المنطقي الحصري لكافة فروع الرواية والدراية.<br>
             2. <strong>التوثيق البيبليوغرافي:</strong> ربط كل فرع بأمهات مصادره التاريخية وأئمته الأساطين.<br>
@@ -2754,7 +2752,7 @@
         </div>
 
         <div class="item-box" style="padding:15px;">
-          <h4 style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:6px;">بيانات المستودع والتوثيق:</h4>
+          <h4 style="font-size:13px; font-weight:800; color:#2f2ad0; margin-bottom:6px;">بيانات المستودع والتوثيق:</h4>
           <p style="font-size:12px; color:#475569; line-height:1.6;">
             • <strong>المستودع الرسمي على GitHub:</strong> <a href="https://github.com/smart-q8/hadeeth" target="_blank" style="color:#0284c7; font-weight:700;">github.com/smart-q8/hadeeth</a><br>
             • <strong>رابط النشر الحي (GitHub Pages):</strong> <a href="https://smart-q8.github.io/hadeeth/" target="_blank" style="color:#0284c7; font-weight:700;">smart-q8.github.io/hadeeth/</a><br>
@@ -3131,7 +3129,7 @@
       line.setAttribute('y1', fromNode.y + 22);
       line.setAttribute('x2', toNode.x);
       line.setAttribute('y2', toNode.y - 22);
-      line.setAttribute('stroke', '#0d9488');
+      line.setAttribute('stroke', '#3a2fe0');
       line.setAttribute('stroke-width', '2.5');
       svg.appendChild(line);
     });
@@ -3161,7 +3159,7 @@
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('x', node.x);
       text.setAttribute('y', node.y + 1);
-      text.setAttribute('fill', '#f8fafc');
+      text.setAttribute('fill', '#f5f4fc');
       text.setAttribute('font-size', '11.5px');
       text.setAttribute('font-weight', '800');
       text.setAttribute('text-anchor', 'middle');
@@ -3386,12 +3384,12 @@
   function getNodeColor(type) {
     switch(type) {
       case 'prophet': return { fill: '#78350f', stroke: '#f59e0b' };
-      case 'sahabi': return { fill: '#134e4a', stroke: '#0d9488' };
-      case 'tabii': return { fill: '#1e3a8a', stroke: '#3b82f6' };
+      case 'sahabi': return { fill: '#134e4a', stroke: '#3a2fe0' };
+      case 'tabii': return { fill: '#2f2ad0', stroke: '#3b82f6' };
       case 'pivot': return { fill: '#581c87', stroke: '#a855f7' };
-      case 'author': return { fill: '#0f172a', stroke: '#38bdf8' };
+      case 'author': return { fill: '#120e33', stroke: '#b7b1ff' };
       case 'defect': return { fill: '#7f1d1d', stroke: '#ef4444' };
-      default: return { fill: '#1e293b', stroke: '#64748b' };
+      default: return { fill: '#1d1750', stroke: '#64748b' };
     }
   }
 
@@ -3415,7 +3413,7 @@
       line.setAttribute('y1', fromNode.y + 20);
       line.setAttribute('x2', toNode.x);
       line.setAttribute('y2', toNode.y - 20);
-      line.setAttribute('stroke', edge.type === 'dashed' ? '#ef4444' : '#0d9488');
+      line.setAttribute('stroke', edge.type === 'dashed' ? '#ef4444' : '#3a2fe0');
       line.setAttribute('stroke-width', '2.5');
       if (edge.type === 'dashed') line.setAttribute('stroke-dasharray', '5,5');
       svg.appendChild(line);
@@ -3440,7 +3438,7 @@
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       text.setAttribute('x', node.x);
       text.setAttribute('y', node.y + 4);
-      text.setAttribute('fill', '#f8fafc');
+      text.setAttribute('fill', '#f5f4fc');
       text.setAttribute('font-size', '11px');
       text.setAttribute('font-weight', '700');
       text.setAttribute('text-anchor', 'middle');
