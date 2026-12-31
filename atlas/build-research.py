@@ -34,7 +34,10 @@ AXES = [
 ]
 
 ROOT = "../../"  # from atlas/isnad/ to the site root
-CSS_VERSION = "2"
+CSS_VERSION = "3"
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 6 16 16M16 16 6 8M16 16 6 24M16 16l8 10" stroke="currentColor" stroke-width="2" fill="none"/>'
+        '<circle cx="26" cy="6" r="4" fill="var(--c-bukhari)"/><circle cx="16" cy="16" r="4" fill="currentColor"/><circle cx="6" cy="8" r="3.4" fill="var(--c-muslim)"/><circle cx="6" cy="24" r="3.4" fill="var(--c-abudawud)"/><circle cx="24" cy="26" r="3.4" fill="var(--c-nasai)"/></svg>')
+
 
 def split_sections(text):
     parts = re.split(r"(?m)^(?=## )", text)
@@ -55,7 +58,7 @@ def convert(md_text):
     body = md.convert(md_text)
     for i, src in enumerate(diagrams):
         block = (f'<figure class="diagram"><pre class="mermaid">{html.escape(src)}</pre>'
-                 f'<figcaption><small class="swipe">↔ اسحب أفقيًا لرؤية المخطط كاملًا</small>'
+                 f'<figcaption><small class="swipe">اسحب أفقيًا لرؤية المخطط كاملًا</small>'
                  f'</figcaption></figure>')
         body = body.replace(f"<p>MERMAIDBLOCK{i}</p>", block)
     body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
@@ -78,11 +81,11 @@ def pager(current):
     i = order.index(current)
     out = '<div class="pager">'
     if i > 0:
-        out += f'<a href="{order[i-1]}"><small>→ السابق</small>{labels[order[i-1]]}</a>'
+        out += f'<a href="{order[i-1]}"><small>السابق</small>{labels[order[i-1]]}</a>'
     else:
         out += "<span></span>"
     if i < len(order) - 1:
-        out += f'<a href="{order[i+1]}" style="text-align:left"><small>التالي ←</small>{labels[order[i+1]]}</a>'
+        out += f'<a href="{order[i+1]}"><small>التالي</small>{labels[order[i+1]]}</a>'
     return out + "</div>"
 
 
@@ -98,8 +101,8 @@ def page(file, title, body, toc):
 <title>{html.escape(title)} · {RESEARCH}</title>
 <link rel="stylesheet" href="{ROOT}assets/site.css?v={CSS_VERSION}">
 <script defer src="{ROOT}assets/vendor/mermaid.min.js"></script>
-<script defer src="{ROOT}assets/site.js?v={CSS_VERSION}"></script></head>
-<body><header class="site"><div class="crumbs"><a href="{ROOT}index.html"><strong>◈ {SITE}</strong></a><span>›</span><a href="index.html">{RESEARCH}</a></div><div class="tools"><button id="theme">◐ المظهر</button><button onclick="print()">⎙ طباعة / PDF</button></div></header>
+<script src="{ROOT}assets/site.js?v={CSS_VERSION}"></script></head>
+<body><header class="site"><div class="crumbs"><a href="{ROOT}index.html">{LOGO}<strong>{SITE}</strong></a><span>/</span><a href="index.html">{RESEARCH}</a></div><div class="tools"><button id="theme">المظهر</button><button class="print" onclick="print()">طباعة</button></div></header>
 {nav(file)}
 <div class="layout"{layout_style}>{aside}<article>{body}{pager(file)}</article></div>
 <button class="top" onclick="scrollTo({{top:0,behavior:'smooth'}})" aria-label="إلى الأعلى">↑</button>
