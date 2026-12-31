@@ -1,0 +1,4 @@
+.review{display:inline-block;font-size:.78em;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);white-space:nowrap}
+article table td:first-child{min-width:88px}
+article a{overflow-wrap:anywhere}
+@media(min-width:901px){article .table table{min-width:0}}
